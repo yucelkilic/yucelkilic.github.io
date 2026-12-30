@@ -1,0 +1,107 @@
+title: Music
+artist: Fezadaki Adam
+meaning: The man in space
+text: When I am not chasing the shadows of asteroids, I make songs under this name.
+photo: fezadaki-adam.jpg
+spotify: https://open.spotify.com/artist/1XDVDkZcv9YubQDkT0uaST
+apple: https://music.apple.com/artist/1804940010
+youtube: https://music.youtube.com/channel/UCCGzECiDDSS1vd-gacp-YHg
+
+# The newest release is shown large. Covers are in static/img/music/.
+releases:
+  - title: Politik İronik Bir Şarkı
+    type: Single
+    date: 2026-10-05
+    cover: politik-ironik-bir-sarki.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/politik-ironik-bir-ark
+    spotify: https://open.spotify.com/album/7sjSFSemIZZEzD189os8bh
+    apple: https://music.apple.com/album/6819529355
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_mekpDLsroqJsIP0G7JJTmdHhg6H5bz-OE
+    tracks:
+      - [Politik İronik Bir Şarkı, "2:45"]
+  - title: Dolar Adam
+    type: Single
+    date: 2026-03-09
+    cover: dolar-adam.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/dolar-adam
+    spotify: https://open.spotify.com/album/6oDMIdP8T1gagOznysGdvB
+    apple: https://music.apple.com/album/1883599959
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_kYQ5q33CHWG7P-CpbRt7XuDopYg4b2mI4
+    tracks:
+      - [Dolar Adam, "3:50"]
+  - title: O Günler Hatırına
+    type: Single
+    date: 2025-06-15
+    cover: o-gunler-hatirina.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/o-gnler-hatrna
+    spotify: https://open.spotify.com/album/4PN8HOFsKuqPPbI1vBvc3q
+    apple: https://music.apple.com/album/1820745959
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_l237kbIHNOANFDwvDy98GRc6Dr-xxpwa4
+    tracks:
+      - [O Günler Hatırına, "2:57"]
+  - title: Feza'ya Şarkılar
+    type: EP
+    date: 2025-05-05
+    cover: fezaya-sarkilar.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/fezaya-arklar
+    spotify: https://open.spotify.com/album/7jhQPKUheuc2NVIk9VZSFA
+    apple: https://music.apple.com/album/1812796411
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_kis2ODN5b1jWRkoMUCichbtGjmJ2qCJ6k
+    tracks:
+      - [Babişkosu, "2:42"]
+      - [Uyku Vakti, "2:35"]
+      - [Büyü Oğlum, "3:12"]
+      - [Büyü Oğlum (İlk Hâli), "2:40"]
+  - title: Astronomun Şarkısı
+    type: Single
+    date: 2025-04-19
+    cover: astronomun-sarkisi.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/astronomun-arks
+    spotify: https://open.spotify.com/album/4ONKwTQC3YhQQ8gN98gadP
+    apple: https://music.apple.com/album/1809573882
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_k0Ypa29FdF2xqlL4qSnRjEmmC-3EI4cyU
+    tracks:
+      - [Astronomun Şarkısı, "2:53"]
+  - title: Seni Öptüm Ya!
+    type: Single
+    date: 2025-04-18
+    cover: seni-optum-ya.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/seni-ptm-ya
+    spotify: https://open.spotify.com/album/1LR8ppaztnJhu5hQO1E1Vy
+    apple: https://music.apple.com/album/1809483094
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_nj46o_shjCy39H74r8lCv69Pyj2c7R904
+    tracks:
+      - [Seni Öptüm Ya!, "2:47"]
+  - title: Yalnızlığın Fedası
+    type: Single
+    date: 2025-04-09
+    cover: yalnizligin-fedasi.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/yalnzln-fedas-2
+    spotify: https://open.spotify.com/album/5mlyPk0W3smBRADy2a12vH
+    apple: https://music.apple.com/album/1807497722
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_nW9ofqmUZXwqCwchZStz486RfSc1pMEXc
+    tracks:
+      - [Yalnızlığın Fedası, "3:05"]
+      - [Yalnızlığın Fedası (Soft Version), "3:00"]
+  - title: Aşkın Vizesi
+    type: Single
+    date: 2025-04-01
+    cover: askin-vizesi.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/akn-vizesi
+    spotify: https://open.spotify.com/album/2YWhiJnAFJI9BgqREQUAJO
+    apple: https://music.apple.com/album/1806021438
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_nroOLCg7rcBBiVDXUE4PB6a1HmsPChfqk
+    tracks:
+      - [Aşkın Vizesi, "3:42"]
+      - [El Hamra, "3:04"]
+  - title: Kalp Hırsızı
+    type: Single
+    date: 2025-03-27
+    cover: kalp-hirsizi.jpg
+    link: https://distrokid.com/hyperfollow/fezadakiadam/kalp-hrsz
+    spotify: https://open.spotify.com/album/4irw8QLwHzSiHDfzhec6qN
+    apple: https://music.apple.com/album/1805005639
+    youtube: https://music.youtube.com/playlist?list=OLAK5uy_nFnum82fx-9ORyKA4TVWYQ9XTSYF8bAnM
+    tracks:
+      - [Kalp Hırsızı, "3:27"]
+      - [Kalp Hırsızı (Acoustic Dream), "2:57"]

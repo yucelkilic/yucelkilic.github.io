@@ -20,6 +20,7 @@ Every push to `master` publishes the site with GitHub Actions.
 | Curriculum, research, teaching, outreach, service | `content/pages/*.yml` |
 | Theses (shown on the Publications page) | `content/theses.yml` |
 | Papers and talks that NASA/ADS does not have | `content/papers.bib` |
+| Music releases (covers in `static/img/music/`) | `content/music.yml` |
 | Profile photo | `static/img/profile.jpg` |
 
 ## New blog post

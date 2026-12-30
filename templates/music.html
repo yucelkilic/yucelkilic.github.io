@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% macro listen(r) %}
+<p class="listen">{% for key, icon, name in [('spotify', 'spotify', 'Spotify'), ('apple', 'applemusic', 'Apple Music'), ('youtube', 'youtubemusic', 'YouTube Music')] %}<a href="{{ r[key] }}" title="{{ name }}"><img src="/img/{{ icon }}.svg" alt="" width="20" height="20"><span>{{ name }}</span></a>{% endfor %}</p>
+{% endmacro %}
+{% macro tracks(r) %}
+{% if r.tracks|length > 1 %}
+<ol class="tracks" lang="tr">{% for name, time in r.tracks %}<li><span>{{ name }}</span><span>{{ time }}</span></li>{% endfor %}</ol>
+{% endif %}
+{% endmacro %}
+{% macro facts(r) %}
+<p class="facts">{{ r.date|longdate }}<br>{{ r.type }}, {% if r.tracks|length > 1 %}{{ r.tracks|length }} tracks{% else %}{{ r.tracks[0][1] }}{% endif %}</p>
+{% endmacro %}
+{% block main %}
+{% set new = music.releases[0] %}
+<header class="stage">
+  <img src="/img/music/{{ music.photo }}" alt="A person under the Milky Way pointing a green laser at the sky" width="1440" height="1800">
+  <div>
+    <h1 lang="tr">{{ music.artist }}</h1>
+    <p class="tagline">{{ music.meaning }}</p>
+    <p>{{ music.text }}</p>
+    {{ listen(music) }}
+  </div>
+</header>
+<section class="latest" style="--cover: url(/img/music/{{ new.cover }})">
+  <a href="{{ new.link }}"><img src="/img/music/{{ new.cover }}" alt="Cover of {{ new.title }}" width="600" height="600"></a>
+  <div>
+    <p class="kicker">Latest release</p>
+    <h2 lang="tr"><a href="{{ new.link }}">{{ new.title }}</a></h2>
+    {{ facts(new) }}
+    {{ listen(new) }}
+    {{ tracks(new) }}
+  </div>
+</section>
+<h2>Earlier releases</h2>
+<div class="covers">
+{% for r in music.releases[1:] %}
+  <article>
+    <a class="cover" href="{{ r.link }}"><img loading="lazy" src="/img/music/{{ r.cover }}" alt="Cover of {{ r.title }}" width="600" height="600"></a>
+    <h3 lang="tr"><a href="{{ r.link }}">{{ r.title }}</a></h3>
+    {{ facts(r) }}
+    {{ listen(r) }}
+    {{ tracks(r) }}
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

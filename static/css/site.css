@@ -123,6 +123,51 @@ main section + section { margin-top: 2.25rem; }
 .year li { display: flex; gap: 1rem; padding: .15rem 0; }
 .year time { color: var(--muted); font-variant-numeric: tabular-nums; }
 
+/* Music */
+.stage { position: relative; display: flex; align-items: flex-end; min-height: 27rem; margin-bottom: 2.5rem; border-radius: 12px; overflow: hidden; background: #0d0910; color: #f4eef0; }
+.stage > img { position: absolute; right: 0; top: 0; width: 64%; height: 100%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(to right, transparent, #000 50%); mask-image: linear-gradient(to right, transparent, #000 50%); }
+.stage > div { position: relative; max-width: 27rem; padding: 2.5rem; }
+.stage h1 { font: italic clamp(2.3rem, 6vw, 3.6rem)/1.05 Georgia, "Times New Roman", serif; margin: 0 0 .4rem; }
+.stage .tagline { margin: 0 0 1.25rem; color: #ff8d7a; letter-spacing: .02em; }
+.stage p { margin: 0 0 1.25rem; }
+.listen { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.listen a { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 99px; color: var(--text); font-size: .88rem; text-decoration: none; }
+.listen a:hover { border-color: var(--accent); }
+.stage .listen { margin: 0; }
+.stage .listen a { padding: .5rem 1.1rem; font-size: 1rem; color: #fff; background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .28); }
+.stage .listen a:hover { background: rgb(255 255 255 / .2); }
+.latest { position: relative; display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 2.25rem; align-items: center; margin-bottom: 3rem; padding: 1.75rem; border-radius: 12px; overflow: hidden; background: var(--soft); }
+.latest::before { content: ""; position: absolute; inset: -4rem; background: var(--cover) center / cover; filter: blur(50px) saturate(1.4); opacity: .28; }
+.latest > * { position: relative; }
+.latest > a img, .cover img { display: block; width: 100%; border-radius: 8px; box-shadow: 0 10px 28px rgb(0 0 0 / .28); }
+.latest h2 { font: italic clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, "Times New Roman", serif; margin: 0 0 .5rem; }
+.latest h2 a, .covers h3 a { color: inherit; text-decoration: none; }
+.latest h2 a:hover, .covers h3 a:hover { text-decoration: underline; }
+.kicker { margin: 0 0 .5rem; color: var(--link); font-weight: 600; }
+.latest .facts { margin: 0 0 1.25rem; color: var(--muted); }
+.latest .tracks { max-width: 24rem; margin-top: 1.25rem; }
+.latest .listen a { background: var(--bg); padding: .5rem 1.1rem; font-size: 1rem; }
+.covers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 1.5rem; margin-top: 1.25rem; }
+.cover { display: block; overflow: hidden; border-radius: 8px; margin-bottom: .85rem; box-shadow: 0 6px 18px rgb(0 0 0 / .2); transition: transform .2s, box-shadow .2s; }
+.cover img { box-shadow: none; }
+.cover:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(0 0 0 / .3); }
+.covers .facts { margin: .1rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+.tracks { list-style: none; margin: .9rem 0 0; padding: 0; font-size: .92rem; }
+.tracks li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-top: 1px solid var(--line); }
+.tracks li:last-child { border-bottom: 1px solid var(--line); }
+.tracks span + span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.covers .listen a { position: relative; padding: .5rem; }
+.covers .listen span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* logo only; the name stays for screen readers */
+@media (max-width: 60rem) { .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) {
+  .stage { min-height: 34rem; }
+  .stage > img { width: 100%; object-position: 50% 30%; -webkit-mask-image: linear-gradient(#000 45%, transparent 92%); mask-image: linear-gradient(#000 45%, transparent 92%); }
+  .stage > div { padding: 1.5rem; }
+  .latest { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; }
+  .covers { gap: 1.75rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cover { transition: none; } .cover:hover { transform: none; } }
+
 /* Posts */
 .post { max-width: 46rem; margin-inline: auto; overflow-wrap: anywhere; }
 .post h1 { margin-bottom: .35rem; }

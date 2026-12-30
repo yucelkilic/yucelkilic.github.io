@@ -369,6 +369,10 @@ def build():
     papers["theses"] = yaml.safe_load((CONTENT / "theses.yml").read_text(encoding="utf-8"))
     write("/publications/", "publications.html", title="Publications", papers=papers, stats=stats)
 
+    music = yaml.safe_load((CONTENT / "music.yml").read_text(encoding="utf-8"))
+    music["releases"].sort(key=lambda r: r["date"], reverse=True)
+    write("/music/", "music.html", title=music["title"], music=music)
+
     years = defaultdict(list)
     for p in posts:
         years[p["date"].year].append(p)
