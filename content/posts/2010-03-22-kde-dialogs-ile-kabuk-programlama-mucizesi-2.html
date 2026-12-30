@@ -13,27 +13,23 @@ old_slug: "“kde-dialogs”-ile-kabuk-programlama-mucizesi-2"
 <p><strong>Örnek 21: --textbox diyalog kutusu</strong></p>
 <p>Öncelikle bir metin belgesi içerisine birşeyler yazın... Ben "pardus" isimli bir belge oluşturdum.</p>
 <pre><code class="language-bash">$ kdialog --textbox pardus</code></pre>
-<p><a href="/wp-content/uploads/2010/03/textbox_kdialog.png"><img title="textbox_kdialog" src="/wp-content/uploads/2010/03/textbox_kdialog.png" width="285" height="273"></a></p>
-<p><strong>Figür 16 --textbox Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/textbox_kdialog.png"><img title="textbox_kdialog" src="/wp-content/uploads/2010/03/textbox_kdialog.png" width="285" height="273"></a><figcaption>Figür 16 --textbox Diyalog Kutusu</figcaption></figure>
 <h4>Örnek 22: boyutları ile --textbox diyaloğu</h4>
 <pre><code class="language-bash">$ kdialog --textbox pardus 400 400</code></pre>
-<p><a href="/wp-content/uploads/2010/03/textbox_kdialog_dimentions.png"><img title="textbox_kdialog_dimentions" src="/wp-content/uploads/2010/03/textbox_kdialog_dimentions.png" width="407" height="430"></a></p>
-<p><strong>Figure 17 Boyutları ile --textbox Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/textbox_kdialog_dimentions.png"><img title="textbox_kdialog_dimentions" src="/wp-content/uploads/2010/03/textbox_kdialog_dimentions.png" width="407" height="430"></a><figcaption>Figure 17 Boyutları ile --textbox Diyaloğu</figcaption></figure>
 <h3>Menü ve Seçim Diyalogları</h3>
 <p>Bu bölüm basit menüleri kapsamaktadır. Kontrol listeleri, radyo butonlar ve çoklu kutular (checklists, radio buttons, combo-boxes). Bu menüler bir seçenek yelpazesi sunar. Her seçenek iki argüman gerektirir. İlki seçilmesi düşünülen bilginin anahtarı, ikincisi etiketi. Şöyle ki;</p>
 <p><strong>Örnek 23 –menu diyalog kutusu</strong></p>
 
 <pre><code class="language-bash">$ kdialog --menu "Select a language:" a "American English" b French c "Oz' English" d "Türkçe"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/menu_kdialog.png"><img title="menu_kdialog" src="/wp-content/uploads/2010/03/menu_kdialog.png" width="285" height="296"></a></p>
-<p><strong>Figür 18 --menu Diyalog Kutusu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/menu_kdialog.png"><img title="menu_kdialog" src="/wp-content/uploads/2010/03/menu_kdialog.png" width="285" height="296"></a><figcaption>Figür 18 --menu Diyalog Kutusu</figcaption></figure>
 <p>Eğer <strong>Figür 18</strong> de görüldüğü gibi “Türkçe” yi seçerseniz. Kdialog “Türkçe” için belirtilen değeri çıktı olarak gönderecektir. Yani "d" yi. Küçük harf veya harf kullanmak zorunda değilsiniz. Büyük harf veya sayılar da kullanabilirsiniz. Hatta değişken niteliği taşıyan sözcükler de kullanabilirsiniz.</p>
 <p>Eğer örneğimiz de “Tamam” butonuna tıklarsak dönen değer <strong>“0”</strong> “İptal” butonunu seçersek dönen değer <strong>“1”</strong> olacaktır.</p>
 <p>Kontrol listesi (checklist) diyaloğu da menü seçeneği ile benzerdir. Bu seçeneğin farkı ise kullanıcı birden fazla seçim yapabilir. <strong>--checklist</strong> diyaloğu üç argümana gereksinim duyar. İlki gönderilecek değer /değişken, ikincisi etiket ve sonuncusu ise varsayılan seçim. Şöyle ki;</p>
 <p><strong>Örnek 24 –checklist diyalog kutusu</strong></p>
 
 <pre><code class="language-bash">$ kdialog --checklist "Select a language:" 1 "American English" off 2 "French" off 3 "English" off 4 "Türkçe" on</code></pre>
-<p><a href="/wp-content/uploads/2010/03/checklist_kdialog.png"><img title="checklist_kdialog" src="/wp-content/uploads/2010/03/checklist_kdialog.png" width="285" height="296"></a></p>
-<p><strong>Figür 19  --checklist Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/checklist_kdialog.png"><img title="checklist_kdialog" src="/wp-content/uploads/2010/03/checklist_kdialog.png" width="285" height="296"></a><figcaption>Figür 19 --checklist Diyalog Kutusu</figcaption></figure>
 <p>Sonuç olarak kullanıcı bu diyalog ile birden fazla seçim yapabilecektir. Eğer bu durumda birden fazla seçim yapılırsa, gönderilen çıktı tek satır üzerinde bitişik değerlerle olacaktır. Bu seçili değerleri ayırmamız için <strong>--separate-output</strong> parametresini kullanmamız gerekecektir. Şöyleki ;</p>
 <p><strong>Örnek 25: –checklist diyalog kutusu</strong><br>
 İlk durum için ;</p>
@@ -51,23 +47,20 @@ old_slug: "“kde-dialogs”-ile-kabuk-programlama-mucizesi-2"
 <p>--radiolist diyaloğu kontrol listesi diyaloğu ile çok benzerdir. Fakat bu diyalogda kullanıcı yalnızca bir seçenek seçebilir. Şöyle ki;</p>
 <p><strong>Örnek 26: –radiolist diyalog kutusu</strong></p>
 <pre><code class="language-bash">$ kdialog --radiolist "Select a language:" 1 "American English" off 2 "French" off 3 "English" off 4 "Türkçe" on</code></pre>
-<p><a href="/wp-content/uploads/2010/03/radiolist_kdialog.png"><img title="radiolist_kdialog" src="/wp-content/uploads/2010/03/radiolist_kdialog.png" width="285" height="296"></a></p>
-<p><strong>Figür 20. --radiolist Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/radiolist_kdialog.png"><img title="radiolist_kdialog" src="/wp-content/uploads/2010/03/radiolist_kdialog.png" width="285" height="296"></a><figcaption>Figür 20. --radiolist Diyalog Kutusu</figcaption></figure>
 <p><strong>Not:</strong> Eğer birden fazla seçeneği seçili tutmak istediğiniz zaman, sadece son seçenekte seçili olan değer seçili gelecektir. Eğer hiçbir seçeneği seçili ayarlamadığınız taktirde kullanıcı “Tamam” a tıklarsa ilk değer varsayılan olarak seçilmiş olacaktır. Lütfen bu tür durumlara dikkat ediniz ve bu şekilde kullanmaktan kaçınınız.</p>
 <p>Combo-box  diğer menü diyaloglardan biraz farklıdır. Bu seçeneği kullanabilmek için seçimin yerini tutan değişken veya değerler kullanmayız, sadece metini yazmamız yeterlidir. Şöyle ki;</p>
 <p><strong>Örnek 27: –combobox diyalog kutusu</strong></p>
 
 <pre><code class="language-bash">$ kdialog --combobox "Neli pasta seversiniz?" "Vanilyalı" "Kremalı" "Çikolatalı" "Çilekli" "Sade" "Pasta Sevmem" "Diğer"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/combobox_kdialog.png"><img title="combobox_kdialog" src="/wp-content/uploads/2010/03/combobox_kdialog.png" width="212" height="131"></a></p>
-<p><strong>Figür 21 --combobox Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/combobox_kdialog.png"><img title="combobox_kdialog" src="/wp-content/uploads/2010/03/combobox_kdialog.png" width="212" height="131"></a><figcaption>Figür 21 --combobox Diyalog Kutusu</figcaption></figure>
 <h3>Dosya Seçim Diyalogları</h3>
 <p>Bu bölüm kdialog  ile “dosya seçmek”, “açmak”  ve “kaydetmek”  konularını kapsamaktadır. KDE dialogs  bize ileri filtreleme teknikleri ile dosya yollarına ve URL' lere erişim konusunda büyük kolaylıklar sağlayacaktır.</p>
 <p>Dosya seçim diyaloğu ile dosya açmak <strong>-</strong><em><strong>-getopenfilename</strong> veya<strong> --getopenurl</strong> </em>komutları ile yapılmaktadır. Bu iki komut da aynı amaç için kullanılır. Sadece çıktının formatı değişir. Her iki komutta burada örneklendirilecektir. Dosya taramak için özel bir klasör seçebilirsiniz. Ve bir filtreleme kullanabilirsiniz. Burada bulunulan klasörde ,filtreleme kullanmadan basit bir örnek verecek olursak;</p>
 <p><strong>Örnek 28: --getopenfilename diyalog kutusu</strong></p>
 
 <pre><code class="language-bash">kdialog --getopenfilename ./</code></pre>
-<p><a href="/wp-content/uploads/2010/03/file_selection_kdialog.png"><img title="file_selection_kdialog" src="/wp-content/uploads/2010/03/file_selection_kdialog.png" width="567" height="385"></a></p>
-<p><strong>Figür 22 --getopenfilename Diyaloğu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/file_selection_kdialog.png"><img title="file_selection_kdialog" src="/wp-content/uploads/2010/03/file_selection_kdialog.png" width="567" height="385"></a><figcaption>Figür 22 --getopenfilename Diyaloğu</figcaption></figure>
 <p>Önceki örneklerde olduğu gibi. Eğer örneğimiz de “Tamam” butonuna tıklarsak dönen değer <strong>“0”</strong> “İptal” butonunu seçersek dönen değer <strong>“1”</strong> olacaktır.</p>
 <p>Bahsettiğimiz üzere, <strong>--getopenfilename</strong> ve <strong>--getopenurl </strong>komutları arasındaki çıktı formatları şu şekilde farklılık gösterir.</p>
 <h4>Örnek 29: --getopenfilename diyalog kutusu</h4>
@@ -82,28 +75,23 @@ old_slug: "“kde-dialogs”-ile-kabuk-programlama-mucizesi-2"
 <p><strong>Örnek 30: MIME filtresi ile --getopenfilename diyalog kutusu </strong></p>
 
 <pre><code class="language-bash">$ kdialog --getopenfilename ~/Masaüstü/ "image/png text/html text/plain"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/file_selection_mime1.png"><img title="file_selection_mime" src="/wp-content/uploads/2010/03/file_selection_mime1.png" width="567" height="384"></a></p>
-<p><strong>Figür 23 MIME filtresi ile --getopenfilename Diyalog Kutusu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/file_selection_mime1.png"><img title="file_selection_mime" src="/wp-content/uploads/2010/03/file_selection_mime1.png" width="567" height="384"></a><figcaption>Figür 23 MIME filtresi ile --getopenfilename Diyalog Kutusu</figcaption></figure>
 <p>Eğer<strong> MIME</strong> ile istediğiniz tür mümkün olmaz ise. Filtrelemeyi wildcards ile yaparak,  yeni etiket ekleyebilirsiniz. Şöyle ki;</p>
 <p>Örnek 31: wildcard filtresi ile <strong>--getopenfilename</strong> diyalog kutusu</p>
 <pre><code class="language-bash">kdialog --getopenfilename ~/Masaüstü/ "*.cpp *.cc *.c |C ve C++ Kaynak Dosyaları"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/file_selection_wildcards.png"><img title="file_selection_wildcards" src="/wp-content/uploads/2010/03/file_selection_wildcards.png" width="567" height="385"></a></p>
-<p><strong>Figür 24 wildcard filtresi ile  --getopenfilename Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/file_selection_wildcards.png"><img title="file_selection_wildcards" src="/wp-content/uploads/2010/03/file_selection_wildcards.png" width="567" height="385"></a><figcaption>Figür 24 wildcard filtresi ile --getopenfilename Diyalog Kutusu</figcaption></figure>
 <p><strong>--getsavefilename</strong> ve <strong>--getsaveurl</strong> komutları dosya açım komutları ile benzerdir. Şöyle ki;</p>
 <h4>Örnek 34. --getsavefilename diyalog kutusu</h4>
 <pre><code class="language-bash">$ kdialog --getsavefilename .</code></pre>
-<p><a href="/wp-content/uploads/2010/03/getsavefilename_kdialogs.png"><img title="getsavefilename_kdialogs" src="/wp-content/uploads/2010/03/getsavefilename_kdialogs.png" width="567" height="384"></a></p>
-<p><strong>Figür 25 --getsavefilename Diyalog Kutusu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/getsavefilename_kdialogs.png"><img title="getsavefilename_kdialogs" src="/wp-content/uploads/2010/03/getsavefilename_kdialogs.png" width="567" height="384"></a><figcaption>Figür 25 --getsavefilename Diyalog Kutusu</figcaption></figure>
 <p>Kullanıcı kaydedilecek dosyanın türünü <strong>MIME</strong> ve <strong>wildcards</strong> filtreleme seçeneklerinde olduğu gibi belirleyebilir. Şöyle ki;</p>
 <h4>Örnek  33: filtre ile --getsavefilename diyalog kutusu</h4>
 <pre><code class="language-bash">$ kdialog --getsavefilename :label1  "*.cpp *.cc *.c |C ve C++ Kaynak Dosyaları"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/getsavefilename_kdialogs_filter.png"><img title="getsavefilename_kdialogs_filter" src="/wp-content/uploads/2010/03/getsavefilename_kdialogs_filter.png" width="564" height="383"></a></p>
-<p><strong>Figür 26 Filtre ile --getsavefilename Diyalog Kutusu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/getsavefilename_kdialogs_filter.png"><img title="getsavefilename_kdialogs_filter" src="/wp-content/uploads/2010/03/getsavefilename_kdialogs_filter.png" width="564" height="383"></a><figcaption>Figür 26 Filtre ile --getsavefilename Diyalog Kutusu</figcaption></figure>
 <p>Bazen dosya ismini özelleştirmek istemeyiz fakat, özel bir klasöre ihtiyaç duyarız. Bunun için <strong>--</strong><em><strong>getexistingdirectory </strong></em>komutubizim için kullanışlı olabilir. Şöyle ki;</p>
 <p><strong>Örnek 34 --getexistingdirectory diyalog kutusu </strong></p>
 <pre><code class="language-bash">$ kdialog --getexistingdirectory .</code></pre>
-<p><a href="/wp-content/uploads/2010/03/getexistingdirectory.png"><img title="getexistingdirectory" src="/wp-content/uploads/2010/03/getexistingdirectory.png" width="369" height="436"></a></p>
-<p><strong>Figür 26. --getexistingdirectory diyalog kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/getexistingdirectory.png"><img title="getexistingdirectory" src="/wp-content/uploads/2010/03/getexistingdirectory.png" width="369" height="436"></a><figcaption>Figür 26. --getexistingdirectory diyalog kutusu</figcaption></figure>
 <p><em>Not: <strong>--getexistingdirectory</strong></em> filtreleme seçeneği sunmaz .</p>
 <h3>İlerleme(Progress) Diyaloğu</h3>
 <p>İlerleme çubuğu diyaloğu bir işlem uzun süre alacağı zaman kullanışlı bir GUI bileşenidir. Ve bu sayede, kullanıcıya ne olup bittiği hakkında bilgi sunmamıza da olanak sağlar. Böylece kullanıcıyı da makinanın donup kalmış olma ihtimalini düşündürmek zorunda bırakmayız. Eğer yapılan işlem hakkında yazacak bir şey bulamıyorsanız şunu yazmanızı öneririz. <em><strong>“Bu işlem uzun sürebilir...”</strong></em>. Eğer böyle bir durumla karşılaşırsanız, ilerleme çubuğu sizin için biçilmiş kaftandır diyebiliriz...</p>
@@ -166,8 +154,7 @@ qdbus $dbusRef close </code></pre>
 <pre><code class="language-bash">$ chmod +x  ilerleme_cubugu_dbus.sh
 
 $ ./ilerleme_cubugu_dbus.sh</code></pre>
-<p><a href="/wp-content/uploads/2010/03/progress_bar_kdialog.png"><img title="progress_bar_kdialog" src="/wp-content/uploads/2010/03/progress_bar_kdialog.png" width="286" height="131"></a></p>
-<p><strong>Figür 27 İptal ile --progressbar Diyalog Kutusu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/progress_bar_kdialog.png"><img title="progress_bar_kdialog" src="/wp-content/uploads/2010/03/progress_bar_kdialog.png" width="286" height="131"></a><figcaption>Figür 27 İptal ile --progressbar Diyalog Kutusu</figcaption></figure>
 <p>Burada görüldüğü gibi sadece dbus'lı ilerleme çubuğu çalıştı. Benim tercihim de muhtemelen İptal seçeneği olduğu için bu olacak. Aşağıdaki betikte de <em><strong>“dcop”</strong></em> komutu olduğu için <em><strong>Pardus 2009.1</strong></em> de çalışmayacaktır. Bu yüzden “<strong>Örnek 36 D-Bus kullanılarak” </strong>betiğini tercih ediniz.(YK)</p>
 <p><em><strong>Örnek 36 eski DCOP  kullanarak;</strong></em></p>
 <pre><code class="language-bash">#!/bin/bash

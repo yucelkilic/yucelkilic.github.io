@@ -15,8 +15,7 @@ old_slug: "“kde-dialogs”-ile-kabuk-programlama-mucizesi-1"
 <p>Bu kılavuz <a href="http://www.gnu.org/software/bash/">GNU bash </a>kabuğunu ve benzer türevlerini kullandığınız farz edilerek hazırlanmıştır.  Diğer kabuk kullanıcıları (özellikle <a href="http://en.wikipedia.org/wiki/C_shell">csh</a> ve türevleri) verilen örnekleri değiştirmek durumunda kalabilirler.</p>
 <p>Kabuk programlama teknikleri ve kullanım çeşidi pek çoktur. Bazen bir betik sadece sistem tarafından çalıştırıldığında bir şey ifade eder.(<a href="http://en.wikipedia.org/wiki/Cron">cron job</a> gibi) Bazen ise betikler, uygulamalar olarak kullanıcılar tarafından çalıştırılır. KDE bazı içeriklerini kabuk betikleri ile kullanmanıza izin verir. Bu bazı uygulamaların içerisine entegre edilerek güvenli çalışma ve ferah bir ortam sunmanıza olanak tanır.</p>
 <p>Örnek verecek olursak,  parola diyaloğunu göz önüne alalım. Eğer kullanıcının betiğinizde parola girmesi gerekiyorsa, kolayca aşağıdaki diyaloğu oluşturabilirsiniz. ;</p>
-<p><a href="/wp-content/uploads/2010/03/parola_gir.png"><img title="parola_gir" src="/wp-content/uploads/2010/03/parola_gir.png" width="421" height="186"></a></p>
-<p><strong>Figür 1 Parola Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/parola_gir.png"><img title="parola_gir" src="/wp-content/uploads/2010/03/parola_gir.png" width="421" height="186"></a><figcaption>Figür 1 Parola Diyaloğu</figcaption></figure>
 <h3>“kdialog” Kullanımı</h3>
 <h4>Örnek 1: Parola Diyaloğu</h4>
 <p>Kabuk betikleri içerisinde KDE diyaloğu araçlarını kullanmamızı sağlayan anahtarlar ve kodlar kdialog olarak adlandırılırlar. Parola diyaloğu oluşturmak için aşağıdaki komutları komut satırında kullanabilirsiniz.;</p>
@@ -83,55 +82,45 @@ echo $parola</code></pre>
 <p>Temel mesaj kutusu işlev sırasında durum hakkında bilgi vermek için kullanılır. Çeşitli durumlarda, durumun önemine göre (bilgi, uyarı, hata) şeklinde formlar halinde kullanıcıyı yönlendiren önemli temel iletişim diyaloglarıdır. Aşağıdaki örnekler bunu daha iyi açıklayacaktır;</p>
 <p><strong>Örnek 8: Bilgi Diyaloğu</strong></p>
 <pre><code class="language-bash">$ kdialog --msgbox "Dosya kaydedildi.\n Çalışmanızdan güvenle çıkabilirsiniz."</code></pre>
-<p><a href="/wp-content/uploads/2010/03/kdialog_bilgi.png"><img title="kdialog_bilgi" src="/wp-content/uploads/2010/03/kdialog_bilgi.png" width="341" height="162"></a></p>
-<p><strong>Figür 2 Bilgi Mesajı Diyaloğu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/kdialog_bilgi.png"><img title="kdialog_bilgi" src="/wp-content/uploads/2010/03/kdialog_bilgi.png" width="341" height="162"></a><figcaption>Figür 2 Bilgi Mesajı Diyaloğu</figcaption></figure>
 <h4><strong>Örnek 9:  Üzgünüm Diyaloğu</strong></h4>
 <pre><code class="language-bash">$ kdialog --sorry "Parola Hatalı.\n Sunucuya bağlanılamadı."</code></pre>
-<p><a href="/wp-content/uploads/2010/03/uzgunum_kdialog.png"><img title="uzgunum_kdialog" src="/wp-content/uploads/2010/03/uzgunum_kdialog.png" width="275" height="162"></a></p>
-<p><strong>Figür 3 Üzgünüm Diyaloğu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/uzgunum_kdialog.png"><img title="uzgunum_kdialog" src="/wp-content/uploads/2010/03/uzgunum_kdialog.png" width="275" height="162"></a><figcaption>Figür 3 Üzgünüm Diyaloğu</figcaption></figure>
 <p><strong>Örnek 10: Hata Mesajı Diyaloğu</strong></p>
 <pre><code class="language-bash">kdialog -error "Sunucuya bağlanılamadı."</code></pre>
-<p><a href="/wp-content/uploads/2010/03/hata_kdialog.png"><img title="hata_kdialog" src="/wp-content/uploads/2010/03/hata_kdialog.png" width="271" height="162"></a></p>
-<p><strong>Figür 4 Hata Mesajı Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/hata_kdialog.png"><img title="hata_kdialog" src="/wp-content/uploads/2010/03/hata_kdialog.png" width="271" height="162"></a><figcaption>Figür 4 Hata Mesajı Diyaloğu</figcaption></figure>
 <p>Dönen değerin <strong>“0”</strong> olma durumudur diyedebiliriz. Bu diyaloğa diğer kdialog tiplerinde olduğu gibi hatanın türüne göre başlık eklemek için<strong> --title</strong> parametresini de kullanabilirsiniz.</p>
 <p>Bunun yanı sıra tutaç(attach) diyaloğunu da kullanabilirsiniz. Bu çalışılan pencerenin en üstüne diyalog bilgisi göndermenize olanak sağlayacaktır. Şöyle ki;</p>
 <pre><code class="language-bash">$ kdialog ${WINDOWID:+--attach $WINDOWID} --msgbox "Ben en üst pencerenin de üstündeyim."</code></pre>
-<p><a href="/wp-content/uploads/2010/03/tutac_kdialog.png"><img title="tutac_kdialog" src="/wp-content/uploads/2010/03/tutac_kdialog.png" width="358" height="162"></a></p>
-<p><strong>Figür 5 Tutaç Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/tutac_kdialog.png"><img title="tutac_kdialog" src="/wp-content/uploads/2010/03/tutac_kdialog.png" width="358" height="162"></a><figcaption>Figür 5 Tutaç Diyaloğu</figcaption></figure>
 <h3>Non-Interrupting Bildirimler</h3>
 <p>Kdialog pencere olmadan bildirimsel popup diyaloğları kullanılmasını da destekler. Bu özelliğe etkisiz popup(passive popup) denilir.</p>
 <p><strong>--pasivepopup</strong> belirli bir zaman sürecinde ekranda bir metin kutusu gösterir. Otomatik olarak gösterilen bu bildirim. Belirtilen süre dolduğunda veya kullanıcı üzerine tıkladığında kaybolur.</p>
 <p><strong>Örnek 11: --passivepopup diyalog kutusu</strong></p>
 <pre><code class="language-bash">$ kdialog --title "passivepopup örneği" --passivepopup "Bu bildirim 10 saniye gösterilecek." 10 </code></pre>
-<p><a href="/wp-content/uploads/2010/03/passivepopup.png"><img title="passivepopup" src="/wp-content/uploads/2010/03/passivepopup.png" width="484" height="283"></a></p>
-<p><strong>Figür 6 passive popup Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/passivepopup.png"><img title="passivepopup" src="/wp-content/uploads/2010/03/passivepopup.png" width="484" height="283"></a><figcaption>Figür 6 passive popup Diyaloğu</figcaption></figure>
 <h3>Daha Fazla Mesaj Diyalogları</h3>
 <p>Bazen temel mesaj diyaloğlarından daha fazlasına ihtiyaç duyarsınız. Belki potansiyel tehlike arzeden bir durum söz konusudur ve kullanıcıya ikinci bir şans vermeniz gerekebilir. Ya da belki onay komutundan daha fazla bilgiye ihtiyacınız olabilir. Kdialog bu tarzda ihtiyacınız olan bir takım araçlar sunar.</p>
 <p><strong>--yesno</strong> diyaloğu  aşağıda görüldüğü gibi muhtemelen bahsettiklerimiz içerisinde en basit olanıdır, tıpkı daha önce bahsedilen basit mesaj diyaloğu gibi. <strong>--yesno</strong> diyaloğu sadece amaca göre bir metin  gerektirir. Şöyleki;</p>
 <p><strong>Örnek:12: --yesno Mesaj Diyaloğu</strong></p>
 <pre><code class="language-bash">$ kdialog --title "EvetHayır Diyaloğu Örneği" --yesno "Ağa şu an bağlanılamadı.\n Tekrar denemek ister misiniz?"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/evethayir_kdialog.png"><img title="evethayir_kdialog" src="/wp-content/uploads/2010/03/evethayir_kdialog.png" width="301" height="162"></a></p>
-<p><strong>Figür 7 EvetHayır Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/evethayir_kdialog.png"><img title="evethayir_kdialog" src="/wp-content/uploads/2010/03/evethayir_kdialog.png" width="301" height="162"></a><figcaption>Figür 7 EvetHayır Diyaloğu</figcaption></figure>
 <p>Bu diyaloğun bir diğer varyasyonu ise <strong>–warningyesno</strong> diyaloğudur ve biraz değiştirilmiş versiyonudur.</p>
 <p><strong>Örnek 13: --warningyesno(Uyarı EvetHayır) Mesaj Diyaloğu</strong></p>
 <pre><code class="language-bash">$ kdialog --title "Uyarı EvetHayır Diyaloğu Örneği" --warningyesno "Bütün çalışmayı silmek istediğinizden emin misiniz?"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/uyarievethayir.png"><img title="uyarievethayir" src="/wp-content/uploads/2010/03/uyarievethayir.png" width="428" height="162"></a></p>
-<p><strong>Figür 8 --warningyesno  Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/uyarievethayir.png"><img title="uyarievethayir" src="/wp-content/uploads/2010/03/uyarievethayir.png" width="428" height="162"></a><figcaption>Figür 8 --warningyesno Diyaloğu</figcaption></figure>
 <p>Bir başka varyasyonu ise <strong>--warningcontinuecancel </strong> diyaloğu. Bu diyaloğu da aynı şekilde kullabilirsiniz. Fakat farklılığı şudur ki; kullanım yeri farklı durumlar için daha iyi olabilir.  Şöyle ki;</p>
 <p><strong>Örnek 14:  --warningcontinuecancel Mesaj Diyaloğu</strong></p>
 <pre><code class="language-bash">$ kdialog --title "Örnek Devam et İptal Diyaloğu" --warningcontinuecancel "Bu işlem çok uzun sürebilir devam etmek istiyor musunuz?"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/tamam_devam_kdialog.png"><img title="tamam_devam_kdialog" src="/wp-content/uploads/2010/03/tamam_devam_kdialog.png" width="474" height="162"></a></p>
-<p><strong>Figür 9 –warningcontinuecancel  diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/tamam_devam_kdialog.png"><img title="tamam_devam_kdialog" src="/wp-content/uploads/2010/03/tamam_devam_kdialog.png" width="474" height="162"></a><figcaption>Figür 9 –warningcontinuecancel diyaloğu</figcaption></figure>
 <p><strong>--yesno</strong> diyaloğunun bir diğer çeşidi ise butonlara üçüncü seçeneğin eklenmesi ile oluşturulmuş <strong>--yesnocancel</strong> diyaloğu.</p>
 <p><strong>Örnek 15: --yesnocancel Mesaj Diyaloğu</strong></p>
 <pre><code class="language-bash">$ kdialog --title "Örnek EvetHayırİptal Diyaloğu" --yesnocancel "Çıkış yapıyorsunuz. \n Öncelikle çalışmanızı kaydetmek ister misiniz?"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/evethayiriptal.png"><img title="evethayiriptal" src="/wp-content/uploads/2010/03/evethayiriptal.png" width="399" height="162"></a></p>
-<p><strong>Figür 10 –yesnocancel Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/evethayiriptal.png"><img title="evethayiriptal" src="/wp-content/uploads/2010/03/evethayiriptal.png" width="399" height="162"></a><figcaption>Figür 10 –yesnocancel Diyaloğu</figcaption></figure>
 <p>Bir de<strong> --warningyesnocancel</strong> diyaloğunu inceleyelim;</p>
 <p><strong>Örnek 16: --warningyesnocancel</strong></p>
 <pre><code class="language-bash">$ kdialog --title "Örnek UyarıEvetHayırİptal Diyaloğu" --warningyesnocancel "Çıkış yapıyorsunuz. \n Öncelikle çalışmanızı kaydetmek ister misiniz?"</code></pre>
-<p><a href="/wp-content/uploads/2010/03/uyari_evethayiriptal1.png"><img title="uyari_evethayiriptal" src="/wp-content/uploads/2010/03/uyari_evethayiriptal1.png" width="399" height="162"></a></p>
-<p><strong>Figür 11 --warningyesnocancel Mesaj Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/uyari_evethayiriptal1.png"><img title="uyari_evethayiriptal" src="/wp-content/uploads/2010/03/uyari_evethayiriptal1.png" width="399" height="162"></a><figcaption>Figür 11 --warningyesnocancel Mesaj Diyaloğu</figcaption></figure>
 <p>Bütün diyaloglarda “$?” değişkeninden dönen değerler şu şekildedir. “Evet”, “Tamam” , “Devam et” istemlerinden dönen değer <strong>“0”</strong> dır. “Hayır” istemi <strong>“1”</strong> değerini döndürür. “İptal” istemi <strong>“2”</strong> değerini döndürür.</p>
 <h3>Diyalogların Tekrarlanmaması</h3>
 <p>Bazen diyalogların sürekli bir döngü içerisinde gösterilmesi gerekebilir.  Yani diyaloğun tekrar etmesi gerekebilir. Örneğin uygulama her çalıştığında uyarı vermek isteyebilirsiniz. Veya  birtakım dosyaların listesini kullanıcıya vermek isteyebilirsiniz. Fakat her dosya için yetki sınırlandırması ile karşılaşabilrsiniz. Yani sürekli tekrar eden bir hata diyaloğu dizisi... Bu kullanıcı için çok kötü bir deneyimdir. Çünkü hata sürekli tekrar edecektir.</p>
@@ -139,8 +128,7 @@ echo $parola</code></pre>
 <p>Bir örnekle ifade edecek olursak; gerekli bir dosyanın bulunaması durumunu varsayalım. Bu durumu Bilgi Diyaloğu Mesajı ile gösterelim.</p>
 <p><strong>Örnek 17: --dontagain ile Bilgi Diyaloğu Mesajı </strong></p>
 <pre><code class="language-bash">$ kdialog --dontagain myscript:nofilemsg --msgbox "Dosya Bulunamadı."</code></pre>
-<p><a href="/wp-content/uploads/2010/03/dontagain_kdialog.png"><img title="dontagain_kdialog" src="/wp-content/uploads/2010/03/dontagain_kdialog.png" width="237" height="193"></a></p>
-<p><strong>Figür 12 –dontagain Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/03/dontagain_kdialog.png"><img title="dontagain_kdialog" src="/wp-content/uploads/2010/03/dontagain_kdialog.png" width="237" height="193"></a><figcaption>Figür 12 –dontagain Diyaloğu</figcaption></figure>
 <p>Şunu not edin ki, kullanıcı kontol kutucuğunu işaretlediğinde bu bilgi bir dosyaya yazılır. Örneğin;</p>
 <p><strong>Örnek 18: --dontagain dosya listeleme</strong></p>
 <pre><code class="language-bash">cat ~/.kde4/share/config/myscript
@@ -153,13 +141,11 @@ nofilemsg=false</code></pre>
 <p><strong>--inputbox</strong> diyaloğu en az bir parametreye gereksinim duyar, metin diyalog kutusunda olduğu gibi. Örneğin;</p>
 <p><strong>Örnek 19: --inputbox diyaloğu </strong></p>
 <pre><code class="language-bash">$ kdialog --title "Input Diyaloğu" --inputbox "Kullanıcı adınızı giriniz. "</code></pre>
-<p><a href="/wp-content/uploads/2010/03/inputbox_dialog.png"><img title="inputbox_dialog" src="/wp-content/uploads/2010/03/inputbox_dialog.png" width="358" height="135"></a></p>
-<p><strong>Figür 13 --inputbox Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/inputbox_dialog.png"><img title="inputbox_dialog" src="/wp-content/uploads/2010/03/inputbox_dialog.png" width="358" height="135"></a><figcaption>Figür 13 --inputbox Diyalog Kutusu</figcaption></figure>
 <p>Bazen <strong>--inputbox</strong> diyalog kutusunun varsayılan metinle beraber gelmesini isteyebilirsiniz. Bunun için ikinci bir parametreye ihtiyacınız olacak. Şöyle ki;</p>
 <p><strong>Örnek 20: varsayılan metin ile --inputbox diyalog kutusu</strong></p>
 <pre><code class="language-bash">$ kdialog --title "Input Diyaloğu" --inputbox "Ne isim kullanmak isterseniz. " "Varsayılan isim "</code></pre>
-<p><a href="/wp-content/uploads/2010/03/varsayilan_isim_inputbox.png"><img title="varsayilan_isim_inputbox" src="/wp-content/uploads/2010/03/varsayilan_isim_inputbox.png" width="358" height="135"></a></p>
-<p><strong>Figür 14 --inputbox Diyalog Kutusu </strong></p>
+<figure><a href="/wp-content/uploads/2010/03/varsayilan_isim_inputbox.png"><img title="varsayilan_isim_inputbox" src="/wp-content/uploads/2010/03/varsayilan_isim_inputbox.png" width="358" height="135"></a><figcaption>Figür 14 --inputbox Diyalog Kutusu</figcaption></figure>
 <p>Dönen değer “Tamam” seçildiğinde <strong>“0” </strong>,  “İptal” seçildiğinde <strong>“1”</strong> dir.</p>
 <p><em><strong>Varsayılan olarak gelen bilgi değiştirilmezse standart çıktı olarak gönderilir. </strong></em>Fakat kullanıcı kendi bilgisini girerse, standat çıktı olarak o değer gönderilir. Eğer kullanıcı “İptal” i seçerse hiçbir çıktı gönderilmez. Sadece dönen değer <strong>“1”</strong> olur.</p>
 <p><strong><em>Yazının Devamı için </em></strong></p>

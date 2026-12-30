@@ -44,22 +44,19 @@ pisi it xorg-font-extra</code></pre>
 <pre><code class="language-bash"> hemenkur debian ldso_1.9.11-15_i386.deb </code></pre>
 <p><strong>Not: </strong>Hemen kur hakkında yardım için konsolda “hemenkur –yardim” komutunu da verebilirsinz. Yanız dikkat edilmesi gereken şudur. "Hemen kur" kurulum yaparken yüklenilen paketin bağımlılık listesinin kurulumunu kullanıcıya bırakır bu yüzden ilk önce kurulan paketin bağımlılıkları araştırılıp kurulmalıdır. Sizden bu esnada bağımlılık istenirse(libc6 gibi) “e” tuşuna basarak devam ediniz. Bu aşamada hiçbir sorun çıkmayacaktır. (Çünkü libc5/libc6 yı kurduk.)</p>
 
-<p><a href="/wp-content/uploads/2011/01/pardus_iraf11.png"><img title="pardus_iraf1" src="/wp-content/uploads/2011/01/pardus_iraf11.png" alt="Hemen Kur bağımlılık sorgusu" width="223" height="160"></a></p>
-<p><strong>Şekil 1. "Hemen Kur" bağımlılık sorgusu</strong></p>
+<figure><a href="/wp-content/uploads/2011/01/pardus_iraf11.png"><img title="pardus_iraf1" src="/wp-content/uploads/2011/01/pardus_iraf11.png" alt="Hemen Kur bağımlılık sorgusu" width="223" height="160"></a><figcaption>Şekil 1. "Hemen Kur" bağımlılık sorgusu</figcaption></figure>
 <pre><code class="language-bash">wget http://yucelkilic.com/yamcinin_gucu/termcap-compat_1.2.3_i386.deb
 
 hemenkur debian termcap-compat_1.2.3_i386.deb</code></pre>
 <p>Ve bu paketin kurulumu tamam. Diğer .DEB paketleri de bu şekilde kurulmalıdır.</p>
-<p><a href="/wp-content/uploads/2011/01/pardus_iraf2.png"><img title="pardus_iraf2" src="/wp-content/uploads/2011/01/pardus_iraf2.png" alt="&quot;Hemen Kur&quot; ile paket kurulumu" width="238" height="170"></a></p>
-<p><strong>Şekil 2. "Hemen Kur" ile paket kurulumu</strong></p>
+<figure><a href="/wp-content/uploads/2011/01/pardus_iraf2.png"><img title="pardus_iraf2" src="/wp-content/uploads/2011/01/pardus_iraf2.png" alt="&quot;Hemen Kur&quot; ile paket kurulumu" width="238" height="170"></a><figcaption>Şekil 2. "Hemen Kur" ile paket kurulumu</figcaption></figure>
 <p>Yine aynı şekilde bağımlılık sorulduğunda “e” tuşuna basıp devam ediyoruz. Sorunsuzca kurulacaktır.</p>
 <p>IRAF için gerekli olan ön paketler kuruldu.</p>
 <p><strong>Adım 2: </strong></p>
 <p>IRAF kullanıcısı oluşturma;</p>
 <p><strong>Pardus &gt; Sistem &gt; Kullanıcı Yöneticisi</strong>'nden şekilde ki gibi “<strong>iraf</strong>” kullanıcısını ekleyiniz. Ev dizinini “<strong>/iraf/iraf/local</strong>” şekline ayarlayınız. Kullanıcı kabuğunu “<strong>/bin/tcsh</strong>” olarak ayarlayınız. Çünkü IRAF programı bu kabukta çalışır. <strong>“Yönetici Hakları”</strong> kutucuğunu<br>
 işaretlemeyi unutmayınız. Kullanıcı grupları sekmesine de girip “<strong>adm</strong>” ve “<strong>sys</strong>” gibi yönetim gruplarına dahil etmeyi unutmayınız.</p>
-<p><a href="/wp-content/uploads/2011/01/pardus_iraf3.png"><img title="pardus_iraf3" src="/wp-content/uploads/2011/01/pardus_iraf3-300x261.png" width="300" height="261"></a></p>
-<p><strong>Şekil 3. "iraf" kullanıcısını Pardus'a ekleme</strong></p>
+<figure><a href="/wp-content/uploads/2011/01/pardus_iraf3.png"><img title="pardus_iraf3" src="/wp-content/uploads/2011/01/pardus_iraf3-300x261.png" width="300" height="261"></a><figcaption>Şekil 3. "iraf" kullanıcısını Pardus'a ekleme</figcaption></figure>
 <p>Şimdi sırasıyla şu komutları veriniz.;</p>
 <p><strong>Root</strong> olun;(su – komutunu veriniz.)</p>
 <pre><code class="language-bash">chown -R iraf /iraf
@@ -170,8 +167,7 @@ mkiraf</code></pre>
 ds9 &amp;</code></pre>
 <p>Bu komutlardan sonra açılan “xgterm” terminaline gidiyoruz. Ve “cl” komutunu veriyoruz.</p>
 <p>(Not “<strong>cl</strong>” komutu <strong>mkiraf </strong>komutundan sonra oluşan<strong> login.cl</strong> ve uparm dizininin olduğu dizinde verilmelidir. “<strong>mkiraf</strong>” komutu kendi “<strong>home</strong>” dizininizin altında dilediğiniz yerde oluşturulabilir. Bu kurulum için ~/IRAF dizininin içinde anlatılmıştır.)</p>
-<p><a href="/wp-content/uploads/2011/01/pardus_ustunde_iraf.png"><img title="pardus_ustunde_iraf" src="/wp-content/uploads/2011/01/pardus_ustunde_iraf.png" alt="IRAF Pardus Üzerinde Koşarken..." width="368" height="277"></a></p>
-<p><strong>Şekil 4. IRAF Pardus Üzerinde Koşarken...</strong></p>
+<figure><a href="/wp-content/uploads/2011/01/pardus_ustunde_iraf.png"><img title="pardus_ustunde_iraf" src="/wp-content/uploads/2011/01/pardus_ustunde_iraf.png" alt="IRAF Pardus Üzerinde Koşarken..." width="368" height="277"></a><figcaption>Şekil 4. IRAF Pardus Üzerinde Koşarken...</figcaption></figure>
 <p>Ve işte her şey hazır! IRAF'ınızı güle güle kullanın;)</p>
 <p><strong>Referanslar:</strong></p>
 <p><strong>1)</strong> <a href="http://geco.phys.columbia.edu/~rubab/iraf/iraf_step_by_step_installation">http://geco.phys.columbia.edu/~rubab/iraf/iraf_step_by_step_installation</a></p>

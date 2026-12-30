@@ -35,8 +35,7 @@ mysql_server başlatılıyor</code></pre>
 <p>Apache'yi kontrol etmek için  web tarayıcımızda ;</p>
 <p><em><strong><a href="http://localhost/">http://localhost</a></strong></em></p>
 <p>adresine gidelim.</p>
-<p><a href="/wp-content/uploads/2010/03/apache_localhost.png"><img title="apache_localhost" src="/wp-content/uploads/2010/03/apache_localhost.png" width="452" height="172"></a></p>
-<p><em><strong>Görüntü 1</strong></em></p>
+<figure><a href="/wp-content/uploads/2010/03/apache_localhost.png"><img title="apache_localhost" src="/wp-content/uploads/2010/03/apache_localhost.png" width="452" height="172"></a><figcaption>Görüntü 1</figcaption></figure>
 <p>Görüldüğü gibi <strong>Apache</strong> sorunsuzca çalışıyor.</p>
 <p><strong>Apache web server'</strong>i yeniden başlattık ve <strong>MySQL</strong>'i çalıştırdık. Şimdi sırada <strong>MySQL</strong> ve <strong>PHP </strong>çalışıyor mu ona bakalım. İlk olarak <strong>MySQL </strong>e bakalım.</p>
 <p>Terminalde;</p>
@@ -65,22 +64,15 @@ phpinfo();
 <p>Sonra Ctrl+X kombinasyonu ile kaydedin çıkın.</p>
 <p><strong>PHP, Apache</strong> ile uyumlu ise bize sistemimizde <strong>Apache, MySQL ve PHP</strong> nin uyumluluğunu gösteren bilgi ile karşılacağız. Bunun için web tarayıcısını tekrar açın ve aşağıdaki linki açınız.</p>
 <p><a href="http://localhost/bilgi.php">http://localhost/bilgi.php</a></p>
-<p><a href="/wp-content/uploads/2010/03/php_bilgi.png"><img title="php_bilgi" src="/wp-content/uploads/2010/03/php_bilgi.png" width="455" height="176"></a></p>
-<p><em><strong>Görüntü 2
-</strong></em></p>
+<figure><a href="/wp-content/uploads/2010/03/php_bilgi.png"><img title="php_bilgi" src="/wp-content/uploads/2010/03/php_bilgi.png" width="455" height="176"></a><figcaption>Görüntü 2</figcaption></figure>
 <p>Görüldüğü gibi her şey yolunda<strong>LAMP Pardus 2009.1</strong> de sorunsuzca çalıştı. Küçük bir işimiz kaldı.<strong> MySQL</strong>'e elimizde olan eski veri tabanını ekleyelim yani <strong>Dump File</strong> ekleyeceğiz.</p>
 <p>Öncelikle MySQL'e ekran görüntüsünde olduğu gibi bağlanalım. Not ben burada örnek olması bakımından “<strong>ogrenci</strong>” veritabanı oluşturup eski verileri içe aktaracağım.;</p>
-<p><a href="/wp-content/uploads/2010/03/mysql_create_a_database.png"><img title="mysql_create_a_database" src="/wp-content/uploads/2010/03/mysql_create_a_database.png" width="437" height="345"></a></p>
-<p><em><strong>Görüntü 3
-</strong></em></p>
+<figure><a href="/wp-content/uploads/2010/03/mysql_create_a_database.png"><img title="mysql_create_a_database" src="/wp-content/uploads/2010/03/mysql_create_a_database.png" width="437" height="345"></a><figcaption>Görüntü 3</figcaption></figure>
 <p>Şimdi eski verileri eklemek için aşağıdaki komuta ihtiyacımız var daha detaylı bilgi için <a href="http://www.cyberciti.biz/faq/import-mysql-dumpfile-sql-datafile-into-my-database/">şu sayfayı</a> inceleyebilirsiniz.</p>
 <pre><code class="language-bash"># mysql -u kullanici_ismi -p -h localhost veritabani_ismi &lt; dosya.sql</code></pre>
 <p>Oluşturulan veritabanına eklenen verileri incelemek için ekran görüntülerini inceleyiniz.</p>
-<p><a href="/wp-content/uploads/2010/03/mysql_importing_dump_files.png"><img title="mysql_importing_dump_files" src="/wp-content/uploads/2010/03/mysql_importing_dump_files.png" width="465" height="368"></a></p>
-<p><em><strong>Görüntü 4
-</strong></em></p>
-<p><a href="/wp-content/uploads/2010/03/tables.png"><img title="tables" src="/wp-content/uploads/2010/03/tables.png" width="458" height="361"></a><em><strong>Görüntü 5
-</strong></em></p>
+<figure><a href="/wp-content/uploads/2010/03/mysql_importing_dump_files.png"><img title="mysql_importing_dump_files" src="/wp-content/uploads/2010/03/mysql_importing_dump_files.png" width="465" height="368"></a><figcaption>Görüntü 4</figcaption></figure>
+<figure><a href="/wp-content/uploads/2010/03/tables.png"><img title="tables" src="/wp-content/uploads/2010/03/tables.png" width="458" height="361"></a><figcaption>Görüntü 5</figcaption></figure>
 <p>Pardus 2009.1 ile işimiz bitti artık:) Şimdi Ubuntu için ne yapacağız ona bakalım.</p>
 <p><strong>UBUNTU &gt;=9.04</strong></p>
 <p>Aslında benim anlatacaklarımda <a href="http://www.howtoforge.com/installing-apache2-with-php5-and-mysql-support-on-ubuntu-9.04-lamp">bu sayfada</a> anlatılanlardan farkı olamayacak ve <em><strong>Pardus 2009.1</strong></em> deki aşamaların aynısını yapacağız fakat kısaca özetleyelim</p>
@@ -119,5 +111,5 @@ phpinfo();
 <p>Ellerinize sağlık iş bitmiştir.</p>
 <p>İşte bu kadar. Görüldüğü gibi her şey çok basit. Bu yüzden korkmayalım <strong>Linux</strong>'tan bırakın sadece biraz araştırma ile her şey çok kolaylaşacak. Hepinize iyi çalışmalar diliyorum.</p>
 <p>Saygılarımla...</p>
-<p>Yücel K.</p>
+<p>Yücel Kılıç</p>
 <p><a href="http://yamci.com">http://yamci.com</a></p>

@@ -9,7 +9,7 @@ tags: ["ubuntu", "zenity", "kabuk programlama", "zenity manual", "bash", "Zenity
 <p>Tabii ki ben de dahil bütün penguenler ne zaman kullandıkları dağıtımla ilgili sorunlar çıksa hemen İnternet'teki online dostlarından yardım almak için yerli yabancı forumlar, bloglar karıştırarak çözüme ulaşırlar. Bunu öngörmek için  Linux kullanmak yeterlidir ve bu kesinlikle çok zevklidir. Bugünlerde okulumla ilgili bir konuyu araştırken bu mesele birden bire bir numaralı araştırma konum oldu. Buna vesile olan sorun ise <a href="http://en.wikipedia.org/wiki/Wpa_supplicant">wpa_supplicant</a> ve <a href="http://en.wikipedia.org/wiki/NetworkManager">Gnome Network Manager</a> arasındaki uyumsuzluk ve birçok <a href="http://en.wikipedia.org/wiki/Software_bug">bug</a>'a neden olan meseleleri araştırmaktı. Bu konuyu çesitli yönlerle anlatan ve çözümü sunduğum uzun bir döküman hazırladım. Ama insanların onu karışık bulacağından ve yazdığım çözümü uygulayarak Linux(Ubuntu)'dan kablosuz ağa bağlanacağından açıkçası emin değildim. Bunun başka bir çözümü olmalıydı. Bütün işlemleri görsel ve tek tıkla yapacak bir şeye ihtiyacım vardı. Bana göre aklımda iki mesele vardı. C ya da Java ile butün her şeyi kendi yapacak bir program yazmalıydım. Fakat sonradan kabuk programlama ile bu işin daha kolay olduğu önerisini aldım üstadlarımdan. Daha sonra değerli arkadaşım Koray ertesi gün bana<a href="http://en.wikipedia.org/wiki/Zenity"> Zenity</a> ile bir bash mucizesi gösterdi ve işte o zaman yapboz tamamlanmış oldu ve çok şey öğrendim ve sizlerle paylaşmak istedim:) Bunun için kullandığım kaynağı en sonda referans belirttim. Yararlı olması dileğiyle...</p>
 <p><em>(Linux'a yeni başlayanlara not: Bu konu ile ilgilenmeyi düşünenler ilk olarak temel unix komutları ve kabuk programlama konusunda temel bilgi düzeyine sahip olmalıdır. Çok zor değildir sakın çekinmeyin.  Biraz bilgi için</em><a href="http://www.belgeler.org/lis/archive-tlkg-lis-6.6.html"><em>belgeler.org</em></a><em> ve</em><a href="http://yunus.hacettepe.edu.tr/%7Eyurdugul/3/indir/KabukProgramlama.pdf"><em>Dr. Halil Yurdugül</em></a><em> hocanın yazırlamış olduğu pdf'i incelerseniz belirli bir seviyeye geleceğinizden kesinlikle eminim.)</em></p>
 <p>Zenity Desktop Application Manual V2.0~2.28.0</p>
-<p><strong>1-Giriş</strong></p>
+<p><strong>1- Giriş</strong></p>
 <p>Zenity aşağıdaki temel uygulamaları oluşturmanıza olanak verir;</p>
 <ul>
 <li>Takvim</li>
@@ -19,7 +19,7 @@ tags: ["ubuntu", "zenity", "kabuk programlama", "zenity manual", "bash", "Zenity
 <li>İleti(Mesaj)</li>
 </ul>
 <p>Hata, Bilgi, Soru, Uyarı</p>
-<p><strong>2-Kullanım</strong></p>
+<p><strong>2- Kullanım</strong></p>
 <p>Yazdığınız scriptlerde kullanıcı ile daha verimli iletişimde bulunmak için Zenity'nin temel görsel öğelerini kullanabilirsiniz...</p>
 <p>Şöyle ki;</p>
 <p>Kullanıcı bilgi diyaloğu oluşturarak, örneğin takvim diyaloğu; kullanıcıya takvimden tarihi seçtirebilir veya dosya seçme diyaloğu ile dosyalarını seçmesini çok rahat hale getirebilirsiniz...Bir başka diyalog ekleyerek kullanıcının bilgilenmesini sağlayabilirsiniz.Örneğin, ilerleme çubuğu(progress dialog) ekleyerek kullanıcıya işlemin durumu hakkında bilgi verdirebilirsiniz veya uyarı iletisi ile kullanıcıyı durumdan haberdar edebilirsiniz. Eğer bu diyaloglar kullanıcı tarafından kapatılırsa, Zenity standart bir text hatası oluşturacaktır</p>
@@ -29,10 +29,10 @@ tags: ["ubuntu", "zenity", "kabuk programlama", "zenity manual", "bash", "Zenity
 <p>Bu şekilde kullanmayınız;</p>
 <pre><code class="language-bash">zenity --calendar --title=Tatil Planı</code></pre>
 <p>Eğer tırnak işareti kullanmazsanız bazı beklenmedik sonuçlarla karşılabilirsiniz...</p>
-<p><strong>2- a)Kısayol tuşları</strong></p>
+<p><strong>2- a) Kısayol tuşları</strong></p>
 <p>Kısa yol tuşları çoğu zaman kullanıcıya klavye ve fareden daha fazla kullanışlı olur ve çoğumuz onlara alışmışızdır. Her kısa yol tuşu menu veya diyalog pencereleri üzerinde altı çizili olarak bulunurlar.Bazı Zenity diyalogları kısayol tuşlarını desteklerler. Bir kısa yol tuşu oluşturmak için aşağıdaki örneği inceleyelim ;</p>
 <p>"Bir isim seçin".</p>
-<p><strong>2- b)Çıkış Kodları</strong></p>
+<p><strong>2- b) Çıkış Kodları</strong></p>
 <p>Zenity aşağıdaki çıkış kodlarını döndürür.</p>
 <table>
 <tbody>
@@ -54,7 +54,7 @@ tags: ["ubuntu", "zenity", "kabuk programlama", "zenity manual", "bash", "Zenity
 </tr>
 </tbody>
 </table>
-<p><strong>2- c)Genel Seçenekler</strong></p>
+<p><strong>2- c) Genel Seçenekler</strong></p>
 <p>Application Options:</p>
 <pre><code class="language-bash">zenity -- [arguman]</code></pre>
 <table>
@@ -122,7 +122,7 @@ tags: ["ubuntu", "zenity", "kabuk programlama", "zenity manual", "bash", "Zenity
 <p>Diyalog penceresinin genişliğini düzenler..</p>
 <pre><code class="language-bash">--height=yukseklik</code></pre>
 <p>Diyalog penceresinin yüksekliğini düzenler...</p>
-<p><strong>2- d)Yardım Seçeneği</strong></p>
+<p><strong>2- d) Yardım Seçeneği</strong></p>
 <p>Zenity'in bir diyaloğu hakkında yardım almak için ;</p>
 <pre><code class="language-bash">#zenity --help --[arguman]</code></pre>
 <p>şeklinde komut verilebilir.</p>
@@ -130,13 +130,14 @@ tags: ["ubuntu", "zenity", "kabuk programlama", "zenity manual", "bash", "Zenity
 <pre><code class="language-bash">#zenity --about</code></pre>
 <p>Zenity versiyon bilgisi için ;</p>
 <pre><code class="language-bash"># zenity --version</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_virsion.jpg"><img title="zenity_version" src="/wp-content/uploads/2010/01/zenity_virsion.jpg" width="313" height="212"></a>komutları verilerek bilgi sahibi olunabilir.</p>
+<p><a href="/wp-content/uploads/2010/01/zenity_virsion.jpg"><img title="zenity_version" src="/wp-content/uploads/2010/01/zenity_virsion.jpg" width="313" height="212"></a></p>
+<p>komutları verilerek bilgi sahibi olunabilir.</p>
 <p>(Not: Bu çalışmada anlatılanlar v2 ve 2.28.0 üzerinde denenenlerdir.)</p>
-<p><strong>2- e)GTK+ Seçeneği</strong></p>
+<p><strong>2- e) GTK+ Seçeneği</strong></p>
 <p>Zenity standart GTK+ seçeneğini de destekler. Daha fazla GTK+ seçeneği hakkında bilgi edinmek için</p>
 <pre><code class="language-bash">#zenity -?</code></pre>
 <p>komutunu veriniz.</p>
-<p><strong>3-Calendar Dialog</strong></p>
+<p><strong>3- Calendar Dialog</strong></p>
 <p><strong>--calendar</strong> seçeneğini kullanarak bir takvim oluşturabilirsiniz.  Eğer komut satırında belirli bir tarih formatı belirtmezseniz Zenity hata verecektir.Eğer bir tarih seçilmezse Zenity şimdiki zamanı gösterir.</p>
 <p>Takvim seçeneği aşağıdaki seçenekleri destekler.</p>
 <pre><code class="language-bash">--text=metin</code></pre>
@@ -165,8 +166,8 @@ then echo $?
 else echo "Tarih seçilmedi."
 
 fi</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_takvim.jpg"><img title="zenity_takvim" src="/wp-content/uploads/2010/01/zenity_takvim.jpg" width="270" height="321"></a><strong>Figür 1 Takvim Diyalog Örneği</strong></p>
-<p><strong>4-Dosya Seçim Penceresi</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_takvim.jpg"><img title="zenity_takvim" src="/wp-content/uploads/2010/01/zenity_takvim.jpg" width="270" height="321"></a><figcaption>Figür 1 Takvim Diyalog Örneği</figcaption></figure>
+<p><strong>4- Dosya Seçim Penceresi</strong></p>
 <p><strong>--file-selection</strong> seçeneğini kullanarak dosya seçim penceresi oluşturabilirsiniz. Zenity'nin dosya seçim 	penceresi varsayılan olarak dosya seçimi sonrasında seçilen dosyayı açması için ayarlanmıştır.</p>
 <p>Dosya seçim penceresi aşağıdaki özellikleri destekler;</p>
 <pre><code class="language-bash">--filename=Dosya_ismi</code></pre>
@@ -199,8 +200,8 @@ echo "Hiçbir dosya seçilmedi.";;
 echo "Hiçbir dosya seçilmedi.";;
 
 esac</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_file_selection.jpg"><img title="zenity_file_selection" src="/wp-content/uploads/2010/01/zenity_file_selection.jpg" width="413" height="304"></a><strong>Figür 2 Dosya Seçim Penceresi Örneği</strong></p>
-<p><strong>5-Bildirim Simgesi</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_file_selection.jpg"><img title="zenity_file_selection" src="/wp-content/uploads/2010/01/zenity_file_selection.jpg" width="413" height="304"></a><figcaption>Figür 2 Dosya Seçim Penceresi Örneği</figcaption></figure>
+<p><strong>5- Bildirim Simgesi</strong></p>
 <pre><code class="language-bash">--text=text</code></pre>
 <p>Bildirim menüsünde belirlenen bildirimi göstermek için kullanılır.</p>
 <p>Aşağıdaki script size nasıl bir<strong> “Bildirim Simgesi”</strong> oluşturulması husunda yardımcı olacaktır;</p>
@@ -211,8 +212,8 @@ zenity --notification\
 --window-icon="Bilgi" \
 
 --text="Sistemin güncellenmesi gerekmektedir!"</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_notification.jpg"><img title="zenity_notification" src="/wp-content/uploads/2010/01/zenity_notification.jpg" width="273" height="50"></a><strong>Figür 3 Bildirim Diyalog Örneği</strong></p>
-<p><strong>6-Liste Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_notification.jpg"><img title="zenity_notification" src="/wp-content/uploads/2010/01/zenity_notification.jpg" width="273" height="50"></a><figcaption>Figür 3 Bildirim Diyalog Örneği</figcaption></figure>
+<p><strong>6- Liste Diyaloğu</strong></p>
 <p><strong>--list</strong> seçeneğini kullanarak liste diyaloğu oluşturabilirsiniz. Zenity varsayılan olarak seçilen satırın sadece ilk sütununa girilen değeri döndürür.</p>
 <pre><code class="language-bash">--column=sutun</code></pre>
 <p>Sütun oluşturmak için kullanılır ve sütun bilgisi için  --column seçeneği kullanılır.</p>
@@ -242,12 +243,12 @@ Normal 350MB "Sadece çok kullanılan bileşenler kurulacaktır." \
 Özel Belirlenmedi "Kurulacak öğeleri kullanıcı belirleyecek." \
 
 Tam 500MB "Bilgisayarınıza programın bütün bileşenleri kurulacaktır"</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_list.jpg"><img title="zenity_list" src="/wp-content/uploads/2010/01/zenity_list.jpg" width="450" height="210"></a><strong>Figür 4 Liste Diyalog Örneği</strong></p>
-<p><strong>7-İleti(Mesaj) Diyalogları</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_list.jpg"><img title="zenity_list" src="/wp-content/uploads/2010/01/zenity_list.jpg" width="450" height="210"></a><figcaption>Figür 4 Liste Diyalog Örneği</figcaption></figure>
+<p><strong>7- İleti(Mesaj) Diyalogları</strong></p>
 <p>Zenity ile dört farklı ileti diyaloğu oluşturabilirsiniz.</p>
 <p>Error(Hata), Information(Bilgi) , Question(Soru), Warning(Uyarı)</p>
 <p>Dört ileti seçeneğinde de –text seçeneği ile görüntülenecek metini belirleyebiliriz.</p>
-<p><strong>7- a)Error Dialog</strong></p>
+<p><strong>7- a) Error Dialog</strong></p>
 <p><strong>--error</strong> seçeneğini kullanarak hata iletisi oluşturabilirsiniz.</p>
 <p>Aşağıdaki script örneği bunu daha iyi açıklayacaktır.</p>
 <pre><code class="language-bash">#!/bin/bash
@@ -257,8 +258,8 @@ zenity --error \
 --title="Hata" \
 
 --text="/etc/wpa_supplicant.conf dosyası bulunamadı!"</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_error.png"><img title="zenity_error" src="/wp-content/uploads/2010/01/zenity_error.png" width="400" height="161"></a><strong>Figür 5 Hata Diyalog Örneği</strong></p>
-<p><strong>7- b)Bilgi Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_error.png"><img title="zenity_error" src="/wp-content/uploads/2010/01/zenity_error.png" width="400" height="161"></a><figcaption>Figür 5 Hata Diyalog Örneği</figcaption></figure>
+<p><strong>7- b) Bilgi Diyaloğu</strong></p>
 <p><strong>--info</strong> seçeneğini kullanarak bilgi diyaloğunu oluşturabilirsiniz.</p>
 <p>Aşağıdaki script örneği bunu daha iyi açıklayacaktır.;</p>
 <pre><code class="language-bash">#!/bin/bash
@@ -268,8 +269,8 @@ zenity --info \
 --title="Bilgi" \
 
 --text="Kurulum tamamlandı."</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_info.jpg"><img title="zenity_info" src="/wp-content/uploads/2010/01/zenity_info.jpg" width="229" height="151"></a><strong>Figür 6 Bilgi Diyalog Örneği</strong></p>
-<p><strong>7- c)Soru Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_info.jpg"><img title="zenity_info" src="/wp-content/uploads/2010/01/zenity_info.jpg" width="229" height="151"></a><figcaption>Figür 6 Bilgi Diyalog Örneği</figcaption></figure>
+<p><strong>7- c) Soru Diyaloğu</strong></p>
 <p><strong>--question</strong> seçeneğini kullanarak soru diyaloğu oluşturabilirsiniz.</p>
 <p>Aşağıdaki script örneği bunu daha iyi açıklayacaktır.;</p>
 <pre><code class="language-bash">#!/bin/bash
@@ -279,8 +280,8 @@ zenity --question \
 --title="Soru" \
 
 --text="Çıkmak istediğinizden emin misiniz?"</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity.question.jpg"><img title="zenity.question" src="/wp-content/uploads/2010/01/zenity.question.jpg" width="330" height="147"></a><strong>Figür7 Soru Diyalog Örneği</strong></p>
-<p><strong>7- d)Uyarı Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity.question.jpg"><img title="zenity.question" src="/wp-content/uploads/2010/01/zenity.question.jpg" width="330" height="147"></a><figcaption>Figür 7 Soru Diyalog Örneği</figcaption></figure>
+<p><strong>7- d) Uyarı Diyaloğu</strong></p>
 <p><strong>--warning</strong> seçeneğini kullanarak uyarı diyaloğu oluşturabilirsiniz.</p>
 <p>Aşağıdaki script örneği bunu daha iyi açıklayacaktır.;</p>
 <pre><code class="language-bash">#!/bin/bash
@@ -290,8 +291,8 @@ zenity --warning \
 --title="Uyarı" \
 
 --text="Dosyayı kayıt etmediniz!"</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_uyari.jpg"><img title="zenity_uyari" src="/wp-content/uploads/2010/01/zenity_uyari.jpg" width="256" height="149"></a><strong>Figür 8 Uyarı Diyalog Örneği</strong></p>
-<p><strong>8-İlerleme Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_uyari.jpg"><img title="zenity_uyari" src="/wp-content/uploads/2010/01/zenity_uyari.jpg" width="256" height="149"></a><figcaption>Figür 8 Uyarı Diyalog Örneği</figcaption></figure>
+<p><strong>8- İlerleme Diyaloğu</strong></p>
 <p><strong>--progress</strong> seçeneğini kullanarak ilerleme diyaloğu oluşturabilirsiniz. Zenity standart dosyadan verileri okurken satır satır okur ve “#” karakterini görünce o satırdaki veri ile durumu günceller. Eğer satır başında sayı da varsa bunu işlemin yüzdesi olarak algılar ve ona göre işlem yapar.</p>
 <p>İlerleme diyaloğu aşağıdaki seçenekleri destekler.</p>
 <pre><code class="language-bash">--text=text</code></pre>
@@ -340,8 +341,8 @@ zenity --error \
 --text="Kurulum İptal Edildi."
 
 fi</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_progress.jpg"><img title="zenity_progress" src="/wp-content/uploads/2010/01/zenity_progress.jpg" width="230" height="130"></a><strong>Figür 9 İlerleme Diyaloğu Örneği</strong></p>
-<p><strong>9-Metin  Giriş Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_progress.jpg"><img title="zenity_progress" src="/wp-content/uploads/2010/01/zenity_progress.jpg" width="230" height="130"></a><figcaption>Figür 9 İlerleme Diyaloğu Örneği</figcaption></figure>
+<p><strong>9- Metin  Giriş Diyaloğu</strong></p>
 <p><strong>--entry </strong>seçeneğini kullanarak metin giriş diyaloğu oluşturabilirsiniz.</p>
 <p>Metin girişi diyaloğu aşağıdaki seçenekleri destekler;</p>
 <pre><code class="language-bash">--text=metin</code></pre>
@@ -368,7 +369,7 @@ then echo $?
 else echo "Parola girilmedi."
 
 fi</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_text1.jpg"><img title="zenity_text1" src="/wp-content/uploads/2010/01/zenity_text1.jpg" width="205" height="143"></a><strong>Figür 10 Metin Girişi Diyaloğu Örneği</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_text1.jpg"><img title="zenity_text1" src="/wp-content/uploads/2010/01/zenity_text1.jpg" width="205" height="143"></a><figcaption>Figür 10 Metin Girişi Diyaloğu Örneği</figcaption></figure>
 <pre><code class="language-bash">#!/bin/bash
 
 zenity --entry \
@@ -376,8 +377,8 @@ zenity --entry \
 --title="Kullanıcı Adı" \
 
 --text="Kullanıcı Adınızı Giriniz:"</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_text2.jpg"><img title="zenity_text2" src="/wp-content/uploads/2010/01/zenity_text2.jpg" width="205" height="142"></a><strong>Figür 11 Metin Girişi Diyaloğu Örneği</strong></p>
-<p><strong>10-Metin Bilgi Diyaloğu</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_text2.jpg"><img title="zenity_text2" src="/wp-content/uploads/2010/01/zenity_text2.jpg" width="205" height="142"></a><figcaption>Figür 11 Metin Girişi Diyaloğu Örneği</figcaption></figure>
+<p><strong>10- Metin Bilgi Diyaloğu</strong></p>
 <p><strong>--text-info</strong> seçeneğini kullanarak metin bilgi diyaloğu oluşturabilirsiniz.</p>
 <p>Metin Bilgi Diyaloğu aşağıdaki seçenekleri destekler;</p>
 <pre><code class="language-bash">--filename=dosya_adi</code></pre>
@@ -412,7 +413,7 @@ echo "Dosya seçilmedi.";;
 echo "Dosya seçilmedi.";;
 
 esac</code></pre>
-<p><a href="/wp-content/uploads/2010/01/zenity_list_dialog.jpg"><img title="zenity_metin_bilgi" src="/wp-content/uploads/2010/01/zenity_list_dialog.jpg" width="414" height="556"></a><strong>Figür 12 Metin Bilgi Diyaloğu Örneği</strong></p>
+<figure><a href="/wp-content/uploads/2010/01/zenity_list_dialog.jpg"><img title="zenity_metin_bilgi" src="/wp-content/uploads/2010/01/zenity_list_dialog.jpg" width="414" height="556"></a><figcaption>Figür 12 Metin Bilgi Diyaloğu Örneği</figcaption></figure>
 <p>Evet Zenity'nin kabuk programlama açısından ne kadar önemli bir gui ortamı sunduğunu anlamış olduk. Yararlandığım kaynağı Türkçe'ye çevirirken elbette birçok hata yapmışımdır ama pek çok şeyi deneyerek ve yeni yöntemleri ekyerek yazdığımdan emin olabilirsiniz. Hatta edindiğim yeni bilgileri de mutlaka ekleyeceğimden emin olunuz. Bu konuyu daha derinlemesine anlatacak arkadaşlara başlangıç seviyesinde bir Zenity rehberi hazırlayabildiysem ne mutlu bana.  Kaynağı oluşturma aşamasında oluşturduğum  dosyalarıda yazının sonuna ekledim inceleyebilirsiniz.</p>
 <p>Saygılarımla...</p>
 <p><em>Linux! Özgürlük! Bilgi! Bilim!</em></p>
