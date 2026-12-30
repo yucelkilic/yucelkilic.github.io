@@ -19,6 +19,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -77,7 +78,7 @@ def author_name(raw):
     if "," in name:
         last, first = (x.strip() for x in name.split(",", 1))
         name = f"{first} {last}"
-    return name
+    return unicodedata.normalize("NFC", name).replace("KiliÇ", "Kiliç")  # a typo in one NASA/ADS record
 
 
 def author_html(raw):
@@ -157,7 +158,7 @@ def load_papers():
 
 def add_papers(name, source, entries, records, papers, by_key, known):
     for e in entries:
-        title = tex(e.get("title", "")).strip("{} ")
+        title = re.sub(r"(?<=[A-Z])_(?=\d)", "", tex(e.get("title", "")).strip("{} "))  # 1995 SM_55
         year = re.search(r"\d{4}", e.get("year", ""))
         if not year:
             sys.exit(f"{name}: {e['ID']} has no year")
