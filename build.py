@@ -194,7 +194,9 @@ def add_papers(name, source, entries, records, papers, by_key, known):
             links.append(("NASA/ADS", re.sub(r"^https?://adsabs\.harvard\.edu", "https://ui.adsabs.harvard.edu", ads)))
         if doi:
             links.append(("DOI", f"https://doi.org/{doi}"))
-        if e.get("eprint"):
+        if e.get("eprint") and e.get("archiveprefix") == "ascl":  # software in the Astrophysics Source Code Library
+            links.append(("ASCL", f"https://ascl.net/{e['eprint']}"))
+        elif e.get("eprint"):
             links.append(("arXiv", f"https://arxiv.org/abs/{e['eprint']}"))
         if url and "adsabs" not in url and "doi.org" not in url and not (doi and "sciencedirect" in url):
             links.append(("PDF" if url.lower().endswith(".pdf") else "Link", "https:" + url if url.startswith("//") else url))
