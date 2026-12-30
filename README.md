@@ -46,3 +46,11 @@ GitHub Actions refreshes the list from NASA/ADS every Monday (`update_papers.py`
 3. Start the first update with *Actions > Build and deploy > Run workflow*.
 
 The search is the ORCID query `ads_query` in `content/site.yml`. If a paper is missing, claim it with ORCID in ADS.
+
+## License
+
+You are welcome to use this code for your own site. It is free under the [MIT License](LICENSE).
+
+The texts, blog posts and photos are © Yücel Kılıç; please ask before using them. Logos, journal abstracts and some
+images in the old posts belong to their owners. To start your own site, replace everything in `content/`, the images in
+`static/`, and the domain in `static/CNAME`.
