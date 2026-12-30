@@ -21,11 +21,11 @@ contact:
   scholar: https://scholar.google.com/citations?user=QkqfqgUAAAAJ&hl=en
   profiles:
     - [ORCID, "0000-0001-8641-0796", "https://orcid.org/0000-0001-8641-0796", orcid.svg]
-    - [NASA/ADS, publications, "https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-8641-0796&sort=date%20desc"]
-    - [Google Scholar, profile, "https://scholar.google.com/citations?user=QkqfqgUAAAAJ"]
-    - [GitHub, yucelkilic, "https://github.com/yucelkilic"]
-    - [LinkedIn, yucelkilic, "https://www.linkedin.com/in/yucelkilic"]
-    - [AstroGen, academic family tree, "https://astrogen.aas.org/front/searchdetails.php?agnumber=74490"]
+    - [NASA/ADS, publications, "https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-8641-0796&sort=date%20desc", ads.svg]
+    - [Google Scholar, profile, "https://scholar.google.com/citations?user=QkqfqgUAAAAJ", scholar.svg]
+    - [GitHub, yucelkilic, "https://github.com/yucelkilic", github.svg]
+    - [LinkedIn, yucelkilic, "https://www.linkedin.com/in/yucelkilic", linkedin.svg]
+    - [AstroGen, academic family tree, "https://astrogen.aas.org/front/searchdetails.php?agnumber=74490", family-tree.svg]
   address:
     - Instituto de Astrofísica de Andalucía (CSIC)
     - Glorieta de la Astronomía s/n

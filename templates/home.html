@@ -15,7 +15,7 @@
   <section>
     <h2>Contact</h2>
     <dl class="contact">
-      <div><dt>E-mail</dt><dd>{{ site.contact.email }}</dd></div>
+      <div><dt>E-mail</dt><dd><img class="icon" src="/img/mail.svg" alt="" width="18" height="18"> {{ site.contact.email }}</dd></div>
     {% for p in site.contact.profiles %}
       <div><dt>{{ p[0] }}</dt><dd>{% if p[3] is defined %}<img class="icon" src="/img/{{ p[3] }}" alt="" width="18" height="18"> {% endif %}<a href="{{ p[2] }}">{{ p[1] }}</a></dd></div>
     {% endfor %}
