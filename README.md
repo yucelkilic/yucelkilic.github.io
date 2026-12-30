@@ -1,6 +1,6 @@
 # yucelkilic.github.io
 
-Personal academic site of Yücel Kılıç: https://yucelkilic.github.io
+Personal academic site of Yücel Kılıç: https://yucelkilic.com
 
 There is no theme. `build.py` turns the content files into plain HTML.
 
@@ -46,9 +46,3 @@ GitHub Actions refreshes the list from NASA/ADS every Monday (`update_papers.py`
 3. Start the first update with *Actions > Build and deploy > Run workflow*.
 
 The search is the ORCID query `ads_query` in `content/site.yml`. If a paper is missing, claim it with ORCID in ADS.
-
-## Files of the old blog
-
-Old images go under `static/` with their original paths (`static/wp-content/uploads/...`, `static/yamcinin_gucu/...`)
-and then appear in the posts. `python build.py --missing` lists the ones still missing.
-Database dumps and WordPress backups must **not** be added to this repository.
