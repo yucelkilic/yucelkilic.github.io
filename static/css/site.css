@@ -48,7 +48,14 @@ h3 { font-size: 1.05rem; margin: 0; }
 .intro p { margin: 0 0 1rem; }
 .intro p:last-child { margin: 0; }
 .intro .tagline { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.2rem; color: var(--muted); margin: 0 0 1rem; }
-.intro h1:has(+ .tagline) { margin-bottom: .15rem; }
+.name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-bottom: .15rem; }
+.name h1 { margin: 0; }
+.names { position: relative; font-size: .85rem; color: var(--muted); }
+.names button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dotted; padding: 0; cursor: default; }
+.names:hover button { color: var(--link); }
+.names ul { display: none; position: absolute; z-index: 1; top: 100%; left: 0; margin: .4rem 0 0; padding: .5rem .9rem; list-style: none; white-space: nowrap; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgb(0 0 0 / .12); }
+.names ul::before { content: ""; position: absolute; inset: -.6rem 0 100%; } /* keeps it open on the way down */
+.names:hover ul, .names:focus-within ul { display: block; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
 .contact { margin: 0; }
 .contact div { display: flex; gap: 1rem; padding: .2rem 0; }

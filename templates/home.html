@@ -3,7 +3,10 @@
 <div class="hero">
   <img class="portrait" src="/img/profile.jpg" width="460" height="575" alt="Portrait of {{ site.name }}">
   <div class="intro">
-    <h1>{{ site.title }}</h1>
+    <div class="name">
+      <h1>{{ site.title }}</h1>
+      <div class="names"><button type="button">Other names</button><ul>{% for n in site.other_names %}<li>{{ n }}</li>{% endfor %}</ul></div>
+    </div>
     <p class="tagline">{{ site.tagline }}</p>
     {{ body }}
   </div>

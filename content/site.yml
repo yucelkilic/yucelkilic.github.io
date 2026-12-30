@@ -1,6 +1,7 @@
 name: Yücel Kılıç
 title: Dr. Yücel Kılıç
 tagline: Just another astronomer
+other_names: [Yucel Kilic, Y. Kilic, "Kilic, Y."]   # shown when the pointer is on "Other names" on the home page
 description: Planetary scientist working on stellar occultations by trans-Neptunian objects, Centaurs and asteroids.
 url: https://yucelkilic.com   # the domain is also in static/CNAME
 
