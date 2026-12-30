@@ -17,15 +17,21 @@ sections:
         text: |
           Expert astronomer, speaker and member of the coordination team at the national festivals that bring the public
           together with astronomers and telescopes under dark skies.
-      - title: Popular science writing
+  - title: Popular science writing
+    items:
+      - text: Articles in magazines such as *Bilim ve Teknik*, *Popular Science* and *All About Space*.
+      - title: Betelgeuse'un Gökyüzünden Kaybolmasını İzlemeye Hazır mısınız?
+        url: https://dmags.net/magazine/xj974e734a5t4i4
+        when: Dec 2023
         text: |
-          Articles in magazines such as *Bilim ve Teknik*, *Popular Science* and *All About Space*.
-
-          - [Betelgeuse'un Gökyüzünden Kaybolmasını İzlemeye Hazır mısınız?](https://dmags.net/magazine/xj974e734a5t4i4) (on the occultation of Betelgeuse by the asteroid
-            (319) Leona), **Yücel Kılıç**, *All About Space Türkiye* 25, December 2023
-          - [TÜBİTAK Ulusal Gözlemevi Heyecan Veren NASA DART Görevi Takibinde!](https://services.tubitak.gov.tr/edergi/yazi.pdf?dergiKodu=4&cilt=56&sayi=660&sayfa=28&yil=2022&ay=11&yaziid=47247)
-            (on following NASA's DART mission from the TÜBİTAK National Observatory), **Yücel Kılıç**, Orhan Erece and Tuncay Özışık,
-            *Bilim ve Teknik* 660, November 2022
+          **Yücel Kılıç**, *All About Space Türkiye* 25.
+          On the occultation of Betelgeuse by the asteroid (319) Leona.
+      - title: TÜBİTAK Ulusal Gözlemevi Heyecan Veren NASA DART Görevi Takibinde!
+        url: https://services.tubitak.gov.tr/edergi/yazi.pdf?dergiKodu=4&cilt=56&sayi=660&sayfa=28&yil=2022&ay=11&yaziid=47247
+        when: Nov 2022
+        text: |
+          **Yücel Kılıç**, Orhan Erece and Tuncay Özışık, *Bilim ve Teknik* 660.
+          On following NASA's DART mission from the TÜBİTAK National Observatory.
   - title: Free software
     items:
       - title: Pardus
