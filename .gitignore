@@ -9,6 +9,7 @@ __pycache__/
 wp-config.php
 
 # Local working rules, not part of the site
+AGENTS.md
 CLAUDE.md
 CLAUDE.local.md
 .claude/
