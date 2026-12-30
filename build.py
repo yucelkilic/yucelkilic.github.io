@@ -110,8 +110,10 @@ def read_bib(name):
 def kind_of(e, venue, ads):
     """Section of the publications page an entry belongs to; None leaves it out."""
     if ads:
-        if ads["doctype"] in ("phdthesis", "mastersthesis"):
-            return None  # these have their own page
+        if ads["doctype"] in ("phdthesis", "mastersthesis", "proposal"):
+            return None  # theses come from theses.yml, observing proposals are not listed
+        if venue.startswith("GRB Coordinates"):
+            return "circulars"
         if ads["doctype"] in ("article", "eprint", "letter"):
             return "articles"
         if ads["doctype"] in ("inbook", "book"):
@@ -165,6 +167,8 @@ def add_papers(name, source, entries, records, papers, by_key, known):
         same = same_title or (known[doi.lower()] if doi else []) or (known[e["eprint"]] if e.get("eprint") else [])
         if same:
             by_key[e["ID"]] = same[0]
+            if same[0]["from_ads"] and name == "papers.bib":  # links on the site use the papers.bib key
+                same[0].update(id=slugify(e["ID"]), from_ads=False)
             if e["ENTRYTYPE"] == "incollection":  # ADS lists some book chapters as preprints
                 same[0].update(kind="chapters", venue=tex(e["booktitle"]))
             continue
@@ -196,6 +200,7 @@ def add_papers(name, source, entries, records, papers, by_key, known):
         bib = re.search(r"@\w+\s*\{\s*" + re.escape(e["ID"]) + r"\s*,.*?(?=\n@|\Z)", source, re.S)
         paper = {
             "id": slugify(e["ID"]), "key": e["ID"], "kind": kind, "title": title, "year": int(year[0]),
+            "from_ads": name == "ads.bib",
             "month": month, "authors": author_html(e.get("author")), "venue": venue, "where": ", ".join(where),
             "note": tex(e.get("note", "")) if kind == "talks" and "peaker" in e.get("note", "") else "",
             "links": links, "abstract": tex(e.get("abstract", "")), "bibtex": bib[0].strip() if bib else "",
