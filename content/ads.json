@@ -1,0 +1,255 @@
+{
+ "updated": "2026-12-30",
+ "records": {
+  "2026NatAs..10.1644R": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2026A&A...713A.291E": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 1
+  },
+  "2026SciA...12h4794S": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2026ApJ..1008..159M": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 3
+  },
+  "2026AJ....172..120C": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2026A&A...712A.124L": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 3
+  },
+  "2026ApJ..1007..102D": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 2
+  },
+  "2026A&A...711A.268G": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2026ApJ..1002L..37F": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 4
+  },
+  "2026MNRAS.548ag692O": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 1
+  },
+  "2026A&A...707A..70K": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 3
+  },
+  "2026A&A...708C...1R": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2025A&A...703A.147O": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2025ApJ...992L..19P": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 20
+  },
+  "2025AJ....170..160F": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2025PARep...3...29A": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 1
+  },
+  "2025A&A...697A..62R": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 7
+  },
+  "2025A&A...697A.157G": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 1
+  },
+  "2025A&A...694A..94H": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 21
+  },
+  "2025PSJ.....6...48R": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 14
+  },
+  "2024A&A...689A..82R": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 5
+  },
+  "2024A&A...684A.190B": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 9
+  },
+  "2024A&A...683C...4P": {
+   "doctype": "article",
+   "refereed": false,
+   "citations": 1
+  },
+  "2024A&A...682L..24S": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 11
+  },
+  "2023A&A...678A.167R": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 29
+  },
+  "2023A&A...673L...4P": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 67
+  },
+  "2022A&A...664A.130S": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 24
+  },
+  "2022MNRAS.511.1167G": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 58
+  },
+  "2021DPS....5330711V": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2021EPSC...15..440R": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 1
+  },
+  "2021RMxAC..53...18D": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 0
+  },
+  "2020IAUGA..30...43K": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2020A&A...633A..98W": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 51
+  },
+  "2019yCat..36330098W": {
+   "doctype": "dataset",
+   "refereed": false,
+   "citations": 0
+  },
+  "2019EGUGA..2111305H": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2018AGUFM.G51F0529A": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2018IAUS..330...94K": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 1
+  },
+  "2018GCN.23127....1K": {
+   "doctype": "newsletter",
+   "refereed": false,
+   "citations": 0
+  },
+  "2017ascl.soft04010A": {
+   "doctype": "software",
+   "refereed": false,
+   "citations": 0
+  },
+  "2016RMxAC..48...38K": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 2
+  },
+  "2016RMxAC..48...40S": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 0
+  },
+  "2016CoPhC.207..524A": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
+  "2016cosp...41E.997K": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2015ASPC..496..299N": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 1
+  },
+  "2015IBVS.6128....1T": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 2
+  },
+  "2014RMxAC..45...28Y": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 0
+  },
+  "2014RMxAC..45...30G": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 0
+  },
+  "2013IBVS.6075....1G": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 12
+  },
+  "2012IBVS.6041....1D": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 6
+  },
+  "2012IBVS.6039....1G": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 10
+  }
+ }
+}
