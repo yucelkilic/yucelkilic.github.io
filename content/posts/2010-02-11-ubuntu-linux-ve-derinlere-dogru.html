@@ -1,0 +1,205 @@
+---
+title: "UBUNTU, LINUX VE DERİNLERE DOĞRU"
+date: "2010-02-11"
+slug: "ubuntu-linux-ve-derinlere-dogru"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["kabuk programlama", "linux ile programlama ve görsellik", "zenity", "gnome uygulama kısayolları ekleme", "linux aktif program durdurma"]
+---
+<p>Son zamanlarda naçizane ve kendi çapımda kablosuz ağ yönetimi ile ilgili Ubuntu üzerinde bir bash script oluşturmaya çalışıyorum. Daha önce de zaten <a href="/kabuk-programlama-ve-zenity-mucizesi/">"ZENITY İLE KABUK PROGRAMLAMA MUCİZESİ"</a> adlı yazımda da bahsetmiştim projeden. Zaman geçti projeyi tamamladım, bu süreçte Linux üzerinde derinlere dalarken Gnome masaüstü Ubuntu da hergün kullandığımız o ikonların, programların nerelerden nasıl çağırıldığı husunda güzel şeyler öğrendim ve sizlerle paylaşmak istedim.</p>
+<p>Öncelikle hepimiz hergün bilgisayarın başına geçince birçok programı çalıştırıyoruz ve amacımıza göre onu kullanıyoruz. Ama o program ne yapıyor, nerelerden yaralanıyor, nerelere erişiyor diye pek ben de dahil sormuyoruz. Fakat iş programı yazmaya gelince birden bire bunların hepsini düşünmeye başlıyorsunuz mecburen. Çünkü insanlar (son kullanıcılar) artık işlerini kodla halletmek istemiyorlar. Evet özellikle Linux kullanıcıları işlerini terminal aracalığı ile yapmayı seviyorlar ama bütün herkese hitap etmek istiyorsak bu özelliğimizi değiştirmemiz gerekiyor. Herneyse biz konumuza geri dönelim. Her işini grafik ekrandan yapan kullanıcı bir programdan neler ister bunları düşünelim ilk önce. Çünkü bu soru basit gibi duruyor ama aslınca çok önemli bir soru. Ben hala tam olarak cevabını bulamadım. Güya cevabını aldığım durumları sizlerle paylaşacağım örneğin ;</p>
+<ul>
+<li>Program kolay kurulmalı ve kurulum aşamasında kullanıcı iyi yönlendirilmeli.</li>
+<li>Eğer program hayati önem taşıyorsa (Network Manager gibi) her açılışta kendiliğinden çalışmalı. Yani <strong><em>autostartup</em></strong> özelliğine o programı eklemeli.</li>
+</ul>
+<ul>
+<li>Masaüstünde kısayolu olmalı ve adam gibi bir icon'u olmalı.</li>
+</ul>
+<ul>
+<li><em><strong>Applications</strong></em> menüsü altına kendi kategorisine göre eklenmeli.</li>
+</ul>
+<ul>
+<li>Program yaptığı iş hakkında kullanıcıyı bilgilendirmeli ve bunları yaparkende işlemciyi yormamalı.</li>
+</ul>
+<ul>
+<li>Program istenildiği anda kaldırılmalı. Yani <em><strong>uninstall</strong></em> özelliği eklenmeli.</li>
+</ul>
+<ul>
+<li>Bunları yaparken de kullanıcıyı çok gerekli olmadıkça terminalle muhattap etmeden herşeyi <em><strong>GUI</strong></em> ile yerine getirilmeli.</li>
+</ul>
+<p>Benim bulabildiğim birkaç madde bunlar. Yapmaya çalıştığım bash /sh scriptlerinde bunlara nasıl çözüm bulabilirim diye araştırdım. Tabiki pekçok madde eklenebilir ama bir kullanıcının temel ihtiyaçlarına karşılık verecek durumları çözdükçe diğerleri versiyon artıkça eklenebilir. Bu konuda ki önerileri her daim bekliyorum kesinlikle. İlk maddemizle başlayalım. İlk maddemiz zenity veya programcının isteğine göre herhangi bir görselleştirme aracıyla algoritmik bir şekilde hazırlanabilir. Diğer maddeler hazırlandıktan sonra ilk madde sadece hazırlanan araçların kopyalanması işlemidir. Ama kesinlikle görsellikten ödün verilmeden kullanıcıyı en güzel şekilde yönlendirecek şekilde hazırlanmalıdır. Bu konu için özellikle <a href="http://en.wikipedia.org/wiki/Human%E2%80%93computer_interaction">Human computer interaction</a> başlığına bir göz atılmalıdır.</p>
+<p>Diğer maddemiz  <em><strong>autostartup</strong></em>;</p>
+<p>Eğer bir uygulamanın her açılışta açılmasını istiyorsak Ubuntu/Gnome  <em><strong>System&gt;Applications Startup</strong></em> menüsü ile bize çok güzel bir ortam sunuyor. İstediğimiz uygulamayı ekleyebilir ve kaldırabiliriz ve öncelik atayabiliriz. Fakat eğer siz bir uygulama yapıyorsanız ve her açılışta açılmasını istiyorsanız bunun için  Applications Startup'ın geri planda yaptığını yapmak zorundasınız. İyi tamam ama ne yapıyor bu <strong><em>Applications Startup</em></strong>.</p>
+<p><a href="/wp-content/uploads/2010/02/startup.png"><img title="startup" src="/wp-content/uploads/2010/02/startup.png" width="432" height="395"></a></p>
+<p><strong><em>Figür 1 "Startup Applications" Menüsü</em></strong></p>
+<p>Aslında yaptığı, uygulamanın cinsine göre konfigürasyon dosyaları tutup içerisindeki verilere göre işlem yapması. Bu tür konfigurasyon dosyalarını sisteme daha önce kurduğumuz uygulamalar sayesinde daha ayrıntılı inceleyebiliriz. Nitekim ben de öyle yaptım. Dropbox kişisel dosya paylaşım uygulamasıdır. Bu programın nerelere konfig. Dosyaları attığını inceleyelim;</p>
+<p>Terminalde ;</p>
+<pre><code class="language-bash"># cd /home/kullanici_adi/.config/autostart/
+# ls
+au_wifi.sh.desktop  bluetooth-applet.desktop  dropbox.desktop  print-applet.desktop  wicd-tray.desktop</code></pre>
+<p>ilk iki komutu verdikten sonra sizinde kullanım şeklinize göre otomatik açılış konfigurasyon dosyalarını göreceksiniz. Biz şu an biz Dropbox'la ilgileniyoruz. Çünkü dışarıdan kurduğumuz profesyonel bir yazılım ve amacımız profesyonel bir yazılım oluşturmak ve profesyonel bir yazılımdan örnek almak. Tekrar komut satırında ;</p>
+<pre><code class="language-bash"># nano  dropbox.desktop
+[Desktop Entry]
+Name=Dropbox
+GenericName=File Synchronizer
+Comment=Sync your files across computers and to the web
+Exec=dropbox start -i
+Terminal=false
+Type=Application
+Icon=dropbox
+Categories=Network;FileTransfer;
+StartupNotify=false</code></pre>
+<p>Dikkat ederseniz programın çalıştırılması ve GUI ortamının sağlanması için bütün ayarlar bu sihirli dosyanın içerisinde. Yapmamız gereken sadece bizim programımızda bunları kendi amaçladığımız şekilde değiştirmek, hadi yapalım:) ;</p>
+<p>Komut satırında ;</p>
+<pre><code class="language-bash"># nano ornek_program.desktop
+
+[Desktop Entry]
+Name= ÖRNEK PROGRAM
+GenericName=ÖRNEK PROGRAM
+Comment=Bu program otomatik açılış için bir örnektir.
+Exec=ornek_program
+Terminal=false
+Type=Application
+Icon=kendi_yaptigimiz_icon
+Categories=Network;FileTransfer;   // Neresini isterseniz.
+StartupNotify=false</code></pre>
+<p>konfigurasyon dosyasını oluşturduktan sonra ;</p>
+<p><a href="/wp-content/uploads/2010/02/ornek_program.png"><img title="ornek_program" src="/wp-content/uploads/2010/02/ornek_program.png" width="446" height="377"></a></p>
+<p><strong><em>Figür 2 Startup Applications "ÖRNEK PROGRAM"</em></strong></p>
+<p>görüldüğü gibi  Startup Applications menüsünü hiç kullanmadan oraya amacımıza uygun olarak uygulamamızı eklemiş olduk. Yapacağınız uygulamada eğer her açılışta çalışması istenen bir durum olduğunda yapmanız gereken sadece /home/kullanici_adi/.config/autostart/ dizinin altına bir konfigurasyon dosyası oluşturmak veya silmek olacak.</p>
+<p>Bir sonraki iki maddemiz benzer, masaüstünde bir kısayol oluşturmak ve Applications menüsünde amaca uygun bir kategoriye eklenmek. Bunun için yine mevcut programlardan yararlanacağız. Benim bazım yine Dropbox. Eğer siz farklı bir kategoride çalışıyorsanız diğer kategoride bulunan birbaşka programın konfigurasyon dosyasını inceleyebiliriz.</p>
+<p>Evet şimdi başlayabiliriz. Öncelikle uygulamamız için güzel bir icon düşünelim. Merak etmeyiniz Linux'ta öyle Windows' taki gibi icon için ayrıca uğraşıp icon uzantılı dosya yapmak gerekmiyor. <em><strong>“PNG” </strong></em>uzantılı her resim sizin için icon olmaya hazırdır:) Yalnız programımıza icon oluşturacaksak nerelerde kullanmamız gerektiğini birazcık düşünmemiz gerekecek. Çünkü icon kalitesi çok önemli. Neden derseniz eğer bir uygulama panele eklenecekse daha küçük bir alan kaplayacaktır. Bu da icon şeklinin anlaşılamamasına yol açar. Veya Applications menüsünün altına çok küçük bir icon eklemeniz görsellik açısından hoş olmayacaktır. Mesela ben Ubuntu Netbook Remix kullanıyorum, onda küçük bir icon çözünürlük açısından hiç hoş durmadı. Bu yüzden programın kullanılma amacına göre iconlar oluşturup aşağıdaki kategorilere uygun şekilde çağırmamız gerekecek.</p>
+<p>Terminalde ;</p>
+<pre><code class="language-bash"># cd /usr/share/icons/hicolor/
+# ls
+128x128  192x192  22x22  256x256  36x36  64x64  96x96             index.theme
+16x16    20x20    24x24  32x32    48x48  72x72  icon-theme.cache  scalable</code></pre>
+<p>komutlarını verdiğinizde yıkarıda bulunan kategorilerde boyutlara göre icon dizinleri bulacaksınız. Amacınıza göre icon'unuzu ekleyebilirsiniz. En sık kullanılan Applications menüsü altına eklenen  iconladır ve 48x48 lik iconlar buraya uymaktadır.  Lakin farklı dizinlerde de icon'lar bulunmaktadır. Yaptığınız icon'u bu dizinin altına da kopyalamanızı öneririm.”/usr/share/pixmaps/” gibi.</p>
+<p>Icon'umuzu da hallettikten sonra menümüzün altına uygulamamızı eklemeye geçebiliriz. Yine bahsettiğimiz gibi benim bazım Dropbox. Şimdi konfigurasyon dosyasını bulalım.</p>
+<p>Terminalde;</p>
+<pre><code class="language-bash"># cd
+/usr/share/applications/
+# ls</code></pre>
+<p><a href="/wp-content/uploads/2010/02/applications.png"><img title="applications" src="/wp-content/uploads/2010/02/applications.png" width="461" height="272"></a>
+<em><strong>
+Figür 3 "applications" dizini</strong></em></p>
+<p>Görüldüğü gibi sistemimizde  applications menüsü altında  ne kadar uygulama varsa hepsi burada :) Buraya nasıl eriştik birazda ondan bahsedelim. <em><strong>System&gt; Main Menu </strong></em></p>
+<p><a href="/wp-content/uploads/2010/02/main_menu.png"><img title="main_menu" src="/wp-content/uploads/2010/02/main_menu.png" width="492" height="287"></a>
+<em><strong>Figür 4 "Main Menu"
+</strong></em></p>
+<p>Evet grafik ekrandan böyle yapılyor ama bunların birde  konfigurasyon dosyaları olmalı değil mi? Ama nerede? İşte <em><strong>Figür 3</strong></em> 'te verilenler, güzelim görünen bütün “janjanlı” uygulamaların geri planı:) Eee bizde madem profesyonel bir uygulama yapmaya kalktık dalmaya çalışalım bakalım derinlere. Dropbox demiştik ve konf. dosyasını inceleyelim içinde ne var? ;</p>
+<p>Terminalde ;</p>
+<pre><code class="language-bash"># nano dropbox.desktop
+
+[Desktop Entry]
+Name=Dropbox
+GenericName=File Synchronizer
+Comment=Sync your files across computers and to the web
+Exec=dropbox start -i
+Terminal=false
+Type=Application
+Icon=dropbox
+Categories=Network;FileTransfer;
+StartupNotify=false</code></pre>
+<p>komutunu verdik ve karşımıza <em><strong>autostartup</strong></em> daki konfigurasyon dosyası ile aynı bir ayar dosyası çıktı. Fakat ben <em><strong>Sound&amp;Video</strong></em> menüsü altında görünmesini istiyorum. O zaman bizim için örnek teşkil eden <em><strong>Rhythmbox</strong></em> müzik programını göz önüne alabiliriz. Ve böylece onun bulunduğu kategoriyi alabiliriz.</p>
+<p>Terminalde;</p>
+<pre><code class="language-bash">nano rhythmbox.desktop
+
+#
+.
+.
+.
+Categories=GNOME;GTK;AudioVideo;
+.
+.
+.
+#</code></pre>
+<p>Amacımıza göre düzenlersek;</p>
+<pre><code class="language-bash">#sudo nano ornek_program.desktop
+[Desktop Entry]
+Name=ÖRNEK PROGRAM
+GenericName=PROGRAM
+Comment=Bu uygulama applications menüsü altında görünür
+Exec=ornek_program.sh
+Terminal=false
+Type=Application
+Icon=ornekprogram.png
+Categories=AudioVideo;
+StartupNotify=false</code></pre>
+<p>Evet konfigurasyon dosyamızı oluşturduk şimdi bakalım yapabildik mi?</p>
+<p><a href="/wp-content/uploads/2010/02/ornek_program2.png"><img title="ornek_program2" src="/wp-content/uploads/2010/02/ornek_program2.png" width="484" height="281"></a><em><strong>
+Figür 5 "SOUND&amp;VIDEO" Kategorisi</strong></em></p>
+<p>Evet herşey yolunda ve herşey istediğimiz gibi. Güzel bir uygulama oluşturmak için neredeyse herşeye sahibiz:) Tabi <em><strong>“ÖRNEK PROGRAM”</strong></em> ımızın icon'u varsayılan olarak verildi. Yukarıda belirtilen klasörlere oluşturulacak iconlar kopyalanırsa konfigurasyon dosyasında <em><strong>“Icon=”</strong></em> kısmına icon ismi yazıldığında belittiğimiz icon menüde bütün ihtişamıyla görülecektir...</p>
+<p><a href="/wp-content/uploads/2010/02/ornek_icon.png"><img title="ornek_icon" src="/wp-content/uploads/2010/02/ornek_icon.png" width="456" height="253"></a><em><strong>Figür 6 Örnek Icon</strong></em></p>
+<p>Diğer bi maddemiz ise uygulamamızın kullanıcıyı ne yaptığı ile ilgili bilgilendirmesi demiştik. Bu yaptığınız uygulamaya göre değişecektir elbette. Şöyleki eğer başka bir uygulama için arayüz oluşturmuşsanız o zaman benim gibi “log” lardan yararlabilirsiniz. Yok eğer uygulamayı tamamen kendiniz yazmışsanız. Kullanıcı etkileşimi hususunda biraz çaba sarfetmeniz gerekmektedir. Program çalıştığında, kapandığında, başka bir programı çağırdığında, çağıracağında, durduğunda kullanıcıya bilgiler vermelisiniz. Şöyleki eğer benim gibi betik hazırlamışsanız kullanıcıyı en iyi şekilde bilgilendirmek zorundasınız aksi durumda uygulamanız herkese hitap etmez durumda olacaktır;</p>
+<pre><code class="language-bash">#Yeniden başlat seçeneği sonucu çalışır.
+ if [ "Yeniden Başlat" = "$cevap" ]; then
+gksu /etc/init.d/networking restart
+zenity --info \
+--title="Bilgi" \
+--text="Ağ yeniden başlatıldı."
+ fi</code></pre>
+<p>gibi.</p>
+<p>Ya da aktif bir programı durdurmak istiyorsanız yapmanız gereken adımlar ve bilgilendirme ;</p>
+<p>Terminalde ;</p>
+<pre><code class="language-bash">#ps aux | grep program_adi
+#pidof program_adi
+islem_numarası
+#kill islem_numarası</code></pre>
+<p>şeklindedir. Bunun için bir örnek Figür 7 da verilmiştir.</p>
+<p><a href="/wp-content/uploads/2010/02/pidof.png"><img title="pidof" src="/wp-content/uploads/2010/02/pidof.png" width="478" height="133"></a></p>
+<p><em><strong>Figür 7 "process kill"</strong></em></p>
+<p>Bu işlemi betikte belirtmek istersek;</p>
+<pre><code class="language-bash">#Durdur seçeneği sonucu çalışır.
+ if [ "Durdur" = "$cevap" ]; then
+wpagui_pid=$(pidof wpa_gui)
+kill $wpagui_pid
+gksu /etc/init.d/network-manager start
+zenity --info \
+--title="Bilgi" \
+--text="AU WiFi Net durduruldu. wpa_gui kapatıldı."
+ fi</code></pre>
+<p>şeklinde kullanıcıyı bilgilendirmek gerekir.</p>
+<p>Diğer bir husus ise başka programı kullandığınız zaman onun sistem tarafından tutulan loglarından yararlanmanız olacaktır. Şöyleki ;</p>
+<p>Terminalde ;</p>
+<pre><code class="language-bash">#cd /var/log/
+
+#ls</code></pre>
+<p>komutlarını verdiğinizde sisteminizde bulunan pekçok uygulamanın logları ile karşılaşacaksınız. Bu logları akıllıca kullanarak kullanıcı bilgilendirme konusunda kullanabilirsiniz. Buradaki şimdiki amacım log dosyalarından nasıl yaralanıyor onu göstermektir. Şöyleki;</p>
+<p><a href="/wp-content/uploads/2010/02/logs.png"><img title="logs" src="/wp-content/uploads/2010/02/logs.png" width="459" height="165"></a></p>
+<p><em><strong>Figür 8 "Loglar"</strong></em></p>
+<p>Ben wpa_supplicant'ın logranı kullanarak bir script oluşturdum.  wpa_supplicant 'ın logları <em><strong>daemon.log ve syslog</strong></em> dosyalarına kaydediliyor. Oradaki bağlantı sonuçlarını alarak kullanıcıyı bilgilendirmeye çalıştım ;</p>
+<pre><code class="language-bash">#/var/log/daemon.log verileri inceleniyor...
+ echo "" &gt; /home/auwifi/durum
+ while [ $(grep -c "No DHCPOFFERS received." /home/auwifi/durum) != 1 ]
+    do
+    tarih=$(date)
+    ara=${tarih:4:12}
+    tarih2=$(date --date='1 minutes ago')
+    ara2=${tarih2:4:12}
+    grep "$ara2" /var/log/daemon.log &gt; /home/auwifi/durum
+    grep "$ara" /var/log/daemon.log &gt;&gt; /home/auwifi/durum
+#Ağa bağlanamadığı durum...DHCP alınamıyor...
+       if [ $(grep -c "No DHCPOFFERS received." /home/auwifi/durum) = 1 ]; then
+            zenity --error \
+            --title="AU WiFi Linux Hata" \
+            --text="Üzgünüz hiçbir ağa bağlanılamadı."
+            echo "100" ; sleep 1
+            exit 1
+       fi
+#Ağa bağlandığı durum...
+       if [ $(grep -c "Associated" /home/auwifi/durum) = 1 ]; then
+             zenity --info \
+             --title="Bilgi" \
+             --text="AU WiFİ Net ile ağa bağlanıldı."
+             echo "100" ; sleep 1
+             exit 1
+       fi
+ done</code></pre>
+<p>Yukarıdaki script parçasının sizin için birşey ifade etmediğini biliyorum fakat azda olsa birşeyler ifade etmesi açısından paylaşıyorum. Basitçe anlatacak olursak,  <em><strong>daemon.log</strong></em> dosyası içinde <em><strong>“ No DHCPOFFERS received.”</strong></em> bilgisi programın çalıştığı anda geçmesi durumda program ağa bağlanma konusunda başarısız demektir.  <em><strong>"Associated"</strong></em> kelimesi eş zamanlı geçtiğinde program ağa bağlanmış demektir.</p>
+<p>Görüldüğü gibi sistem loglarından da yararlanmak mümkün. Buradaki zenity görselleştirmelerinin nasıl olduğunu merak edeler <a href="../?p=228">"ZENITY İLE KABUK PROGRAMLAMA MUCİZESİ"</a> adlı başığa bakabilirler. Çünkü görselleştirme ile ilgili maddemiz orada detaylıca açıklanmıştı.</p>
+<p>Yaptığımız uygulamanın kaldırılması hususu en basiti. Eklediğimiz konfigurasyon dosyalarını ve çalışabilir dosyamızı basit bir script ile teker teker sildirebilirsiniz. Çünkü neyi nereye attığımız artık belli:)</p>
+<p>Umarım bu çalışmada sizlere yararlı olabilmişimdir.</p>
+<p>Yücel K.</p>
+<p>Saygılarımla...</p>
+<h5><em><em>If you need help in English for this topic, please send an e-mail or add a comment . We will  immediately return to you!</em></em></h5>

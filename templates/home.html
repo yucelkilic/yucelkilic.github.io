@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="hero">
+  <img class="portrait" src="/img/profile.jpg" width="460" height="575" alt="Portrait of {{ site.name }}">
+  <div class="intro">
+    <h1>{{ site.title }}</h1>
+    <p class="tagline">{{ site.tagline }}</p>
+    {{ body }}
+  </div>
+</div>
+<div class="two">
+  <section>
+    <h2>Contact</h2>
+    <dl class="contact">
+      <div><dt>E-mail</dt><dd>{{ site.contact.email }}</dd></div>
+    {% for p in site.contact.profiles %}
+      <div><dt>{{ p[0] }}</dt><dd>{% if p[3] is defined %}<img class="icon" src="/img/{{ p[3] }}" alt="" width="18" height="18"> {% endif %}<a href="{{ p[2] }}">{{ p[1] }}</a></dd></div>
+    {% endfor %}
+    </dl>
+  </section>
+  <section>
+    <h2>Address</h2>
+    <address>{% for line in site.contact.address %}{% if loop.first %}<strong>{{ line }}</strong>{% else %}{{ line }}{% endif %}<br>{% endfor %}</address>
+  </section>
+</div>
+{% endblock %}

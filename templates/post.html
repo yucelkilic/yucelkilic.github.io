@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block lang %}{{ post.lang }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block main %}
+<article class="post">
+  <h1>{{ post.title }}</h1>
+  <p class="meta"><time datetime="{{ post.date }}">{{ post.date.strftime('%d.%m.%Y') if post.lang == 'tr' else post.date|longdate }}</time>
+  {% for c in post.categories %} · <a href="/blog/{{ c|slug }}/">{{ c }}</a>{% endfor %}</p>
+  {{ post.body }}
+</article>
+<nav class="pager" aria-label="Posts">
+  {% if older %}<a href="/{{ older.slug }}/" lang="{{ older.lang }}">← {{ older.title }}</a>{% else %}<span></span>{% endif %}
+  {% if newer %}<a href="/{{ newer.slug }}/" lang="{{ newer.lang }}">{{ newer.title }} →</a>{% endif %}
+</nav>
+{% endblock %}

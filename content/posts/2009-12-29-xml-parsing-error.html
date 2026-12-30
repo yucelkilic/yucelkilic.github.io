@@ -1,0 +1,31 @@
+---
+title: "XML Parsing Error"
+date: "2009-12-29"
+slug: "xml-parsing-error"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["XML Parsing Error", "fix-rss-feed", "rss hatası"]
+---
+<blockquote>WordPress'e yeni yeni alışmaya çalışırken ve MSH arkadaşımla beraber araştırmalar yaparken beklenmedik bir şekilde RSS linkinin çalışmadığını gördüm. Hata aşağıda da verdiğim şekildeydi.
+<p><em><strong>XML Parsing Error: XML or text declaration not at start of entity</strong></em></p>
+<p><em><strong>Location: http://yucelkilic.com/?feed=rss2</strong></em></p>
+<p><em><strong>Line Number 3, Column 1:</strong></em></p>
+<p><em><strong>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</strong></em></p>
+<p><em><strong><a href="/wp-content/uploads/2009/12/xml_error.png"><img title="xml_error" src="/wp-content/uploads/2009/12/xml_error.png" width="499" height="114"></a></strong></em></p>
+<p>Öyle durduğuna bakmayın kafayı yedirten cinsten bir hata:) Bütün php ve html bilginizi ortaya koyarak, denilen yerdeki hatayı aramaya koyuluyorsunuz.:) Ama görünüşte hata yok gibi... Sonunda pes ettim bir araştırayım bakalım deyip yukarıda belirtilen hatayı meşhur 'Google' mize yazdım. Karşıma gelen çözümler ya çok karışıktı ya da onu sil, bunu sil düzelir mantığında idi. Ama onu silip, bunu koyma mantığıyla ben neler kaybetmedim ki?  Orası ayrı mesele... En sonunda ne olur ne olmaz deyip  <strong>'theme' </strong>dizinimi yedekledikten sonra 'Google' sonuçlarından bulduğum <a href="http://www.techdreams.org/blogging/fixing-wordpress-rss-issue-xml-parsing-error-xml-or-text-declaration-not-at-start-of-entity/2457-20090504/comment-page-1#comment-9063"> Fixing WordPress RSS Issue “XML Parsing Error: XML or text declaration not at start of entity”</a> çözümü gerçekten sorunumu çözen can alıcı <strong>plugin</strong>'i içeriyordu ve uygulayınca düzeldi... Gerçekten teşekkür etmek lazım. Şunu da söyleyeyim konu hakkında fazla bilgim olmadığından dolayı daha doğrusu ilk defa karşılaştığım bir sorun olması sebebiyle araştırılma aşamasında, o yüzden sadece uyguladığım yolu yorumsuz olarak size de çeviriyorum. İşe yaraması dileğiyle...</p>
+<h3>Hatanın Sebebi</h3>
+<p>Biraz araştırmadan sonra, hatanın php sayfalarındaki boşlukladan meydana geldiğini anladım. Tema ve ayar klasörlerinde bulunan birçok php dosyalarını düzenlendikten sonra düzensiz gereksiz boşuklar bu hatanın meydana gelmesinin başlıca sebeplerinden birisidir.</p>
+<h3>Hatayı Gidermek...</h3>
+<p>Görünüşe göre pekçok kişi bu hata ile karşılaşıyor ve <a href="http://www.flyaga.info">http://www.flyaga.info</a> sitesindeki birkaç iyi adam:) tek tıkla bu sorunu giderebileceğiniz bir WordPress plugin'i oluşturdurlar. Aksi halde birçok php dosyasından elimizle boşlukları ayıtlayıp, düzenlemek zorunda kalacaktık.</p>
+<p><em>Hadi hatayı düzeltmeye ;)</em></p>
+<ol>
+<li><a href="http://wordpress.org/extend/plugins/fix-rss-feed/">fix-rss-feed</a> plug-in'ini yükleyin ve aktifleştirin...</li>
+<li> <em><strong>Admin –&gt; Setting -&gt; Fix RSS Feed</strong></em> gidin ve tıklayın...</li>
+<li> "<em><strong>Fix WordPress RSS Feed</strong></em>"  butonuna tıklayın...</li>
+<li>Sonra düzeltme işlemi tamamlandı..., WordPress feed'iniz şimdi çalışıyor olmalı...</li>
+</ol>
+<p>Bu hata ve türevleri hakkındaki ayrıntılı  Türkçe bilgiye <a href="http://rooteto.com/wordpress/xml-ayristirma-hatasi">Wordpress XML Ayrıştırma hatası ve çözümü</a> linkinden erişebilirsiniz.<br>
+Başarılar!<br>
+Yardımcı olabildiysem ne mutlu bana!</p>
+<h5><em>If you need help in English for this topic, please send an e-mail or add a comment . We will  immediately return to you!</em></h5>
+</blockquote>

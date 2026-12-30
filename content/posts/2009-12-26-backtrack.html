@@ -1,0 +1,116 @@
+---
+title: "BackTrack"
+date: "2009-12-26"
+slug: "backtrack"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["BackTrack", "BackTrak nedir?", "Neden BackTrack?", "Kaynak koddan program kurulumu", "GNU/LINUX-Özgür Yazılım"]
+---
+<p><strong>BackTrak nedir?</strong><br>
+Backtrack işletim sistemi bilindiği gibi USB (Universal Serial Bus) Flaş bellek üzerinde çalışan, yani sabit diskte herhangi bir yer işgal etmeyen linux dağıtımlarından biridir.</p>
+<p><a href="http://www.remote-exploit.org/backtrack_download.html">http://www.remote-exploit.org/backtrack_download.html</a> adresinden temin edebilirsiniz.</p>
+<p><strong>Neden BackTrack?</strong></p>
+<p>Güvenliği, varsayılan araçları, sadeliği ve bu doğrultuda kullandığı sistem kaynağı bakımından tercih edilebilir bir işletim sistemidir.</p>
+<p><strong>Daha önce hiç duymadım!</strong></p>
+<p>Yaygın olmamasının sebebi, bazı BIOS (Basic Input/Output System) sürümlerinin USB üzerinden birincil disk çalıştırmayı başaramamasıdır. Fakat günümüzde üretilen nerdeyse bütün anakartlarda bulunan BIOS sürümleri bu işlemi yapabilmektedir.</p>
+<p><strong>BackTrack için Birkaç sebep.</strong></p>
+<p>Eğer “Linux'tan korktuğum için kullanmıyorum.” veya ”Daha önce arkadaşım kurmuştu ve bilgisayarına format atmak zorunda kaldı.” diyorsanız, BackTrak size acemilik evresinde eşlik edebilir yetenektedir. Çünkü sistemin çökmesi kurumunda flaş belleğinizden silmeniz yeterli olur. Kurulması ise, bir arşiv dosyası açmak kadar kolaydır.</p>
+<p>Ayrıca “Slackware” tabanlı olduğundan, bu sistemde öğreneceğiniz herşey diğer Linux dağıtımlarında işe yarar durumda. Çünkü tabiri caiz ise “Slacware” Linux'un babasıdır.</p>
+<p><strong>BackTrak'in farkı?</strong></p>
+<p>Live CD'den çalışan sistemlerden farkı, üzerinde değişiklik yapmak mümkündür.</p>
+<p>BackTrak (BT)'i tanıdığımıza göre bu yazıda anlatmak istediğimize başlaya biliriz. Bu yazıyla “BT'de yaptığım her değişiklik, bir yeniden başlatma ile uçup gidiyor.” diyenlere çözüm sunmak istiyoruz. Elimizdeki BT3'e “gnuplot-4.4.0-rc1” adlı yazılımı kuracağız.</p>
+<p>Not: BT3 kullanmamızın sebebi, BT4'ün halihazırda USB sürümünün olmamasıdır.</p>
+<p>Başlayalım:</p>
+<p>Öncelikle  gnuplot'u indirelim.</p>
+<p>Komut satırına:</p>
+<p><em>wget http://sourceforge.net/projects/gnuplot/files/gnuplot/3.7.1/gnuplot-3.7.1.tar.gz/download /root/</em></p>
+
+<p>Bu komut ile /root/ dizinine gnuplot'u indireceğiz. İşlem tamamlandıktan sonra gnuplot'un bulunduğu dizine gidelim.</p>
+
+<p>Komut satırına:</p>
+
+<p><em>cd /root/</em></p>
+
+<p>Şimdi de arşivden çıkartalım.</p>
+
+<p>Komut satırına:</p>
+
+<p><em>tar -zxvf gnuplot-4.4.0-rc1.tar.gz</em></p>
+
+<p>Karşımıza çıkan yazılardan korkmayalım. (=D)</p>
+
+<p>Arşiv yöneticimiz gunplot'un dosyalarını “gnuplot-4.4.0-rc1” adlı dizine açmıştır.</p>
+
+<p>Dizine giriş yapalım.</p>
+
+<p>Komut satırına:</p>
+
+<p>cd  gnuplot-4.4.0-rc1</p>
+
+<p>Artık dizindeyiz.</p>
+
+<p>Kurulum işlemi için sırasıyla.</p>
+
+<p>Komut satırına:</p>
+
+<p>./configure</p>
+<p>make</p>
+<p>make install</p>
+
+<p>Not: Yukarıda ki komutları verdiğimizde bir işlem yapılacaktır. Bu nedenle sonra ki komutu vermeden bir önceki komutun işlemini bitirmesini beklemeliyiz.</p>
+
+<p>Artık gnuplot sistemimize kuruldu.</p>
+
+<p>Çalıştırmak için:</p>
+
+<p>Komut satırına:</p>
+
+<p>gnuplot</p>
+
+<p>Yazalım. Bu işlemden sonra gnuplot'un satırına düşeriz. Burada istenen fonksiyonun grafiğini çizmek mümkündür.</p>
+
+<p>Bakınız : <a href="http://en.wikipedia.org/wiki/Gnuplot">http://en.wikipedia.org/wiki/Gnuplot</a></p>
+<p><a href="/wp-content/uploads/2009/12/BT_html_m4f338ea4.jpg"><img title="BackTrack_gnuplot" src="/wp-content/uploads/2009/12/BT_html_m4f338ea4.jpg" width="519" height="387"></a></p>
+<p>Gnuplot'u kurduğumuza göre, artık kayıt işlemlerine başlayabiliri.</p>
+
+<p>BT dizinlerini modüller halinde “BT/modules” dizininde tutar. Bizim yapmamız gereken ise sonradan oluşan dizinlerimizi “dir2lzm” dönüştürücüsü yardımıyla modül haline getirip, gerekli dizine kaydetmektir.</p>
+
+<p>Not: “<strong>dir2lzm</strong>”, varsayılan olarak sistemimizde bulunmaktadır.</p>
+
+<p>Haydi başlayalım:</p>
+
+<p>Komut satırına:</p>
+
+<p>dir2lzm /mnt/live/memory/changes/ /mnt/sdb1/BT3/modules/gnuplot.lzm</p>
+
+<p>Karşımıza çıkanlar:</p>
+
+<p><a href="/wp-content/uploads/2009/12/BT_html_m3dc26836.jpg"><img title="BackTrack" src="/wp-content/uploads/2009/12/BT_html_m3dc26836.jpg" width="463" height="346"></a></p>
+<p>Şimdi dizine gidip “gnuplot.lzm” dosyasına bakalım:</p>
+<p>Komut satırına:</p>
+<p>cd /mnt/sdb1/BT3/modules</p>
+<p>Karşımıza çıkanlar:</p>
+<p><a href="/wp-content/uploads/2009/12/BT_html_m3e7db778.jpg"><img title="BackTrack" src="/wp-content/uploads/2009/12/BT_html_m3e7db778.jpg" width="465" height="335"></a></p>
+<p>Umarım bu yazı bir azda olsa işinize yaramıştır.</p>
+<p>Verilen kmutların anlam ve açıklamaları:</p>
+<p>cd (Change Driver):</p>
+<p>dizin değiştirir.</p>
+<p>cd [dizin adı]</p>
+<p>Üst dizine geçiş için (Önceki dizine)</p>
+<p>cd ..</p>
+<p>tar:</p>
+<p>Tar arşivlerini yönelir.</p>
+<p>Açık kaynak kod ile sunulan yazılımların arşivlenmesinde kullanılan;</p>
+<p>tar.gz,</p>
+<p>tar.bz ve</p>
+<p>tar.bz2</p>
+<p>uzantılı dosyaları yönetir. Arşiv açmak için:</p>
+<p>tar.gz --&gt; tar -zxvf</p>
+<p>tar.bz ve tar.bz2 --&gt; tar -jxf</p>
+<p>tar -zxvf [dosya adı “*.tar.gz”]</p>
+<p>tar -jxf [dosya adı “*tar.bz”, “*.tar.bz2”]</p>
+<p>wget:</p>
+<p>FTP (File Transfer Protokol)'ü kullanrak internet ortamından dosya aktarımı yapar.</p>
+<p>wget  [url] [kaydedileceği yer]</p>
+<p><em><strong>Hazırlayan: MSH</strong></em></p>
+<h5><em><em>If you need help in English for this topic, please send an e-mail or add a comment . We will  immediately return to you!</em></em></h5>

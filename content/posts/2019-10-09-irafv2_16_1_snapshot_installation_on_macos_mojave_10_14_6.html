@@ -1,0 +1,53 @@
+---
+title: "IRAF (V2.16.1+ snapshot) installation on macOS Mojave (10.14.6)"
+date: "2019-10-09"
+slug: "irafv2_16_1_snapshot_installation_on_macos_mojave_10_14_6"
+lang: "en"
+categories: ["GNU/LINUX-Özgür Yazılım", "Gökbilim/Astronomy"]
+tags: []
+---
+<p>I have been looking for time to make a smooth and clean IRAF installation. That's when it came, and I wanted to note here how I installed the latest version of IRAF (NOAO/IRAF community V2.16.1+ snapshot) from <a href="https://github.com/iraf-community/iraf">GitHub</a> on my computer. I hope it will help someone.</p>
+<p>In fact, everything is explained in detail <a href="https://github.com/iraf-community/iraf/blob/master/INSTALL.md">here</a>, and I took advantage of it.</p>
+<p>The usual way is to install IRAF under the root directory "<strong>/iraf/iraf</strong>", but I didn't do that. So I didn't need system administrator rights for installation. I installed directly under my <strong>$HOME</strong> directory.</p>
+<p><a href="https://www.xquartz.org">XQuartz</a> and <a href="http://ds9.si.edu/site/Home.html">ds9</a> must be installed on your system. You can find them on their website: download and install.</p>
+<p>In the Mojave version of macOS, ds9 may fail. Therefore, I recommend that you use version <strong>8.1b2</strong> until this error is corrected (please see and check the last announcements: <a href="https://twitter.com/SAOImageDS9/status/1161031804695896064">https://twitter.com/SAOImageDS9/status/1161031804695896064</a>).</p>
+<p>First, let's go to the <strong>$HOME</strong> directory and clone the latest version/commit of IRAF from <a href="https://github.com/iraf-community/iraf">GitHub</a>. Then let's rename the folder as "<strong>iraf_root</strong>" (of course this is my choice).</p>
+<pre><code>$ cd
+$ git clone https://github.com/iraf-community/iraf.git
+$ mv iraf iraf_root
+$ cd iraf_root
+$ chmod +x install
+$ ./install</code></pre>
+<p>Press "<strong>enter</strong>" at each step to complete the installation and then define the directory where our binary files will be stored.</p>
+<p>Now you can configure the system for the <a href="https://github.com/iraf-community/iraf/blob/master/INSTALL.md">proper architecture and build</a>:</p>
+<pre><code>$ make macintel
+$ make sysgen 2&gt;&amp;1 | tee build.log</code></pre>
+<p>This part will take longer. Please wait patiently. Then, you can check whether a successful installation has been performed with the command below.</p>
+<pre><code>$ ./test/run_tests</code></pre>
+<p>Now we need to install <strong>x11iraf</strong>. Without this we won't be able to run <strong>xgterm</strong>.</p>
+<pre><code>$ cd ~/iraf_root/vendor/
+$ mkdir x11iraf
+$ cd x11iraf
+$ wget https://159.226.170.25/mirror/AstroSoft/IRAF/x11iraf/x11iraf-v2.0BETA-bin.macintel.tar.gz
+$ tar -xvf x11iraf-v2.0BETA-bin.macintel.tar.gz
+$ rm -rf x11iraf-v2.0BETA-bin.macintel.tar.gz
+$ sudo nano /etc/paths</code></pre>
+<p>The latest command is to define x11iraf binary to the system terminal environments. In the editing section that opens,<strong> add the following line to the bottom</strong>.</p>
+<pre><code>/Users/USERNAME/iraf_root/vendor/x11iraf/bin.macintel</code></pre>
+<p>Hit <strong>control-x</strong> to quit. Enter “<strong>Y</strong>” to save the modified buffer. To test it, in a new terminal window, type:</p>
+<pre><code>$ echo $PATH</code></pre>
+<p>For more detailed explanation please visit <a href="https://www.architectryan.com/2012/10/02/add-to-the-path-on-mac-os-x-mountain-lion/">here</a>.</p>
+<p>And it's over!</p>
+<p>After that, you can create a directory if you want to work comfortably.</p>
+<pre><code>$ cd
+$ mkdir iraf_playground
+$ cd iraf_playground
+$ mkiraf
+$ xgterm &amp;</code></pre>
+<p>IRAF is now ready to run in the xgterm window!</p>
+<pre><code>$ ecl</code></pre>
+
+<p>Open <strong>ds9</strong> and try the following commands to test.</p>
+<pre><code>$ ecl&gt; display dev$pix 1</code></pre>
+
+<p>After this, you should use iraf without problems. If you have issues, please write/comment to me or directly to <a href="https://github.com/iraf-community/iraf/issues.">https://github.com/iraf-community/iraf/issues.</a></p>

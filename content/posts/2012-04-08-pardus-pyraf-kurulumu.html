@@ -1,0 +1,121 @@
+---
+title: "Pardus \"pyraf\" Kurulumu"
+date: "2012-04-08"
+slug: "pardus-pyraf-kurulumu"
+lang: "tr"
+categories: ["Özgürlük İçin"]
+tags: []
+---
+<figure><a href="/wp-content/uploads/2012/04/pyraflogo_rgb_web.gif"><img title="pyraflogo_rgb_web" src="/wp-content/uploads/2012/04/pyraflogo_rgb_web.gif" alt="Pyraf Logo" width="135" height="162"></a>
+<figcaption>PyRAF, Python betik dili temel alınarak IRAF tasklarını çalıştırmak için geliştirilmiş bir komut dilidir.</figcaption>
+</figure>
+<p>Aklımda hep vardı Pardus'a <a title="Pyraf" href="http://www.stsci.edu/institute/software_hardware/pyraf">pyraf</a>'ı kurmak. Ve bunu yaptıktan sonra tabii sizlerle paylaşmak en büyük zevkim... Bu yazıda o yüzden Pardus'a pyraf kurulumunu anlatacağım.</p>
+<p>Size bir sır vereyim mi? Valla kendi kişisel kullanımımda IRAF yazılımı ve hele hele pyraf'ın kusursuz çalışması olsun, kurulum kolaylığı bakımından olsun, Pardus gibi hiç bir dağıtım olamadı... O yüzden her zaman Pardus'a destek vereceğim ve elimden geldiği kadar her türlü özgür yazılımın pardus üzerinde koşulabileceğini göstermeye çalışacağım...</p>
+<p>Daha önce <a title="IRAF" href="/pardus-iraf-kurulumu-on-muhasebe-kiyaslama-uzerine-ile-birlikte/">bu</a> yazımda Pardus'a IRAF kurulumunu ayrıntılı olarak anlatmıştım. Şimdi pyraf'ı da kurabilmek için ilave bir takım şeyler daha yapacağız...</p>
+<p>Öncelikle ek "tables" ve "stsdas" paketlerini kuracağız.</p>
+<pre><code class="language-bash">su iraf
+
+cd /iraf/extern/
+
+mkdir tables stsdas
+
+cd /iraf/extern/tables/
+
+wget http://stsdas.stsci.edu/download/tables_3.12/tables3.12.tar.gz
+
+tar -zxf tables3.12.tar.gz
+
+rm tables3.12.tar.gz
+
+cd bin.linux/
+
+wget http://stsdas.stsci.edu/download/tables_3.12/tables3.12.bin.redhat.tar.gz
+
+tar -zxf tables3.12.bin.redhat.tar.gz
+
+rm tables3.12.bin.redhat.tar.gz
+
+cd /iraf/extern/stsdas
+
+wget http://stsdas.stsci.edu/download/stsdas_3.12/stsdas3.12.tar.gz
+
+tar -zxf stsdas3.12.tar.gz
+
+rm stsdas3.12.tar.gz
+
+cd bin.linux
+
+wget http://stsdas.stsci.edu/download/stsdas_3.12/stsdas3.12.bin.redhat.tar.gz
+
+tar -zxf stsdas3.12.bin.redhat.tar.gz
+
+rm stsdas3.12.bin.redhat.tar.gz
+
+cd /iraf/extern/stsdas
+
+python python/compileall.py ./python
+
+python python/compileall.py ./python/*
+
+nano /iraf/iraf/unix/hlib/extern.pkg</code></pre>
+<p><em>Not: Bu işlemler sırasında herhangi bir sorun yaşarsanız komutların önüne "sudo" ekleyiniz</em>.</p>
+<p><em><strong>"extern.pkg"</strong></em> dosyasını düzenlerken içerisindeki herhangi bir satırı silmeyiniz. Sadece aşağıdaki gibi görünüme kavuşması için gerekli satırları ekleyiniz (tables ve stsdas). Ayrıca bazı satırların çalışabilmesi için, ilgili satır başından "#" karakterlerini silmeniz gerekecek.</p>
+<p><em><strong>extern.pkg</strong></em> 'nin içeriği aşağıdaki şekilde olmalıdır.</p>
+<pre><code class="language-bash">reset noao = iraf$noao/
+
+task noao.pkg = noao$noao.cl
+
+reset tables = /iraf/extern/tables/
+
+task tables.pkg = tables$tables.cl
+
+reset stsdas = /iraf/extern/stsdas/
+
+task stsdas.pkg = stsdas$stsdas.cl
+task apropos = stsdas$apropos.cl
+
+reset helpdb = "lib$helpdb.mip \
+,noao$lib/helpdb.mip \
+,tables$lib/helpdb.mip \
+,stsdas$lib/helpdb.mip \
+"
+
+keep</code></pre>
+<p>Evet IRAF ile işimiz tamamen bitti. Şimdi "pyraf" için hazırlıklara başlayabiliriz. Öncelikle bağımlı olduğumuz paketleri kuralım,</p>
+<pre><code class="language-bash">sudo pisi it tcltk tcltk-devel python-numpy readline readline-devel python-urwid python-pmw ipython python-matplotlib</code></pre>
+<p>Merak etmeyin yukarıdaki <em><strong>python-numpy</strong></em> işimizi çözemeyecek:)</p>
+<p>Bu yüzden <a title="NumPy" href="http://sourceforge.net/projects/numpy/files/latest/download?source=files">buradan</a> NumPy'i indirmemiz gerekecek:)</p>
+<p><em><strong><a title="stsci_python" href="http://www.stsci.edu/institute/software_hardware/pyraf/stsci_python/current/stsci-python-download">stsci_python</a></strong></em>'u da indirin... :)</p>
+<p>Sonrası gayet kolay...</p>
+<p>Sırası ile şu adımları uygulayın...</p>
+<pre><code class="language-bash">su iraf
+
+tar -xvf numpy-1.6.1.tar.gz
+
+cd numpy-1.6.1
+
+unsetenv F77
+
+unsetenv F2C
+
+python setup.py install
+
+cd ..
+
+tar -xvf stsci_python_2.12.tar.gz
+
+cd stsci_python_2.12
+
+python setup.py install</code></pre>
+<p>stsci_python paketi yüklendi... test etmek isterseniz şu komutu verebilirsiniz...</p>
+<pre><code class="language-bash">python testpk.py
+
+exit</code></pre>
+<p>Şimdi pyraf'ı kurabiliriz... Tabii öncelikle <a title="pyraf download" href="http://stsdas.stsci.edu/download/pyraf/pyraf-dev.tar.gz">buradan</a> indirelim...</p>
+<pre><code class="language-bash">tar -xvf pyraf-dev.tar.gz
+
+cd pyraf-dev
+
+sudo python setup.py install</code></pre>
+<p>Evet artık pyraf'a sahipsiniz...</p>
+<p>Terminalde "pyraf" komutunu vererek çalıştırabilirsiniz...</p>

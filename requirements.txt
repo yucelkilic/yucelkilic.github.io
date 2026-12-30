@@ -1,0 +1,6 @@
+Jinja2==3.1.6
+Markdown==3.11.5
+PyYAML==6.0.5
+Pygments==2.21.1
+bibtexparser==1.4.3
+pylatexenc==2.12

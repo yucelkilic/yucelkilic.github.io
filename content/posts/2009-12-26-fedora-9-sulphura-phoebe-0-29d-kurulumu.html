@@ -1,0 +1,52 @@
+---
+title: "FEDORA'YA PHOEBE 0.29d KURULUMU"
+date: "2009-12-26"
+slug: "fedora-9-sulphura-phoebe-0-29d-kurulumu"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["fedora phoebe installation", "fedora phoebe kurulumu", "phoebe 0.29", "phoebe astronomy", "phoebe installing"]
+---
+<p>Değerli arkadaşlar uzun araştırmalar sonucu kararlı bir Fedora (9 ve 10 sürümleri) dağıtımına, kararlı bir Phoebe sürümünü kurmuş olduk ve deneyimlerimi sizlerle paylaşmak büyük bir zevk olacak benim için. Öncelikle sizden istediğim madem bu işe kalkıştık “Temel Unix Komutları” na hakim olalım. Bunun için <a href="http://www.belgeler.org/howto/kitapcik.html">http://www.belgeler.org/howto/kitapcik.html</a> sizin için mükemmel bir referanstır. Çünkü önümüzde Linux ile yapacağımız çok şey var;)</p>
+<p>Nedir bu <strong>Phoebe</strong> kısaca biraz ondan bahsedelim isterseniz.</p>
+<p>“<strong>PH</strong>OEBE stands for PHysics <strong>O</strong>f Eclipsing <strong>B</strong>inari<strong>E</strong>s” in kısaltılmışı. Astronomide çift yıldızların (Eclipsing Binaries) photometric ve spectroscopic (radyal hız) verilerinden yararlanarak bir model ortaya koymamızı sağlayan astronomi yazılımıdır. Kuruluma geçmeden önce yapmamız gereken bir takım gereksinimler ve kütüphaneler var . Onları aşağıdaki ekran görüntüsünde belirtilen Add/Remove Software arayüzünden sistemimize kurabiliriz.</p>
+<p><a href="/wp-content/uploads/2009/12/fedora_9_phoebe0.29d_kurulumu_html_7a4647a2.png"><img title="add/remove" src="/wp-content/uploads/2009/12/fedora_9_phoebe0.29d_kurulumu_html_7a4647a2.png" width="488" height="320"></a></p>
+<p>1-  <a href="http://phoebe.fiz.uni-lj.si/?q=node/25">http://phoebe.fiz.uni-lj.si/?q=node/25</a> adresinden  PHOEBE 0.29d  sürümünü indirelim.</p>
+<p><strong>2- C compiler</strong>'ımızı en güncel hale getirelim (gcc) ama dokunmasanızda olur:) ,</p>
+<p><strong>3- F77 compiler</strong> ve desteğini sistemimize kuralım. Çünkü Phoebe Fortran kodlarını C diline çevirme gereksinimi duyacak. Şöyleki aşağıdaki ekran görüntüsünde olduğu gibi “<strong>f2c</strong>“(<strong>compat-libf2c</strong>)(*)<sup><a href="#sdfootnote1sym" id="sdfootnote1anc"><sup>1</sup></a> </sup>kütüphanesini kuralım ;</p>
+<p><a href="/wp-content/uploads/2009/12/fedora_9_phoebe0.29d_kurulumu_html_m7d35bd58.png"><img title="fedora_9_phoebe0.29d_kurulumu_html_m7d35bd58" src="/wp-content/uploads/2009/12/fedora_9_phoebe0.29d_kurulumu_html_m7d35bd58.png" width="543" height="281"></a></p>
+<p>Apply butonuna bastığımızda sisteme paket yüklenecektir.</p>
+<p><strong>4- </strong>Arama sekmesinden “<strong>gtkglext-libs</strong>” ve “<strong>byacc</strong>” veya “<strong>bison</strong>” kütüphanelerini de aynı şekilde yükleyelim,</p>
+<p><strong>5- “gtk-doc “, “gsl”(*) </strong>(Gnu Scientific Library),<strong> “gtk+-devel”(*), ”libglade” , “readline-5x”, </strong>ve en önemlilerden çizim için <strong>“gnuplot”(*) '</strong>u<strong> Add/Remove Software</strong> arayüzünden sistemize kuruyoruz.</p>
+<p><strong>6- </strong>Bu aşamaları yaptıktan sonra <strong>“f2c”</strong> yi yapılandırabiliriz.  Teminali açıp ( <strong>alt+f2</strong> tuşuna basalım karşımıza gelecek text kutucuğuna “<strong>gnome-terminal</strong>” yazalım) root olunuz yani şöyle;</p>
+<p>(<strong># </strong>karakterinden sonra yazanları dikkate alınız.)</p>
+<p><strong># su -</strong></p>
+<p><strong>Password: parola_gir</strong></p>
+<p>sonra ,</p>
+<p><strong>root# gedit buildf2c &amp;</strong></p>
+<p>komutunu verin ve karşınıza gelen boş dosyanın içine ;</p>
+<p><a href="http://hpc.sourceforge.net/buildf2c">http://hpc.sourceforge.net/buildf2c</a> adresinde karşınıza gelecek olan kodların hepsini kopyalayıp aynen yapıştırın. Sonra dosyayı kaydet yazıp kapatın ve aşağıdaki komutları terminalde verin.</p>
+<p><strong>root# chmod +x buildf2c</strong></p>
+<p><strong>root# ./buildf2c</strong></p>
+<p>İşte bu kadar şimdi phoebe kuruluma hazır!</p>
+<p>Öncelikle en başta bir dosya indirmiştik hatırlarsanız(<strong>phoebe-0.29d.tar.gz</strong>). İşte bu bizim Phoebe'nin kaynak kodu:) Şimdi kaynak koddan Phoebe'yi yüklemek için bütün donanıma sahibiz. Haydi başlayalım;</p>
+<p>Zaten terminalimiz açıktı hemen <strong>phoebe-0.29d.tar.gz </strong>dosyasını nereye kurduğumuzu bilelim. Genelde firefox ile indirilir ve default olarak <strong>/home/</strong><strong>KULLANICIADINIZ</strong><strong>/Download/ </strong>klasörünün altındadır. Veya oradan masaüstüne dosyayı kopyalayın, nasıl rahat ederseniz. Ben masaüstüne koydum:) Terminalde aşağıdaki komutları verin;</p>
+<p><strong>root# cd  /home/</strong><strong>KULLANICIADINIZ/</strong><strong>Desktop/</strong></p>
+<p><strong>root#  tar -xvf phoebe-0.29d.tar.gz</strong></p>
+<p>Arşiv dosyasını bu şekilde açmış olduk şimdi;</p>
+<p><strong>root# cd /phoebe-0.29d/</strong></p>
+<p><strong>[root@localhost phoebe-0.29d]#   ./configure </strong></p>
+<p>PHOEBE configuration complete!</p>
+<p>Derleme başarıyla tamamlandığı için tebrik alacaksınız:)</p>
+<p><strong>[root@localhost phoebe-0.29d]#  make</strong></p>
+<p>Makefile'ı oluşturalım bu komutla.</p>
+<p><strong>[root@localhost phoebe-0.29d]#  make install</strong></p>
+<p>Yükleme işlemi tamamlandı...</p>
+<p><strong># exit</strong></p>
+<p><strong># phoebe</strong></p>
+<p>komutunu verelim ve...Voila! Kendinizi tebrik edebilirsiniz PHOEBE artık hazır:)...</p>
+<p><a href="/wp-content/uploads/2009/12/fedora_9_phoebe0.29d_kurulumu_html_m3487efe6.png"><img title="phoebe" src="/wp-content/uploads/2009/12/fedora_9_phoebe0.29d_kurulumu_html_m3487efe6.png" width="480" height="425"></a></p>
+<p><a href="#sdfootnote1anc" id="sdfootnote1sym">1</a>* 	işareti kesinlikle kurulması gereken paketleri göstermektedir.</p>
+<p><em>Hazırlayan: Y.K </em></p>
+<p><em>Katlılarından dolayı </em><em>Araş. Gör. H. Gökhan GÖKAY</em><em> hocama teşekkürler...</em></p>
+<p><em>Not: Herhangi bir sorunda ve öneride ve uyarıda lütfen iletişime geçiniz.</em></p>
+<h5><em><em>If you need help in English for this topic, please send an e-mail or add a comment . We will  immediately return to you!</em></em></h5>

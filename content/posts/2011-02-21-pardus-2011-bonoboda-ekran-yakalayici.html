@@ -1,0 +1,19 @@
+---
+title: "Pardus 2011 Bonobo'da Ekran Yakalayıcı?"
+date: "2011-02-21"
+slug: "pardus-2011-bonoboda-ekran-yakalayici"
+lang: "tr"
+categories: ["Özgürlük İçin"]
+tags: []
+---
+<p>Ahh "<strong><em>Ksnapshot</em></strong>" senin benim için ne kadar önemli olduğunu Pardus 2011 Bonobo'da hiçbir ekran yakalayı ile karşılaşmamam üzerine anladım. Depoyu kontrol ettiğimde "Knapshot" u bulamadım. <a href="http://comakp.blogspot.com/">Çomak ekibine</a> bu konuyu danıştığımda Ksnapshot'un <strong>kdegraphics </strong>paketi içinde yer aldığını ve LXDE'li Pardus'a dahil edilemeyeceği, çünkü amaçlarının zaten KDE bağımlılığı olmayan bir masaüstü ortamı çıkarmak olduğu cevabı bana yetti:) Derhal kdegraphics paketini kurdum ve <strong><em>Ksnapshot</em></strong> ile beraber <strong><em>KColorChooser</em></strong>, <strong><em>KRuler</em></strong>, <strong><em>Okular</em></strong> vs...  gibi kullanışlı yazılımlarla beraber menüde <em><strong>Graphics</strong> </em>başlığı altında yerlerini aldılar. Ama beni en çok ilgilendiren <strong><em>Ksnapshot</em></strong> idi çünkü sürekli ekran görüntüsü almam gereken işler çıkıyor karşıma... O yüzden ilk denemeyi yapmak için <em><strong>Print Screen</strong></em> tuşuna bastığımda hiçbir şey olmadı... Bu sorunu ise şöyle aştım;</p>
+<pre><code class="language-bash">leafpad ~/.config/openbox/lxde-rc.xml</code></pre>
+<p>Dosyasına <em><strong>&lt;keyboard&gt;</strong> </em> ile başlayan etiketin içerisine</p>
+<pre><code class="language-bash">&lt;keybind key="Print"&gt;
+&lt;action name="Execute"&gt;
+&lt;command&gt;ksnapshot -caption "%c"&lt;/command&gt;
+&lt;/action&gt;
+&lt;/keybind&gt;</code></pre>
+<p>etiketlerini eklediğimde her şey artık istediğim gibi emrime girmiş oldu:)</p>
+<p><strong><em>Referanslar</em></strong></p>
+<p><strong><em>1)</em></strong> <a href="http://wiki.lxde.org/en/How_to_make_screenshots">http://wiki.lxde.org/en/How_to_make_screenshots</a></p>

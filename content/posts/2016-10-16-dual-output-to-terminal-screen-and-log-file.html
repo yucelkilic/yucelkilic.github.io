@@ -1,0 +1,41 @@
+---
+title: "Dual output to terminal screen and log file"
+date: "2016-10-16"
+slug: "dual-output-to-terminal-screen-and-log-file"
+lang: "en"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: []
+---
+<p>If you need to see a command's or one of your script's standard error and output in a log file and on your terminal simultaneously, take a look at this command:</p>
+<pre><code class="language-bash">$ command 2&gt;&amp;1 | tee command.log;</code></pre>
+<p>What does the numbers mean the following command? Here is the explanation:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>File Descriptor</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stdin</code></td>
+<td>0</td>
+<td>standard input stream (e.g. keyboard)</td>
+</tr>
+<tr>
+<td><code>stdout</code></td>
+<td>1</td>
+<td>standard output stream (e.g. monitor)</td>
+</tr>
+<tr>
+<td><code>stderr</code></td>
+<td>2</td>
+<td>standard error output stream (usually also on monitor)</td>
+</tr>
+</tbody>
+</table>
+<p>"2&gt;&amp;1" is telling us both standard error and standart output will be redirected together to standart output. After pipe, "tee" copies standard input to standard output or file.</p>
+<p>References:</p>
+<p>1-) <a href="http://stackoverflow.com/questions/13591374/command-output-redirect-to-file-and-terminal">http://stackoverflow.com/questions/13591374/command-output-redirect-to-file-and-terminal</a></p>
+<p>2-) <a href="http://wiki.bash-hackers.org/syntax/redirection">http://wiki.bash-hackers.org/syntax/redirection</a></p>

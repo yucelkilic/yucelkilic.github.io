@@ -1,0 +1,71 @@
+title: Outreach
+sections:
+  - title: Astronomy with the public
+    items:
+      - title: Asteroit Kâşifi (Asteroid Explorer)
+        url: https://asteroitkasifi.com/#team
+        logo: asteroit-kasifi.png
+        when: 2019 –
+        text: |
+          An independent organisation, founded in 2017, that gives students and astronomy enthusiasts real astronomical
+          images in which they can make their own discoveries. It runs the campaigns of the
+          [International Astronomical Search Collaboration](https://iasc.cosmosearch.org/) (IASC) in Türkiye.
+          I am one of its coordinators.
+      - title: TÜBİTAK National Sky Observation Festivals
+        logo: tug.png
+        when: 2012, 2017 – 2023
+        text: |
+          Expert astronomer, speaker and member of the coordination team at the national festivals that bring the public
+          together with astronomers and telescopes under dark skies.
+      - title: Popular science writing
+        text: |
+          Articles in magazines such as *Bilim ve Teknik*, *Popular Science* and *All About Space*.
+
+          - [Betelgeuse'un Gökyüzünden Kaybolmasını İzlemeye Hazır mısınız?](https://dmags.net/magazine/xj974e734a5t4i4) (on the occultation of Betelgeuse by the asteroid
+            (319) Leona), **Yücel Kılıç**, *All About Space Türkiye* 25, December 2023
+          - [TÜBİTAK Ulusal Gözlemevi Heyecan Veren NASA DART Görevi Takibinde!](https://services.tubitak.gov.tr/edergi/yazi.pdf?dergiKodu=4&cilt=56&sayi=660&sayfa=28&yil=2022&ay=11&yaziid=47247)
+            (on following NASA's DART mission from the TÜBİTAK National Observatory), **Yücel Kılıç**, Orhan Erece and Tuncay Özışık,
+            *Bilim ve Teknik* 660, November 2022
+  - title: Free software
+    items:
+      - title: Pardus
+        url: https://www.pardus.org.tr/
+        logo: pardus.png
+        when: 2008 –
+        text: Volunteer developer for Pardus, the Turkish national operating system.
+      - title: Blog
+        url: /blog/
+        text: Notes on GNU/Linux, free software and astronomy, mostly in Turkish, written since 2009.
+  - title: In the media
+    items:
+      - title: Asteroit Gölgesinden Gelen Bilgi
+        url: https://dmags.net/magazine/wzuqmm9dsw6km9k
+        when: 21 Nov 2026
+        text: |
+          Ulaş Duman Gerçek, *All About Space Türkiye* 35, pp. 52–53.
+          Feature on stellar occultations, the Occultation Portal and the asteroid (20769) Yücelkılıç, with an interview.
+      - title: Gök cisimlerine isim vermek kapitalist bir tuzak mı, bilimsel bir onur mu?
+        url: https://www.birgun.net/makale/gok-cisimlerine-isim-vermek-kapitalist-bir-tuzak-mi-bilimsel-bir-onur-mu-724558
+        when: 19 Jul 2026
+        text: |
+          H. Tuğça Şener, *BirGün*.
+          On how celestial bodies really get their names, with the asteroid (20769) Yücelkılıç as the example.
+      - title: Dr. Yücel Kılıç'ın Adı Asteroit Kuşağındaki Bir Küçük Gezegene Verildi
+        url: https://www.tad.org.tr/genel/2026/dr-yucel-kilicin-adi-asteroit-kusagindaki-bir-kucuk-gezegene-verildi
+        when: 13 Jul 2026
+        text: |
+          Turkish Astronomical Society (TAD).
+          News of the naming of the asteroid (20769) Yücelkılıç.
+      - title: Bilim karanlıkla konuştuğunda
+        url: https://www.birgun.net/makale/bilim-karanlikla-konustugunda-627671
+        when: 2 Jun 2025
+        text: |
+          H. Tuğça Şener, *BirGün*.
+          On stellar occultations, the Occultation Portal and the rings of Chariklo.
+      - title: TUG Astronomları Pardus Kullanıyor!
+        url: https://pardus.org.tr/tug-astronomlari-pardus-kullaniyor/
+        when: 31 May 2022
+        text: |
+          Pardus, TÜBİTAK.
+          Interview and [short documentary](https://www.youtube.com/watch?v=GfDuRxDKlEw) on the use of Pardus at the
+          TÜBİTAK National Observatory.

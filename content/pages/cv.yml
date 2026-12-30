@@ -1,0 +1,90 @@
+title: Curriculum
+sections:
+  - title: Positions
+    items:
+      - title: Instituto de Astrofísica de Andalucía (CSIC)
+        url: https://www.iaa.csic.es/
+        logo: iaa.png
+        when: 2024 –
+        text: |
+          Postdoctoral researcher, Granada, Spain; since 2026 in the Severo Ochoa Centre of Excellence programme.
+          I study the sizes, shapes, rings and satellites of trans-Neptunian objects and Centaurs with stellar occultations.
+      - title: LIRA, Observatoire de Paris
+        url: https://lira.obspm.fr/
+        logo: lira.svg
+        when: 2025 –
+        text: Affiliated researcher, France.
+      - title: TÜBİTAK National Observatory
+        url: https://trgozlemevleri.gov.tr/
+        logo: tug.png
+        when: 2017 – 2024
+        text: Senior expert (astronomer), Antalya, Türkiye. Robotic telescopes, astronomical data archives and astroinformatics.
+      - title: LESIA, Observatoire de Paris
+        logo: lesia.png
+        when: "2021"
+        text: Visiting scholar in the ERC Lucky Star project on stellar occultations, hosted by Bruno Sicardy.
+      - title: Antalya Sınav College
+        logo: sinavkoleji.png
+        when: 2014 – 2017
+        text: Astronomy and science teacher, Antalya, Türkiye.
+      - title: ATASAM, Atatürk University
+        url: https://atasam.atauni.edu.tr/
+        logo: atasam.png
+        when: 2012 – 2014
+        text: Scientific software developer for the 4-m telescope project of the Eastern Anatolia Observatory (DAG), Erzurum, Türkiye.
+      - title: Kreiken Observatory, Ankara University
+        url: https://rasathane.ankara.edu.tr
+        logo: aukr.png
+        when: 2010 – 2012
+        text: Observation assistant.
+      - title: IT Department, Ankara University
+        url: https://bid.ankara.edu.tr/
+        logo: ankara.png
+        when: 2009 – 2010
+        text: Network intern.
+
+  - title: Education
+    items:
+      - title: Ph.D., Planetary Astronomy and Space Sciences
+        logo: akdeniz.png
+        when: "2023"
+        text: "Akdeniz University, Antalya, Türkiye. [Thesis](/publications/#phd)"
+      - title: M.Sc., Astronomy and Space Sciences
+        logo: ankara.png
+        when: "2013"
+        text: "Ankara University, Türkiye. [Thesis](/publications/#msc)"
+      - title: B.Sc., Astronomy and Space Sciences
+        logo: ankara.png
+        when: "2010"
+        text: Ankara University, Türkiye.
+
+  - title: Awards, scholarships and support
+    items:
+      - title: Asteroid (20769) Yücelkılıç
+        url: "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=20769"
+        when: "2026"
+        text: |
+          [Named](https://www.wgsbn-iau.org/files/Bulletins/V006/WGSBNBull_V006_011.pdf) by the International Astronomical Union for my work on stellar occultations and the Occultation Portal.
+      - title: Europlanet funding for the Haumea occultation campaign
+        url: https://www.europlanet.org/europlanet-society-committee-funding-scheme/
+        when: "2026"
+        text: |
+          *Probing Haumea's Rings and Shape: A Global Observation Campaign for the 4 May 2026 Stellar Occultation*.
+          Spain-Portugal Hub.
+      - title: Conference support
+        when: 2017 – 2019
+        text: Support to attend IAU Symposium 330 (2017), the XXXth IAU General Assembly (2018) and the 53rd ESLAB Symposium "The Gaia Universe" (2019).
+      - title: Ph.D. scholarship, TÜBİTAK research project
+        when: 2015 – 2016
+        text: |
+          For the project on automatic detection of moving objects in telescope images, which produced
+          [A-Track](/publications/#atay2016).
+
+  - title: Memberships
+    items:
+      - {title: International Astronomical Union, url: "https://www.iau.org", logo: iau.jpg, when: 2023 –, text: Junior member.}
+      - {title: European Astronomical Society, url: "https://easociety.org", logo: eas.png, when: 2023 –}
+      - {title: International Occultation Timing Association / European Section, url: "https://www.iota-es.de", logo: iota-es.png, when: 2023 –}
+      - {title: Turkish Astronomical Society, url: "https://www.tad.org.tr", logo: tad.png, when: 2020 –}
+      - {title: Antalya Bicycle Association, url: "http://www.antbisder.org.tr/", logo: antbisder.png, when: 2015 –}
+      - {title: Turkish Linux Users Association, url: "https://www.lkd.org.tr", logo: lkd.png, when: 2009 –}

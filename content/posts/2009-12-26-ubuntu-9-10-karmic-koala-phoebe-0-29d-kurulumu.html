@@ -1,0 +1,62 @@
+---
+title: "UBUNTU 9.10 KARMIC KOALA PHOEBE 0.29d KURULUMU"
+date: "2009-12-26"
+slug: "ubuntu-9-10-karmic-koala-phoebe-0-29d-kurulumu"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["ubuntu phoebe installation", "ubuntu phoebe kurulumu", "phoebe 0.29", "phoebe astronomy"]
+---
+<p>Ubuntu 9.04'e Phoebe 0.31 stable sürümü ve Fedora 9 (Sulphur) 'e Phoebe 0.29d en stable sürümünü kurulumlarında anlattığımız gibi aslında bunda da farkı adımlar izlemeyeceğiz. Diğer kurulumlarda Phoebe'yi yeteri kadar anlatmıştık. Esasında Phoebe geliştiricileri linux dağıtımlarından en çok Ubuntu ile ilgilendiklerinden olsa gerek , Phoebe güncel sürümleri için repository (.deb) kurulum desteği sağlıyorlar. Ama biz bu kurulum yöntemini Ubuntu 9.04 ' e anlattığımızdan dolayı burada kaynak koddan, dersimizde kullandığımız en kararlı sürümü kuracağız. Tabiki yapmamız gereken şeyler var önce... Gereksinimler ve kütüphaneler...:)</p>
+<p>1- <a href="http://phoebe.fiz.uni-lj.si/?q=node/25">http://phoebe.fiz.uni-lj.si/?q=node/25</a> ilk adımda adresinden Phoebe 0.29d 'mizi indirelim.</p>
+<p>2-  Şimdi sistemimize gerekli olan program ve kütüphaneleri kuralım. Ubuntu için <strong>“Synaptic Package Manager”  , </strong>kütüphaneleri kuracağımız arayüz olacak haydi bir göz atalım ;</p>
+<p><a href="/wp-content/uploads/2009/12/1-1.png"><img title="synaptic_package_manager" src="/wp-content/uploads/2009/12/1-1.png" width="437" height="375"></a></p>
+<p><a href="/wp-content/uploads/2009/12/f2c.png"><img title="f2c" src="/wp-content/uploads/2009/12/f2c.png" width="440" height="344"></a></p>
+<p>“<strong>Quick search</strong>” yerinden aşağıdaki gereksinimlerin isimlerini yazarak kuruluma hazır olalım:)</p>
+<p>3-  <strong>“</strong><strong><strong>Quick search</strong></strong><strong>” 'a ilk olarak “</strong><strong><strong>f2c</strong></strong><strong>”(*)  ,FORTRAN 77 to C/C++ translator'u ve</strong><strong><strong> “gfortran”(*)</strong></strong><strong> yazıp , paket karşımıza gelince “</strong><strong><strong>Mark for Installation</strong></strong><strong>” diyelim. Daha sonra bize bağımlı kütüphaneler veya paketler varsa onlarıda kurmamız gerektiğini söyleyen pencereler çıkacak onlarada “</strong><strong><strong>Apply veya Install</strong></strong><strong>” diyerek sistemizize kuralım. </strong></p>
+<p>4- Aynı şekilde</p>
+<ul>
+<li>
+<ul>
+<li>“<strong>gnu-flex</strong>”</li>
+<li>“<strong>bison</strong>”(A parser 		generator that is compatible with YACC)</li>
+<li>”<strong>libgsl0”(*)</strong><strong><a href="#sdfootnote1sym" id="sdfootnote1anc"><sup>1</sup></a></strong></li>
+<li><strong>“libglade”</strong></li>
+<li><strong>”libgtk2.0-dev”(*)</strong></li>
+<li><strong>”libgtk2.0-doc”(*)</strong></li>
+<li><strong>“libreadline5”</strong></li>
+<li>“<strong>gnuplot” (*)  - 		(Phoebe'nin gereksinim duyduğu çizim programı)</strong></li>
+</ul>
+</li>
+</ul>
+<p><em><strong>(Buradan sonrası Fedora 9 (Sulphur) ile aynı:));</strong></em></p>
+<p><strong>5- </strong>Bu aşamaları yaptıktan sonra <strong>“f2c”</strong> yi yapılandırabiliriz.  Teminali açıp ( <strong>Alt+F2</strong> tuşuna basalım karşımıza gelecek text kutucuğuna “<strong>gnome-terminal</strong>” yazalım) root olunuz yani şöyle;</p>
+<p>(<strong># </strong>karakterinden sonra yazanları dikkate alınız.)</p>
+<p><strong># sudo  -i</strong></p>
+<p><strong>Password: parola_gir</strong></p>
+<p>sonra ,</p>
+<p><strong>root# gedit buildf2c &amp;</strong></p>
+<p>komutunu verin ve karşınıza gelen boş dosyanın içine ;</p>
+<p><a href="http://hpc.sourceforge.net/buildf2c">http://hpc.sourceforge.net/buildf2c</a> adresinde karşınıza gelecek olan kodların hepsini kopyalayıp aynen yapıştırın. Sonra dosyayı kaydet yazıp kapatın ve aşağıdaki komutları terminalde verin.</p>
+<p><strong>root# chmod +x buildf2c</strong></p>
+<p><strong>root# ./buildf2c</strong></p>
+<p>İşte bu kadar şimdi phoebe kuruluma hazır!</p>
+<p>Öncelikle en başta bir dosya indirmiştik hatırlarsanız (<strong>phoebe-0.29d.tar.gz</strong>). İşte bu bizim Phoebe'nin kaynak kodu:) Şimdi kaynak koddan Phoebe'yi yüklemek için bütün donanıma sahibiz. Haydi başlayalım;</p>
+<p>Zaten terminalimiz açıktı hemen  <strong>phoebe-0.29d.tar.gz </strong>dosyasını nereye kurduğumuzu bilelim. Genelde firefox ile indirilir ve default olarak  <strong>/home/</strong><strong>KULLANICIADINIZ</strong><strong>/Download/ </strong>klasörünün altındadır. Veya oradan masaüstüne dosyayı kopyalayın, nasıl rahat ederseniz. Ben masaüstüne koydum:) Terminalde aşağıdaki komutları verin;</p>
+<p><strong>root# cd  /home/</strong><strong>KULLANICIADINIZ/</strong><strong>Desktop/</strong></p>
+<p><strong>root#  tar -xvf phoebe-0.29d.tar.gz</strong></p>
+<p>Arşiv dosyasını bu şekilde açmış olduk şimdi;</p>
+<p><strong>root# cd /phoebe-0.29d/</strong></p>
+<p><strong>[root@localhost phoebe-0.29d]#   ./configure </strong></p>
+<p>PHOEBE configuration complete!</p>
+<p>Derleme başarıyla tamamlandığı için tebrik alacaksınız:)</p>
+<p><strong>[root@localhost phoebe-0.29d]#  make</strong></p>
+<p>Makefile'ı oluşturalım bu komutla.</p>
+<p><strong>[root@localhost phoebe-0.29d]#  make install</strong></p>
+<p>Yükleme işlemi tamamlandı...</p>
+<p><strong># exit</strong></p>
+<p><strong># phoebe</strong></p>
+<p>komutunu verelim ve...Voila! Kendinizi tebrik edebilirsiniz PHOEBE artık hazır:)...</p>
+<p><strong>Hazırlayan : Y.K</strong></p>
+<p><em><strong>Not: Herhangi bir sorunda ve öneride ve uyarıda lütfen iletişime geçiniz.</strong></em></p>
+<p><a href="#sdfootnote1anc" id="sdfootnote1sym">1</a>(*) 	lı olanlar kesinlikle kurulmalı</p>
+<h5><em><em>If you need help in English for this topic, please send an e-mail or add a comment . We will  immediately return to you!</em></em></h5>

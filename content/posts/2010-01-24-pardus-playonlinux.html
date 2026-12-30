@@ -1,0 +1,47 @@
+---
+title: "Pardus PlayOnLinux"
+date: "2010-01-24"
+slug: "pardus-playonlinux"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım", "Özgürlük İçin"]
+tags: ["Linux'ta oyun", "PlayOnLinux", "Linux'ta Windows oyunları", "Pardus'ta oyun"]
+---
+<p>Ben bilgisayarımda yeni sistemleri denemeyi seven biriyim. Sırf bu yüzden bilgisayarımda çöken, değişen ve bozulan sistemlerin haddi hesabı yok. Her sorulduğunda bilgisayarıma Format atıyor olmam, arkadaşlarım arasında “FORMAT SAPIĞI” olarak ün salmama neden oldu. Bunu anlatmamın sebebi ise, şuan bu yazıyı yazdığım, ve daha önce abartılı milyon kez kurmuş olduğum PARDUS'u kura bilmek için 3 CD, 1 DVD ve yaklaşım 4 saat harcamış olmamdır. Yani bu benim bu siteye bu güne kadar yazdığım en uğraşılmış yazılarımdandır. Özellikle “Ö” tuşunun düşmüş olduğunu göz önüne alırsak.</p>
+<p><strong>PlayOnLinux nedir?</strong></p>
+<p>Daha önce ki yazıları takip eden arkadaşlar bunun ne olduğunu bilirler zaten, ben bilmeyenler için değinmeyi uygun görüyorum.</p>
+<p>PlayOnLinux, Linux ortamında, Windows için hazırlanan oyunları oynayabilmemizi sağlayan yazılımlardan en önemlisidir. Çünkü şimdilik ücretsiz olan yegane yazılımdır.</p>
+<p><strong>Update:</strong></p>
+<p>Başlamadan önce, sistemimizi güncellemek işleri kolaylaştırabilir. Bunun için konsola aşağıdaki komutları yazınız:,</p>
+<p>#su -</p>
+<p>(Şifrenizi giriniz.)</p>
+<p>#pisi up</p>
+<p><a href="/wp-content/uploads/2010/01/update.png"><img title="update" src="/wp-content/uploads/2010/01/update-300x181.png" width="429" height="258"></a></p>
+<p>Not:Bu işlem İnternet hızı ve sistem kaynaklarınıza bağlı olarak bir az zaman alabilir.</p>
+<p><strong>3 Boyut desteği:</strong></p>
+<p>PlayOnLinux'u kurmaya çalışıyorsak, oyun oynamak istiyoruz demektir. Oyun oynamak istiyorsak, 3 Boyut desteğini alabilmek için, ekran kartı sürücüsünü yüklememiz gerekir. Bunun için Tasma'yı açalım.</p>
+<p>Burada “Sistem Seçenekleri”nden “Görüntü Yöneticisi” seçeneğine tıklıyoruz. Bunu ilk defa yapıyorsak, Pardus bizim için en iyi sürücüyü tespit edip, kullanmak isteyip istemediğimizi soracaktır. Bu durumda, önerilen sürücünün içerisinde bulunduğu paketi (Benim ki “ati-drivers”mış.) pisi ile kuralım.(Tasmayı kapatalım).</p>
+<p><a href="/wp-content/uploads/2010/01/driverisordu.png"><img title="driverisordu" src="/wp-content/uploads/2010/01/driverisordu-300x187.png" width="300" height="187"></a></p>
+<p>Bunun için, pisi (Paket Yöneticisini) açalım. Arama motoruna, önerilen sürücünün dahil olduğu paketin adını yazalım.</p>
+<p>Artık “Paket(leri) Kur” diyebiliriz.</p>
+<p><a href="/wp-content/uploads/2010/01/driverkuruyot.png"><img title="driverkuruyot" src="/wp-content/uploads/2010/01/driverkuruyot-300x231.png" width="300" height="231"></a></p>
+<p>Not:Bu işlem İnternet hızı ve sistem kaynaklarınıza bağlı olarak bir az zaman alabilir.</p>
+<p>Bu işlemler bittikten sonra kurulan bu sürücünün kullanılmasını sağlamalıyız.</p>
+<p><a href="/wp-content/uploads/2010/01/driverkullan.png"><img title="driverkullan" src="/wp-content/uploads/2010/01/driverkullan-300x208.png" width="300" height="208"></a></p>
+<p>Haydi bakalım, şimdi kapattığımız Tasmayı tekrar açalım. Yine “Sistem Seçenekleri” -&gt; “Görüntü Yöneticisi” kısmına tıklıyoruz. Pardus yine engin tavsiyeleriyle karşımıza çıkıyor. Şimdide en iyi performansı alabilmek için bir sürücü önerecektir. Bu öneriyi dikkate alıp “EVET” dedikten sonra, sistemimizin yeniden başlaması gerektiği mesajı alıyoruz. Yüzdük yüzdük, kuyruğuna geldik, pes etmeden, sistemimizi yeniden başlatıyoruz.</p>
+<p><a href="/wp-content/uploads/2010/01/3D.png"><img title="3D" src="/wp-content/uploads/2010/01/3D-300x194.png" width="300" height="194"></a></p>
+<p>Şimdide 3 Boyut desteğine sahip olup olmadığımızı kontrol etmek adına, masaüstünden “Sistem” kısa yoluna tıklıyoruz. Karşımıza çıkan pencerenin sağ alt tarafında, (3B desteği var) yazısını görüyorsak, hepimize hayırlı olsun. Yoksa, sürücü hatalı seçilmiştir. Tasma-&gt;Sistem Seçenekleri-&gt;Görüntü Yöneticisi'ne tıklayıp, DOĞRU SÜRÜCÜYÜ BULUYORUZ.</p>
+<p>PlayOnLinux kurulumu:</p>
+<p>PlayOnLinux WINE(Wine Is Not an Emulator) üzerinde çalışan bir yazılım olduğundan, öncelikle wine'ın kurulması gerekmektedir. Konsola:</p>
+<p>#su -</p>
+<p>(Şifreniz)</p>
+<p>#pisi it wine</p>
+<p>Yazdıktan sonra; pisiyi açıp arama motoruna, PlayOnLinux yazıp çıkan paketi işaretleyip kuralım. İşimiz bitti sayılır. Artık her şey hazır.</p>
+<p><a href="/wp-content/uploads/2010/01/playonlinuxkur.png"><img title="playonlinuxkur" src="/wp-content/uploads/2010/01/playonlinuxkur-300x178.png" width="300" height="178"></a></p>
+<p>Şimdi elimizdeki oyun CD/DVD'sini sürücüye yerleştirelim. Pardu-&gt;Sistem-&gt;Yardımcı Programlar-&gt;PlayOnLinux'a tıklayalım. Güncellemelerine bakmak isteyecektir. İzin verirseniz daha iyi olur.</p>
+<p><a href="/wp-content/uploads/2010/01/polmain.png"><img title="polmain" src="/wp-content/uploads/2010/01/polmain-300x294.png" width="300" height="294"></a></p>
+<p>İşlemler bittikten sonra, Kur seçeneğine tıklıyoruz. Çıkan pencereden, oyunlar sekmesini sonra da istenen oyuna tıklıyoruz. Ben “Call Of Duty2” oyununu kurmayı planlıyorum. Uygula dedikten sonra oyun kurulum sihirbazı açılır.</p>
+<p><a href="/wp-content/uploads/2010/01/COD2.png"><img title="COD2" src="/wp-content/uploads/2010/01/COD2-300x226.png" width="300" height="226"></a></p>
+<p>İleri dedikten sonra oyunun bulunduğu sürücü sorulacaktır, onuda PlayOnLinux'a gösterip devam ediyoruz.</p>
+<p><a href="/wp-content/uploads/2010/01/cdsürc.png"><img title="cdsürc" src="/wp-content/uploads/2010/01/cdsürc-300x244.png" width="300" height="244"></a>Bundan sonrasında pek bir şey söylemek gerekmez diye dşünüyorum.</p>
+<p><a href="/wp-content/uploads/2010/01/kurulum-devam-ediyor.png"><img title="kurulum devam ediyor" src="/wp-content/uploads/2010/01/kurulum-devam-ediyor-300x226.png" width="300" height="226"></a>Eğlence Başlasın:</p>
+<p><a href="/wp-content/uploads/2010/01/giriş.png"><img title="giriş" src="/wp-content/uploads/2010/01/giriş-300x225.png" width="300" height="225"></a><a href="/wp-content/uploads/2010/01/oYUN-BAŞLADI.png"><img title="oYUN BAŞLADI" src="/wp-content/uploads/2010/01/oYUN-BAŞLADI-300x225.png" width="300" height="225"></a>Kolay gelsin:</p>

@@ -1,0 +1,50 @@
+---
+title: "Connect your Raspberry Pi to Wireless Network Automatically"
+date: "2016-10-23"
+slug: "connect-your-raspberry-pi-to-wireless-network-automatically"
+lang: "en"
+categories: ["GNU/LINUX-Özgür Yazılım", "Özgürlük İçin"]
+tags: []
+---
+<p>Do not worry, doing this job is actually easier than you think. Let's see how:</p>
+<p>Firstly, in cases when you need to reset the default settings, backup your configuration files with command below;</p>
+<pre><code class="language-bash">$ sudo cp /etc/network/interfaces /etc/network/interfaces_bak</code></pre>
+<p>Then edit the -/etc/network/interfaces- file like following content (for <strong>auto dhcp/WPA-WPA2</strong>);</p>
+<pre><code class="language-bash">$ sudo nano /etc/network/interfaces
+
+auto lo
+
+iface lo inet loopback
+iface eth0 inet dhcp
+
+allow-hotplug wlan0
+auto wlan0
+iface wlan0 inet dhcp
+   wpa-ssid "NETWORK_NAME"
+   wpa-psk "NETWORK_PASSWORD"</code></pre>
+<p>If you want to assign static ip address to your RPi here the solution;)</p>
+<pre><code class="language-bash">$ sudo nano /etc/network/interfaces
+auto lo
+
+iface lo inet loopback
+iface eth0 inet dhcp
+
+allow-hotplug wlan0
+auto wlan0
+
+iface wlan0 inet static 
+   wpa-ssid "NETWORK_NAME" 
+   #(set these lines for their respective encryption type- wpa, wep, etc.)
+   wpa-psk "NETWORK_PASSWORD"
+   address 192.168.0.XX 
+   #(This is the IP you want your raspberry pi to have)
+   netmask 255.255.255.0 
+   #(This is almost always the same)
+   gateway 192.168.1.1 
+   #(almost always the same as well. you can verify with netstat -nr)</code></pre>
+<p>Finally reboot your device;</p>
+<pre><code class="language-bash">$ sudo reboot</code></pre>
+<p>Check your internet connection;</p>
+<pre><code class="language-bash">$ ping google.com</code></pre>
+<p>That's it!</p>
+<p>Reference: <a href="https://github.com/retropie/retropie-setup/wiki/Wifi">https://github.com/retropie/retropie-setup/wiki/Wifi</a></p>

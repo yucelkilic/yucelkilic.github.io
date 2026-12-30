@@ -1,0 +1,33 @@
+---
+title: "Ubuntu ve root"
+date: "2009-12-30"
+slug: "ubuntu-ve-root"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["ubuntu root", "ubuntu root sorunu", "ubuntu root problemi", "ubuntu da root olmak"]
+---
+<p><strong>Ubuntu ve root</strong></p>
+<p><strong>root nedir?</strong></p>
+<p>Aslında bunu anlatmaya pek gerek yok, fakat yinede bilmeyenlere bilgi olsun diye birkaç  kelam edeyim dedim.</p>
+<p>root; temel, taban anlamına gelen, Linux'ta en yetkili (Baba :D) kullanıcı (root user, Buna SuperUser account'ta denir) veya kök dizin (root directory) anlamına gelir. root ile ilgili daha bir sürü kavram var fakat bize şuan lazım olan root user yani yetkili kullanıcıdır.</p>
+<p><strong>Bakınız:</strong><a href="http://www.bilisimterimleri.com/?arananterim=root&amp;dil=eng">http://www.bilisimterimleri.com/?arananterim=root&amp;dil=eng</a></p>
+<p><strong>Ubuntu ve root:</strong></p>
+<p>Bundan birkaç ay önce yanılmazsam Ubuntu 2007~(7.0~) sürümünü kurarken, kurulum bittiğinde, root şifresinin sorulmadığını farkettim. Sonra öğrendim ki bu sistemde root olabilmek için;</p>
+<p><em>su -</em></p>
+<p>yerine</p>
+<p><em>sudo -i</em></p>
+<p>komutu kullanılıyormuş ve root şifresi yerine login şifresi kullanılıyormuş. Pek hoşuma gitmedi. Çünkü bilinçli kullanıcı root şifresi ve login şifresini ayrı tutar. Benim root ve login şifrem uzun süre aynıydı. Fakat şöyle bir örnek ile açıklamama izin verin.</p>
+<p>Bir kuyumcu mağazasında giriş kapısı anahtarı aynı zamanda çelik kasayıda açsa neler olur? Bu olayda aynı mantıktadır.</p>
+<p>Bunun nedenine baktığımda Yücel KILIÇ arkadaşım, Ubuntu'nun günlük kullanım için tasarlanan bir sistem olduğunu ve böyle bir kullanıcıyı şifrelere boğmamak adına böyle bir yola girilmiş olduğunu söyledi. Aslında mantıklı, fakat “Güvenliği yüksek tutmak isteyenler, bunu sineye mi çekmeli?” sorusunun cevabı tabii ki 'hayır'dır. Ayrıca bilgisayarlarımız fiziksel olarak fazla koruma altında değildir. Yani eğer root şifresi oluşturulmadıysa, birileri yerel olarak (Direkt bilgisayardan) çok kolay bir şekilde yeni root şifresi oluşturabilir. Bunu önüne geçmek adına yapılması gereken sistem kurulur kurulmaz, root şifresi oluşturmaktır. Bunun için:</p>
+<p>Konsola:</p>
+<p><em>sudo passwd root</em></p>
+<p>komutu yazılır. Ardından sistem sizden yeni root şifresini ve şifre tekrarını soracaktır. Bu aşamalar geçildiğinde artık “su -” komutu ile root olabiliceksiniz.</p>
+<p><strong>Oluşabilecek sorunlar:</strong></p>
+<p>Bu işlemi yaptığınızda, root olduktan sonra aklımızdan sildiğimiz sudo komutu başımıza dert açabilir. Örneğin root'a ait bir metin belgesini düzeltmek istediğinizde;</p>
+<p><em>gedit [dosya yolu]</em></p>
+<p>komutunu verirsiniz ve yaptığınız değişkliklerin kayıt olmasını beklersiniz. Fakat hatırlamalıyız ki bu yol yanlıştır. O dosyayı değiştirebilmek için komutu aşağıdaki şekilde vermeliyiz.</p>
+<p><em>sudo gedit [dosya yolu]</em></p>
+<p>Kısacası, root şifremiz yokken ve “sudo -i” ile root olduğumuz sudo ile yukarıdaki örnekte gördüğümüz sudo farklı şeylerdir. Bunu unutmamalıyız.</p>
+<p>Bir süreliğine alışmak zor olabilir, fakat önemli bir güvenlik kazanmış olacağız.</p>
+<p><em><strong>Takıldığınız her mesele hakkında iletişime geçebilirsiniz. Size mutlaka cevap verilecektir.</strong></em></p>
+<h5><em><em>If you need help in English for this topic, please send an e-mail or add a comment . We will  immediately return to you!</em></em></h5>

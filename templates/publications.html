@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% set kinds = [('articles', 'Journal articles'), ('chapters', 'Book chapters'), ('theses', 'Theses'), ('conferences', 'Conference papers and abstracts'), ('talks', 'Talks'), ('circulars', 'Circulars'), ('other', 'Data, software and other')] %}
+{% block main %}
+<h1>Publications</h1>
+<p class="lead">{% if stats %}{{ stats.refereed }} refereed publications, {{ stats.citations }} citations, h-index {{ stats.h }}. Read automatically from NASA/ADS, last on {{ stats.updated|longdate }}.
+{% else %}The newest papers may not be listed here yet; NASA/ADS and Google Scholar are always current.
+{% endif %}</p>
+<p class="buttons"><a href="{{ site.contact.ads }}"><img src="/img/ads.svg" alt="" width="24" height="24">NASA/ADS</a><a href="{{ site.contact.scholar }}"><img src="/img/scholar.svg" alt="" width="22" height="22">Google Scholar</a></p>
+<ul class="chips">
+{% for kind, name in kinds if papers[kind] %}
+  <li><a href="#{{ kind }}">{{ name }} <span>{{ papers[kind]|length }}</span></a></li>
+{% endfor %}
+</ul>
+{% for kind, name in kinds if papers[kind] %}
+<section>
+  <h2 id="{{ kind }}">{{ name }}</h2>
+  {% if kind == 'theses' %}{% for t in papers.theses %}
+  <article class="thesis" id="{{ t.id }}">
+    <div class="degree"><b>{{ t.degree }}</b><span>{{ t.year }}</span></div>
+    <div>
+      <h3>{{ t.title }}</h3>
+      <p class="other" lang="tr">{{ t.title_tr }}</p>
+      <p class="facts">{{ t.department }}, <strong>{{ t.university }}</strong><br>
+      Supervised by {{ t.supervisors|join(' and ') }}<br>
+      {% if t.note is defined %}{{ t.note }}<br>{% endif %}
+      Written in Turkish, national thesis no. {{ t.number }}</p>
+      <details><summary>Abstract</summary><p lang="{{ t.abstract_lang }}">{{ t.abstract }}</p></details>
+      <p class="links">{% for label, href in t.links %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</p>
+    </div>
+  </article>
+  {% endfor %}{% else %}{% for p in papers[kind] %}
+  <details class="pub" id="{{ p.id }}">
+    <summary><span class="n">[{{ p.number }}]</span> <strong>{{ p.year }}</strong> <span><span class="title">{{ p.title }}</span>{% if kind == 'articles' %} <em class="venue">{{ p.venue }}</em>{% endif %}</span>{% if p.citations %} <span class="cites" title="Citations in NASA/ADS">{{ p.citations }}<span class="vh"> citations</span></span>{% endif %}</summary>
+    <div>
+      <p>{{ p.authors }}</p>
+      <p><em>{{ p.venue }}</em>{% if p.where %}, {{ p.where }}{% endif %}{% if p.note %} ({{ p.note }}){% endif %}</p>
+      {% if p.abstract %}<p class="abstract">{{ p.abstract }}</p>{% endif %}
+      <p class="links">{% for label, href in p.links %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</p>
+      <details class="bib"><summary>BibTeX</summary><pre><code>{{ p.bibtex }}</code></pre></details>
+    </div>
+  </details>
+  {% endfor %}{% endif %}
+</section>
+{% endfor %}
+<script>
+// Links such as /publications/#kilic2022 open the entry they point to.
+function openTarget() {
+  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+}
+addEventListener('hashchange', openTarget); openTarget();
+</script>
+{% endblock %}

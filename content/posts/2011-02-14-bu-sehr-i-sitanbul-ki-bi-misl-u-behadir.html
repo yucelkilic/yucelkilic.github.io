@@ -1,0 +1,41 @@
+---
+title: "Bu şehr-i Sitanbul ki bi misl ü behâdır"
+date: "2011-02-14"
+slug: "bu-sehr-i-sitanbul-ki-bi-misl-u-behadir"
+lang: "tr"
+categories: ["Özgürlük İçin"]
+tags: ["istanbul pisi paketi", "istanbul pisi inşaa dosyaları", "linux için masaüstü video kaydedici"]
+old_slug: "﻿bu-sehr-i-sitanbul-ki-bi-misl-u-behadir"
+---
+<p>Bu şehr-i Sitanbul ki bi misl ü behâdır<br>
+Bir sengine yek pâre Acem mülkü fedâdır<br>
+Bir gevher-i yekpare iki bahr arasında<br>
+Hurşîd-i cihan-tâb ile tartılsa sezâdır</p>
+<p>(Günümüz Türkçesiyle)</p>
+<p>Bu İstanbul şehri ki, paha biçilmez ona<br>
+Tüm İran mülkü feda olsun tek bir taşına<br>
+Öyle tek bir incidir iki deniz arasında<br>
+Yeridir dünyanın güneşi ile tartılsa</p>
+<p><em>Nedim (18. yüzyıl)<a href="http://buyukgokcesu.com/2010/11/22/bu-sehr-i-sitanbul-ki/">*</a></em></p>
+<p>Belki de yer yüzünde üzerine en fazla edebi eser, bu şehr-i İstanbul için yazılmıştır. Yukarıda da 18. yy'de divan şairi Nedim'in gözünden İstanbul'u görüyoruz.... Ama tabii İstanbul'un güzelliklerinden sadece şairler etkilenir ve eserlerine yansıtır diyemeyiz. Bir insanın etkilendiği bir olayın, etkileyici bir yer ve mekanda gerçekleşmesi o anı unutulmaz kılar. Ve o anı ölümsüzleştirmek için bir nesne üzerine anlamlar yüklemeye çalışır. Tıpkı Nedim'in şiirinde olduğu gibi...</p>
+<p>İşte öyle birisi daha var ki, GNOME/Maemo geliştiricisi <a href="http://live.gnome.org/ZeeshanAli">Zaheer Abbas Merali</a> 25 Mayıs 2005'te İstanbul Atatürk Olimpiyat Stadı'nda Liverpool'un 5. kez UEFA Şampiyonlar Ligi kupasını aldığı o inanılmaz anı ölümsüzleştirmek için, <em><strong><a href="http://live.gnome.org/Istanbul">İstanbul</a></strong></em> isimli bir masaüstü video kaydedici geliştirmiş... Kendi anlatımıyla ise;</p>
+<p><em>Istanbul, özgür masaüstü ortamları için bir oturum kaydedicidir. Oturumunuz Ogg Theora video dosyası olarak kaydedilir. Kayıta başlamak için, bildirim alanınızdaki simgeye tıklayabilirsiniz. Durdurmak için ise tekrar aynı simgeye tıklamanız yeterli. İstanbul GNOME, KDE, XFCE ve diğer masaüstü ortamlarında da çalışabilir. Neden isminin İstanbul olduğuna gelince, İstanbul ismini verdim çünkü Liverpool 25 Mayıs 2005'te 5. kez Şampiyonlar Ligi kupasını İstanbul'da almaya hak kazanmıştı.</em></p>
+<p>Ben de Pardus 2011 depolarında olmayan bu güzel kullanışlı yazılımı pisi paketi haline getirdim.</p>
+<p>Pisi paketi oluşturduktan sonra sorunsuzca kurdum. Fakat çalıştırdığımda <strong><em>"You do not have the ximagesrc GStreamer plugin installed" </em></strong>hatasını aldım oysa bahsedilen eklentiyi kurmuştum. Konsolda;</p>
+<p><strong><em>$ cp /usr/local/lib/gstreamer-0.10/libistximagesrc.so /usr/lib/gstreamer-0.10/<br>
+</em></strong></p>
+<p><em>k</em>omutuyla<strong> <em>libistximagesrc.so</em></strong> dosyasını <em>/usr/lib/gstreamer-0.10/ '</em>in altına taşıdığımda sorun düzeldi. O yüzden pspec.xml'de <strong><em>AdditionalFiles </em></strong>kısmına aşağıdaki tagı ekledim.</p>
+<p><em><strong>&lt;AdditionalFile owner="root" permission="0644" target="/usr/lib/gstreamer0.10/libistximagesrc.so"&gt;libistximagesrc.so&lt;/AdditionalFile&gt;</strong></em></p>
+<p>Bu haliyle bende her şey sorunsuz çalışıyor. İncelemeniz temennisiyle...</p>
+<figure><a href="/wp-content/uploads/2011/02/istanbul.png"><img title="istanbul" src="/wp-content/uploads/2011/02/istanbul.png" alt="İstanbul yazılımının simgeler alanından görünümü" width="235" height="155"></a>
+<figcaption>İstanbul yazılımının simgeler alanından görünümü</figcaption>
+</figure>
+<figure><a href="/wp-content/uploads/2011/02/istanbul_dosya_kayit.png"><img title="istanbul_dosya_kayit" src="/wp-content/uploads/2011/02/istanbul_dosya_kayit-300x153.png" alt="Çekilen ekran videosu kayıt penceresi" width="300" height="153"></a>
+<figcaption>Çekilen ekran videosu kayıt penceresi</figcaption>
+</figure>
+<p><strong>Ekler(x86_32bit için.)</strong></p>
+<p>1) <a href="http://dl.dropbox.com/u/3985402/istanbul-pisi-insaa-dosyalari.tar.gz">istanbul-pisi-insaa-dosyalari</a></p>
+<p>2)<a href="http://dl.dropbox.com/u/3985402/istanbul-0.2.2-1-p11-i686.pisi"> İstanbul yazılımı pisi paketi</a> (0.2.2)</p>
+<p><em>Not: Bu dosyalar sadece tarafımca test edilmiştir. Topluluğa bu paketin kazandırılması için geliştiricilerden geri bildirip beklenmektedir.  Lütfen bunu göze alarak inceleyiniz... Ve sorumluluğunuzun farkında olunuz. </em></p>
+<p>Saygılarımla...</p>
+<p>Yücel K.</p>

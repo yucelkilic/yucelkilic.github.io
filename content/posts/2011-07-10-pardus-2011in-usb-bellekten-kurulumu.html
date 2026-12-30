@@ -1,0 +1,59 @@
+---
+title: "Pardus 2011 Kalıp Dosyasının USB Belleğe Kurulumu"
+date: "2011-07-10"
+slug: "pardus-2011in-usb-bellekten-kurulumu"
+lang: "tr"
+categories: ["Özgürlük İçin"]
+tags: ["USB'den Pardus kurulumu", "Pardus 2011 USB Bellekten Kurulum"]
+---
+<p>Bir netbook kullanıcısı olarak CD ya da DVD'den kurulum yapma ihtimalim olmadığından bu yazıyı evvela kendim için yazıyorum. Çünkü ne zaman kendime veya başka birisine Pardus kurmaya kalksam bu komutu arayıp duruyorum :)</p>
+<p><em><strong>Adım 1 -</strong></em> Öncelikle Pardus 2011 kalıbını bilgisayarınıza indirin.</p>
+<p><em><strong>Adım 2 -</strong></em> Sonra, USB belleğinizi bilgisayarınıza takın.(İçerisinde veri olmasın. Güvenilir bir yere taşıyın.)</p>
+<p><em><strong>Adım 3 -</strong></em> Bir teminal açın (Ya da indirdiğiniz Pardus kalıbının olduğu yerde F4'e basın.) ve "sudo fdisk -l" komutunu vererek USB belleğinizin nereye takıldığını bir yere not edin.</p>
+<p>=====================================</p>
+<pre><code class="language-bash">$ sudo fdisk -l
+
+Password:</code></pre>
+<p>Disk /dev/sda: 80.0 GB, 80026361856 bytes<br>
+255 heads, 63 sectors/track, 9729 cylinders, total 156301488 sectors<br>
+Units = sectors of 1 * 512 = 512 bytes<br>
+Sector size (logical/physical): 512 bytes / 512 bytes<br>
+I/O size (minimum/optimal): 512 bytes / 512 bytes<br>
+Disk identifier: 0x2a312a30</p>
+<p>Device Boot      Start         End      Blocks   Id  System<br>
+/dev/sda1   *          63    81915434    40957686    7  HPFS/NTFS<br>
+/dev/sda2        81915435   156280319    37182442+   f  W95 Ext'd (LBA)<br>
+/dev/sda5       146175498   156280319     5052411    7  HPFS/NTFS<br>
+/dev/sda6   *    81915561   146095109    32089774+  83  Linux</p>
+<p>Partition table entries are not in disk order</p>
+<p>Disk /dev/sdb: 120.0 GB, 120034123776 bytes<br>
+255 heads, 63 sectors/track, 14593 cylinders, total 234441648 sectors<br>
+Units = sectors of 1 * 512 = 512 bytes<br>
+Sector size (logical/physical): 512 bytes / 512 bytes<br>
+I/O size (minimum/optimal): 512 bytes / 512 bytes<br>
+Disk identifier: 0xabea43b2</p>
+<p>Device Boot      Start         End      Blocks   Id  System<br>
+/dev/sdb1   *        2048   226916351   113457152   83  Linux<br>
+/dev/sdb2       226918125   234436544     3759210    5  Extended<br>
+/dev/sdb5       226918188   234436544     3759178+  82  Linux swap / Solaris<br>
+Note: sector size is 2048 (not 512)</p>
+<p>Disk /dev/sdc: 1944 MB, 1944584192 bytes<br>
+27 heads, 31 sectors/track, 1134 cylinders, total 949504 sectors<br>
+Units = sectors of 1 * 2048 = 2048 bytes<br>
+Sector size (logical/physical): 2048 bytes / 2048 bytes<br>
+I/O size (minimum/optimal): 2048 bytes / 2048 bytes<br>
+Disk identifier: 0x00000000</p>
+<p><em><strong>Device Boot      Start         End      Blocks   Id  System<br>
+/dev/sdc1               5      949503     1898998    b  W95 FAT32<br>
+</strong></em>Partition 1 does not start on physical sector boundary.</p>
+<p>=======================================</p>
+<p>Yukarıdaki gibi bir çıktı alacaksınız ama korkmayın:) Bende birden fazla hard disk olduğu için ve de pek çok partition'a böldüğüm için böyle destansı bir çıktı aldım. Benim USB belleğim "<em><strong>/dev/sdc1</strong></em>" de bağlı imiş ama sizde tek bir hard disk var ise siz "<em><strong>/dev/sdb1</strong></em>" e bağlı göreceksiniz.</p>
+<p><em><strong>Adım - 4 </strong></em>Bu sonuçlara göre en son terminalde;</p>
+<pre><code class="language-bash">dd if=Pardus-2011-i686.iso of=/dev/sdc bs=4M</code></pre>
+<p>Not: sdc1 şeklinde yazmayın.</p>
+<p>Komutunu verirsem USB belleğime Pardus kalıbını yazmış olacağım. Siz de de bağlı olduğu konuma göre bu komutu vereceksiniz. Genel olarak yazacak olursam;</p>
+<pre><code class="language-bash">dd if=Pardus_Kalibinin_Bulundugu_Yol/Pardus-2011-i686.iso of=/dev/sdX bs=4M</code></pre>
+<p><em><strong>Adım - 5</strong></em> İşlem bitene kadar bekleyin. Sonra bilgisayarınızı yeniden başlatın ve USB bellekten boot edin. Her şey tamam ;)</p>
+<p>MS Windows ile bu işlemi yapacaksanız onu da anlatacak takatim kalmadı. O platformda bu işlemi yapmak için benim yazımın da kaynağı olan <a href="http://tr.pardus-wiki.org/NASIL:Kal%C4%B1p_dosyas%C4%B1n%C4%B1_USB_belle%C4%9Fe_yazmak">şu linke</a> bir göz atıverin...</p>
+<p>Kolay gelsin.</p>
+<p>İyi Çalışmalar :)</p>

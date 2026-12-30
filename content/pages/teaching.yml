@@ -1,0 +1,40 @@
+# One list, newest first.
+title: Teaching
+sections:
+  - title: Courses, lectures and summer programmes
+    items:
+      - title: TÜBİTAK Astronomy and Astrophysics Olympiads
+        url: https://olimpiyat.astronomi.org/ekip/
+        logo: ioaa.png
+        when: 2023 – 2024
+        text: Instructor.
+      - title: ALÜP, the ATASAM graduate programme
+        url: https://www.youtube.com/playlist?list=PLzoG0cjgBNd1XC-UEItt7B3FtYe3Ctwng
+        logo: atasam.png
+        when: 10 – 12 Sep 2021
+        text: |
+          Lectures on photometric data reduction, in Turkish, with recordings on YouTube:
+
+          - [IRAF and calibration](https://www.youtube.com/watch?v=JRqKsf56HDY)
+          - [IRAF and photometry](https://www.youtube.com/watch?v=wgM-Y3IgG-o)
+          - [MYRaf](https://www.youtube.com/watch?v=75_px0Gx-e4), with Mohammad Shameoni Niaei
+          - [Photometry results](https://www.youtube.com/watch?v=871Qwd-fUyA)
+      - title: Summer programme for graduate students (LÜYP)
+        logo: tug.png
+        when: 26 – 30 Jul 2021
+        text: |
+          Programme coordinator, TÜBİTAK National Observatory. A more comprehensive version of the undergraduate
+          programme, covering the telescopes and their instruments, observing and astronomical data analysis in greater depth.
+      - title: Summer programme for undergraduate students (LOYP)
+        logo: tug.png
+        when: 5 – 9 Jul 2021
+        text: |
+          Programme coordinator, TÜBİTAK National Observatory. Over five days at the observatory, students got to
+          know the RTT150, T100 and T60 telescopes and their instruments, observed with them and were introduced to
+          astronomical data analysis.
+      - title: Antalya Sınav College
+        logo: sinavkoleji.png
+        when: 2014 – 2017
+        text: |
+          Astronomy and science teacher, also teaching robotics and coding.
+          The notes and code of the robotics club are [on GitHub](https://github.com/yucelkilic/programming).

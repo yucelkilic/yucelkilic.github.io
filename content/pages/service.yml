@@ -1,0 +1,45 @@
+title: Service
+sections:
+  - title: Current
+    items:
+      - title: Occultation Portal
+        url: https://opop.obspm.fr/about/
+        logo: occultation-portal.png
+        when: 2018 –
+        text: |
+          Creator and lead developer of the platform that serves the international occultation community, with campaigns by
+          [Lucky Star](https://lucky-star.obspm.fr/), [ACROSS](https://lagrange.oca.eu/fr/home-across),
+          [GaiaMoons](https://www.oca.eu/fr/gaiamoons), [CORA](https://smallbodies.org/cora/),
+          [LIneA](https://solarsystem.linea.org.br/) and the [IAA (CSIC)](https://www.iaa.csic.es/).
+      - title: Calar Alto Observatory, Spain
+        url: https://www.caha.es
+        logo: calar-alto.png
+        when: 2026 –
+        text: Member of the [Time Allocation Committee](https://www.caha.es/about-caha-mainmenu-93/committees/time-allocation-committee).
+      - title: Shamakhy Astrophysical Observatory, Azerbaijan
+        logo: shao.jpg
+        when: 2024 –
+        text: Member of the dissertation council.
+      - title: Akdeniz University, Department of Space Sciences and Technologies
+        logo: akdeniz.png
+        when: 2023 –
+        text: Member of the advisory board.
+      - title: The Planetary Science Journal
+        url: https://iopscience.iop.org/journal/2632-3338
+        logo: peer-reviewed.png
+        text: Referee.
+  - title: Past
+    items:
+      - title: Physics and Astronomy Reports
+        logo: iu-press.png
+        when: "2026"
+        text: Editorial board member, until September 2026.
+      - title: Turkish Astronomical Society
+        url: https://www.tad.org.tr
+        logo: tad.png
+        when: 2022 – 2026
+        text: Board member (2024 – 2026); elected to the supervisory board in 2022.
+      - title: Turkish Journal of Astronomy and Astrophysics
+        logo: tjaa.png
+        when: 2025 – 2026
+        text: Layout editor.

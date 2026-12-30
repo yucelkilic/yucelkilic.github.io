@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ page.title }}</h1>
+{% if page.intro is defined %}<div class="lead">{{ page.intro|md }}</div>{% endif %}
+<div class="stack">
+{% for s in page.sections %}
+<section{% if not s['items']|selectattr('logo', 'defined')|list %} class="nologo"{% endif %}>
+  {% if s.title != page.title %}<h2>{{ s.title }}</h2>{% endif %}
+  {% for i in s['items'] %}
+  <div class="item{% if i.title is not defined %} plain{% endif %}">
+    {% if i.title is defined %}
+    <div class="logo">{% if i.logo is defined %}<img src="/img/logos/{{ i.logo }}" alt="">{% endif %}</div>
+    {% endif %}
+    <div class="body">
+      {% if i.title is defined %}
+      <h3>{% if i.url is defined %}<a href="{{ i.url }}">{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}</h3>
+      {% endif %}
+      {% if i.text is defined %}{{ i.text|md }}{% endif %}
+      {% if i.papers %}
+      <ul class="papers">
+      {% for p in i.papers %}
+        <li><a href="/publications/#{{ p.id }}">{{ p.title }}</a> ({{ p.year }})</li>
+      {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% if i.when is defined %}<div class="when">{{ i.when }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+</div>
+{% endblock %}

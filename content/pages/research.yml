@@ -1,0 +1,70 @@
+# papers: keys from papers.bib. Only published work belongs on this page.
+title: Research
+sections:
+  - title: Solar System small bodies
+    items:
+      - title: Trans-Neptunian objects and Centaurs
+        text: |
+          When a small body passes in front of a star, its shadow sweeps across the Earth. Timing the
+          disappearance of the star from many sites gives the size and shape of the body to a few kilometres,
+          even for objects far beyond Neptune. Combined with its brightness and rotation, this leads to its
+          albedo, density and surface topography.
+        papers: [kilic2026_557970, margoti2026_ae907e, rizos2025_554154, gomezlimon2025_453540, ortiz2025_556498, rizos2024_450833, flavia2023]
+      - title: Rings, satellites and atmospheres
+        text: |
+          Occultations also show what surrounds a body. They revealed the rings of Chariklo, Haumea and Quaoar
+          and the changing material around Chiron, and they track the atmosphere of Triton. I work on these
+          systems with ground-based campaigns and with the James Webb Space Telescope.
+        papers: [santossanz2026_eh4794, pereira2025_ae0b6d, "2023A&A...673L...4P", rommel2025_adabc1, gomezlimon2026_659591, sicardy2024]
+      - title: Asteroids, Jupiter Trojans and irregular moons
+        text: |
+          Shapes, sizes and rotation from occultations and photometry, the search for binary asteroids among
+          Gaia candidates, and the characterisation of a kilometre-scale moon of Jupiter in support of ESA's JUICE mission.
+        papers: [rizos2026_02929z, lallemand2026_660103, gradovski2026_ae8b97, catani2026_ae88f3, ferreira2025_adefdc, "2023P&SS..23205698E"]
+
+  - title: Software and infrastructure
+    items:
+      - title: Occultation Portal
+        url: https://opop.obspm.fr/about/
+        text: |
+          Community platform for coordinating stellar occultation campaigns and for collecting, archiving and
+          reducing their data. I created it and have led its development since 2018. It is hosted at Paris Observatory,
+          with an analysis node at the IAA (CSIC), and brings together the campaigns of Lucky Star, ACROSS, GaiaMoons,
+          CORA, LIneA and the IAA (CSIC).
+        papers: [kilic2022]
+      - title: OccFinder
+        text: Occultation prediction engine for ground- and space-based observers, running as a web service at the IAA (CSIC). Author.
+      - title: PhoPS
+        text: Automated photometric pipeline for survey-era astronomy. Co-developer.
+        papers: [erece2026_660021]
+      - title: SORA
+        url: https://sora.readthedocs.io/
+        text: Stellar Occultation Reduction and Analysis, a Python library. Co-developer.
+        papers: [altair2022]
+      - title: A-Track
+        url: https://github.com/akdeniz-uzay/A-Track
+        text: Detection of moving objects in series of FITS images. Main developer.
+        papers: [atay2016, kilic2018]
+      - title: NightAssistant
+        url: https://github.com/orhanerece/nightassistant-
+        text: Observatory and telescope control software for the T100 telescope of the TÜBİTAK National Observatory. Co-developer.
+        papers: [erece2025na, dindar2022]
+      - title: MYRaf
+        url: https://github.com/yucelkilic/myrafproject
+        text: Graphical interface for aperture photometry with IRAF. Developer.
+        papers: [kilic2016, niaei2015]
+      - title: astrolib
+        url: https://github.com/yucelkilic/astrolib
+        text: My Python routines for everyday astronomy. I have also contributed to PyMovie, ASTRiDE and Astropy projects.
+
+  - title: Other and previous research
+    items:
+      - title: Transients and microlensing
+        text: Contributions to multi-site follow-up observations.
+        papers: [howil2025_451046, balman2024, "2020A&A...633A..98W"]
+      - title: Eclipsing binary stars
+        text: Times of minima and light curve analysis, also the subject of my [M.Sc. thesis](/publications/#msc).
+        papers: [alan2025, terzioglu2015, gursoytrak2013, demircan2012, gokay2012]
+      - title: Light pollution and space law
+        text: The legal side of a global problem.
+        papers: [aslan2026]

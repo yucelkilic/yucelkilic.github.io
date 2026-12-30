@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{% block lang %}en{% endblock %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ site.url }}{{ url }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site.url }}/img/profile.jpg">
+<meta property="og:url" content="{{ site.url }}{{ url }}">
+<link rel="icon" href="/img/icon.svg?{{ version }}" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Blog" href="/feed.xml">
+<link rel="stylesheet" href="/css/site.css?{{ version }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 34 28" width="34" height="28" aria-hidden="true"><circle cx="23" cy="7" r="4.8" fill="#f2a93b"/><g transform="rotate(-20 17 14)" fill="none" stroke="#d8693a" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 14a14.5 4.4 0 0 1 29 0"/><circle cx="17" cy="14" r="6.8" fill="currentColor" stroke="none"/><path d="M2.5 14a14.5 4.4 0 0 0 29 0"/></g></svg>
+      {{ site.name }}</a>
+    <input type="checkbox" id="menu" aria-label="Show menu">
+    <label for="menu" aria-hidden="true">Menu</label>
+    <ul lang="en">
+    {% for name, href in site.menu %}
+      <li><a href="{{ href }}"{% if url == href or (href == '/blog/' and (url.startswith('/blog/') or post is defined)) %} aria-current="page"{% endif %}>{{ name }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap" lang="en">© {{ year }} {{ site.name }} · <a href="/feed.xml">Blog feed</a></footer>
+</body>
+</html>

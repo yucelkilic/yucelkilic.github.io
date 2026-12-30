@@ -1,0 +1,34 @@
+---
+title: "Clone Arduino Mega/Nano and USB Connection Issue in macOS Sierra"
+date: "2016-11-01"
+slug: "clone-arduino-mega-and-usb-connection-issue-in-mac-os-x-sierra"
+lang: "en"
+categories: ["Serbest Yazılar"]
+tags: []
+---
+<p>I have purchased Arduino MEGA 2560 with WCH340G chipset (Clone) from AliExpress. Then when i plugged in the Arduino to my Mac, i realized that neither Arduino IDE nor Atom IDE could make a connection from the USB serial. So, i googled the problem and i found a pure and simple solution <a href="https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver">here</a>. Thank you for the clear instructions to <a href="http://www.mihalko.eu/">Adrian Mihalko</a>, who is the repository's owner.</p>
+<p>Here are the warnings! Firstly, i ignored the warning and then I encountered an error: kernel panic! Please pay attention to it! :)</p>
+<p><strong>Mihalko's Warning :</strong><em> Version 1.3 (2016-09-27) of the <a href="http://www.wch.cn/download/CH341SER_MAC_ZIP.html">OEM driver</a> for the CH34x chipset currently causes a kernel panic (a.k.a. crash) when installed on macOS Sierra. To resolve this issue, please download and install the driver in this repo.</em></p>
+<p>Do not download the driver from official website of the chipset vendor (until the bug is fixed)!</p>
+<p><strong>Mihalko's Note:</strong> <em>Latest macOS Sierra-compatible driver for devices using the CH340G, CH34G or CH34X chipset. This chipset is used in several Arduino-clones.</em></p>
+<p>To Dos;</p>
+<ol>
+<li>Remove the old drivers (if you have installed before like me:D);
+<pre><code class="language-bash">sudo rm -rf /System/Library/Extensions/usb.kext
+
+sudo rm -rf /Library/Extensions/usbserial.kext</code></pre>
+</li>
+<li>Restart your Mac!</li>
+<li>Attach your Arduino to your Mac via USB.</li>
+<li>Install CH34x_Install_V1.3.pkg (Next, next, accept and restart your Mac).</li>
+<li>And check the connection;
+<pre><code class="language-bash">ls /dev/cu*</code></pre>
+</li>
+<li>You should see the serial connection like"<strong>/dev/cu.wchusbserial1410</strong>".</li>
+<li>That's it!</li>
+</ol>
+<p><strong>Note:</strong> I did not have to disable System Integrity Protection.</p>
+<p><strong>Note 2: </strong>For Arduino Nano, please click <a href="http://arduino.stackexchange.com/questions/18767/arduino-nano-atmega328p-doesnt-work-on-macbook">here</a>.</p>
+<p>For more information please read the reference source;</p>
+<p><a href="https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver">https://github.com/adrianmihalko/ch340g-ch34g-ch34x-mac-os-x-driver</a></p>
+<p>http://arduino.stackexchange.com/questions/18767/arduino-nano-atmega328p-doesnt-work-on-macbook</p>

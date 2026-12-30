@@ -1,0 +1,18 @@
+---
+title: "Terminating a shell script running in the background"
+date: "2017-03-20"
+slug: "terminating-a-shell-script-running-in-the-background"
+lang: "en"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: []
+---
+<p>Here is the best solution for killing "nohup procces" running in the background. Suppose that you have already started a process with nohup from terminal and want to kill it.</p>
+<pre><code class="language-bash">nohup bash script.sh &amp;</code></pre>
+<p>After that list running processes in the background;</p>
+<pre><code class="language-bash">jobs
+[1]+ Running    nohup bash script.sh &amp;</code></pre>
+<p>Then kill listed process,</p>
+<pre><code class="language-bash">kill %1
+jobs
+[1]+ Terminated nohup bash script.sh &amp;</code></pre>
+<p>For a more detailed solution, please click <a href="https://unix.stackexchange.com/questions/79441/terminating-a-bash-shell-script-running-in-the-background/79443#79443?newreg=8df6f038476f4d718b9a5a6ea9439903">here</a>.</p>

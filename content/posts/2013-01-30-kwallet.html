@@ -1,0 +1,20 @@
+---
+title: "KWallet!"
+date: "2013-01-30"
+slug: "kwallet"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım", "Özgürlük İçin"]
+tags: ["Pardus", "Network Manager", "Fedora 18", "KWallet", "KDE"]
+---
+<p><a title="Pardus" href="http://www.pardus.org.tr/">Pardus</a> ve <a title="MYRaf Project" href="http://myrafproject.org">MYRaf</a>'ın beni <a title="KDE" href="http://kde.org/">KDE</a> ortamına alıştırmasından da öte KDE ve araçlarından vazgeçemez olduğumu itiraf edebilirim. Ama bu ortamda beni delirten en önemli araçlardan biri <a title="KWallet" href="http://docs.kde.org/stable/en/kdeutils/kwallet/index.html">KWallet</a>. Aslında gayet iyi niyetli olan bu bu aracımız, basitçe güvenle saklanmayan parolalarımızı hem koruma, hem de yönetme imkanı sağlıyor. Ama bunu yaparken gerçekten kendi adıma konuşacak olursam, çileden çıkartabiliyor. <a title="Fedora 18" href="http://docs.fedoraproject.org/en-US/Fedora/18/html/Release_Notes/index.html">Fedora 18</a> üzerinde MYRaf testleri yaparken başıma bela olan KWallet'i sonunda alt etmeyi başardım... Kapattığımı düşünmeyin... Ama eğer kapatmak isterseniz yolu şu;</p>
+<p><strong>Alt + F2</strong> ===&gt; "kwalletconfig"</p>
+<figure><a href="/wp-content/uploads/2013/01/kwallet.png"><img title="KWallet Konfigürasyon Penceresi" alt="kwallet" src="/wp-content/uploads/2013/01/kwallet-300x217.png" width="300" height="217"></a>
+<figcaption>KWallet Konfigürasyon Penceresi</figcaption>
+</figure>
+<p>Karşınıza gelen pencerede "<strong><em>Enable the KDE wallet subsystem</em></strong>" seçeneğinin işaretini kaldırdığınızda bir daha KWallet'ın yüzünü göremeyeceksiniz...</p>
+<p>Ne nankörlük değil mi? Başta evet , ben de bu yolu denedim ama geliştiricilerin yüzü suyu hürmetine KWallet'ı geri aktifleştirdim... Nedense bizi kim korumak istese, biraz üzerimize düşse, ondan hemen sıkılmaya başlıyoruz...</p>
+<p>Tamam iyi hoşta! KWallet bu sefer de sistem her açıldığında Ağ Yöneticisi'nin açılmasını engelliyor... KWallet parolamı girsem de açılsa keşke... Bu sefer de Ağ Yöneticisi hiçbir ağa bağlanamıyor... İnternette biraz araştırınca farkettim... Ağ Yöneticisi de ayrıca kablosuz ağların parolalarını şifreleyerek sakladığı için, bizim KWallet de kafayı onlara takıyor... Ağ Yöneticisi ayarlarından "<em><strong>Other</strong></em>" sekmesi altında yer alan "<strong><em>Store connection secrets</em></strong>" seçeneğini "<strong><em>In file (unencrypted)</em></strong>" yaptığınızda, bütün saklı parolaların yönetimi artık KWallet'e devrediliyor...</p>
+<figure><a href="/wp-content/uploads/2013/01/nm_kwallet.png"><img alt="Ağ Yöneticisi ve KWallet" src="/wp-content/uploads/2013/01/nm_kwallet-300x217.png" width="300" height="217"></a>
+<figcaption>Ağ Yöneticisi ve KWallet</figcaption>
+</figure>
+<p>Dedim ya... KWallet resmen üzerimize titriyor... Onla da olmuyor onsuz da olmuyor! :)</p>

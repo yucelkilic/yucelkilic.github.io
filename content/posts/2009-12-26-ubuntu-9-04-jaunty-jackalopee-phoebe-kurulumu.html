@@ -1,0 +1,39 @@
+---
+title: "UBUNTU 9.04 (JAUNTY JACKALOPE)'E PHOEBE KURULUMU"
+date: "2009-12-26"
+slug: "ubuntu-9-04-jaunty-jackalopee-phoebe-kurulumu"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: ["ubuntu 9.04 phoebe installation", "ubuntu phoebe kurulumu", "phoebe 0.31", "phoebe astronomy"]
+---
+<p><strong>Phoebe 0.31<a href="#sdfootnote1sym" id="sdfootnote1anc"><sup>1</sup></a> i</strong> <em><strong>Ubuntu 9.04 Jaunty</strong></em>'e kurulumunu sizlerle paylaşmak için bu kaynağı hazırladım. Yapılması gereken ilk adım <a href="http://phoebe.fiz.uni-lj.si/?q=node/79">http://phoebe.fiz.uni-lj.si/?q=node/79</a> adresinden Ubuntu için repository'i , kendi bilgisayarımıza eklemek olmalı. Bunun için komut satırında ;</p>
+<p><em><strong>root@# gedit /etc/apt/sources.list &amp; <a href="#sdfootnote2sym" id="sdfootnote2anc"><sup>2</sup></a></strong></em></p>
+<p>komutunu vereceğiz. Karşımıza gelen metin editörde en alt satıra , altta bulunan iki satırı eklememiz gerekecek.</p>
+<p><em><strong>deb http://phoebe.fiz.uni-lj.si/debs jaunty main </strong></em></p>
+<p><em><strong>deb-src http://phoebe.fiz.uni-lj.si/debs jaunty main</strong></em></p>
+<p>Bu iki satırı da metin editörde ekledikten sonra, dosyayı kaydettiğimizden emin olup çıkmamız</p>
+<p>gerekecek. Daha sonra, bu eklediğimiz paket listelerinin etkin olması için, aşağıdaki komutları komut satırına birer birer yazarak onaylamamız gerekecek.</p>
+<p><em><strong>root# gpg --keyserver pgp.mit.edu --recv B6F22FBC</strong></em></p>
+<p><em><strong>root# gpg --export --armor B6F22FBC | sudo apt-key add -</strong></em></p>
+<p><a href="/wp-content/uploads/2009/12/1.png"><img title="1" src="/wp-content/uploads/2009/12/1.png" width="527" height="397"></a></p>
+<p>Bu işlemi de gerçekleştirdikten sonra artık paketlerimizi ekledik. Şimdi Phoebe' nin kurulumuna geçebiliriz. Aşağıdaki ekran görüntüsünde ifade edildiği gibi <strong>“Synaptic Package Manager”</strong> e tıklayıp çalıştırıyoruz. Karşımıza gelen ekranda “<em><strong>Origin</strong></em>” sekmesini seçip eklediğimiz <em><strong>phoebe.fiz.uni-lj.si/main </strong></em>paket deposuna tıklıyoruz. Karşımıza dört paket gelecek (Bakınız bir aşağıdaki ekran görüntüsü).</p>
+<p><a href="/wp-content/uploads/2009/12/2.png"><img title="2" src="/wp-content/uploads/2009/12/2.png" width="551" height="432"></a></p>
+<p>Lakin burada biraz sorun var. (<strong>Not:</strong> Sizde paketler yüklenmediği için kareler beyaz görünecek, panik yapmayın.) İlk yüklememiz gereken paket <strong>“libphoebe0”</strong> ve bu paket bir takım kütüphanelere gereksinim duyuyor. Bunlardan en önemlisi <strong>“libgsl0”</strong> . Bu kütüphane ise <strong>“GSL(GNU SCIENTIFIC LIBRARY”) </strong>kütüphanesini içeriyor ve önemi şuradan kaynaklanıyor. Çünkü Phoebe'nin kullandığı matematik algoritmaları bu kütüphanede bulunuyor. Ama bunu <strong>“Synaptic Package Manager“</strong> den ben indiremedim. Nedeni benim seçtiğim paket depolarının içinde bulunmaması. Detaylı bir araştırmayla siz, zengin paket depoları indirip bu sorunu kısa yoldan halledebilirsiniz. <strong>“libgsl0”</strong> ı kurmak için;</p>
+<p><a href="http://packages.debian.org/etch/libgsl0">http://packages.debian.org/etch/libgsl0</a></p>
+<p>Bu adresten çekirdeğinize uygun (ben i386' için olan paketi kurdum) <strong>“libgsl0”</strong> paketini indirip <strong>“Gdebi Package Installer” </strong> ile veya ;</p>
+<p><em><strong>root# cd klasor</strong></em></p>
+<p><em><strong>root# sudo dpkg -i libgsl0.deb</strong></em></p>
+<p>komutlarını kullanarak <strong>“libgsl0” </strong>paketini kurun. Lakin <strong>“libgsl0ldbl”</strong> kütüphanesi ile, indirdiğiniz kütüphanenin çakıştığını gösteren bir hata alacaksınız. Ama Phoebe ısrarla <strong>“libgsl0”</strong> kütüphanesinin gerektiği şeklinde uyarı verecek. Sonra <strong>“libgsl0ldbl”</strong> kütüphanesini <strong>“Synaptic Package Manager”</strong> ile aratıp , üzerinde sağa tıklayıp <strong>“Mark for Removal”</strong> olarak kaldırın (Bakınız bir aşağıdaki ekran görüntüsü). Sonra <strong>“libgsl0”</strong> paketini, yani verdiğim linkten indirdiğiniz paketi tekrar kurduğunuzda sorunsuz bir şekilde kurulacak. <a href="/wp-content/uploads/2009/12/3.png"><img title="3" src="/wp-content/uploads/2009/12/3.png" width="517" height="406"></a></p>
+<p>Daha sonra <strong>phoebe.fiz.uni-lj.si/main</strong> paket deposuna tekrar gelip, listelenen paketleri aşağıdaki ekran görüntüsünde olduğu sırada kurun.</p>
+<p><a href="/wp-content/uploads/2009/12/4.png"><img title="4" src="/wp-content/uploads/2009/12/4.png" width="531" height="413"></a></p>
+<p>Daha sonra Phoebe yi <em><strong>Applications &gt; Education &gt;PHOEBE</strong></em> yolunu izleyerek çalıştırın.</p>
+<p>Hepsi bu kadar...:)</p>
+<p><em><strong>Not: Burada anlatılan bütün aşamalar, benim sistemimdeki durumlara göre ifade edilmiştir. Sizde daha farklı sorunlar veya sorunsuz bir durum ortaya çıkabilir. </strong></em></p>
+<p><em><strong>Herhangi bir sorunda veya öneride bana e-posta atabilirsiniz.</strong></em></p>
+<p>REFERANSLAR</p>
+<p>1- <a href="http://phoebe.fiz.uni-lj.si/">http://phoebe.fiz.uni-lj.si/</a></p>
+<p>2- <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">https://help.ubuntu.com/community/Repositories/Ubuntu</a></p>
+<p>3- <a href="http://packages.debian.org/">http://packages.debian.org/</a></p>
+<p><a href="#sdfootnote1anc" id="sdfootnote1sym">1</a>Uyarı!: Burada olan anlatım muhtemelen PHOEBE'nin bir sonraki sürümü için pek fazla farklılık göstermeyecek. Fakat anahtar kodları ve repository değişecektir. Eğer daha sonra çıkacak sürümler için kurulum yapmak istiyor ve bu kurulum kaynağından yararlanıyorsanız <a href="http://phoebe.fiz.uni-lj.si/?q=node/79">http://phoebe.fiz.uni-lj.si/?q=node/79</a> adresinden güncellemeleri kontrol etmenizde yarar olacaktır...</p>
+<p><a href="#sdfootnote2anc" id="sdfootnote2sym">2</a>Komut satırını -terminal- açmak için kısayol olarak <strong>Alt+F2</strong> tuşlarına bastıktan sonra gelen satıra “<strong>gnome-terminal</strong>” yazarak da erişebilirsiniz.</p>
+<h5><em><em>If you need help in English for this topic, please send an e-mail or add a comment. We will immediately return to you!</em></em></h5>

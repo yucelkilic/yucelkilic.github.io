@@ -1,0 +1,65 @@
+---
+title: "Pardus Eduroam Ağ Yöneticisi(PEduroam)"
+date: "2010-04-24"
+slug: "pardus-eduroam-network-manager"
+lang: "tr"
+categories: ["Özgürlük İçin"]
+tags: ["PEduroam", "Pardus ile Eduroam Bağlantısı"]
+---
+<p>2008 yılının Mayıs ayı idi. <a href="http://msh.yamci.com/">MSH</a> arkadaşım ile Linux üzerinde pişmeye başladığımız zamanlardı. O zamanlar benim taşınabilir bilgisayarım yoktu. MSH arkadaşımın şu an kullandığı dizüstü bilgisayar üzerine Fedora 9 kurmuştuk. Bir gün okulda Fedora üzerine derslerimiz için gerekli olan Astronomi yazılımlarını kurmak ve çalışma yapabilmek için okulda toplandık. Fakat o da ne? Gnome Network Manager ile "Eduroam" a bağlanamıyoruz. <a href="http://www.eduroam.org.tr/">Eduroam(<em>Eduroam</em> - Educational Roaming Infrastructure)</a> kavramını bile o zaman öğrenmiştik. Siz de detaylı bilgi almak için verilen linkten yararlanabilirsiniz. Neyse, bağlantının bizim düşündüğümüz şekilde olamayacağını anlayınca, üniversitenin sınırlı misafir ağına bağlanıp, bağlantı için neler yapılması gerektiğine baktık. Baktık ama bağlantı için birtakım protokoller gerekiyor. Bu protokollerle kullanıcıların uğraşmaması için, çok kullanılan kapalı kodlu  işletim sistemlerinin hepsi için birtakım adımlar ayrıntılı anlatılmışken, Linux işletim sistemleri için olan yönerge, neredeyse baştan savma bir şekilde ve insanların kodlarla terminalde boğulmasını sağlayan  birtakım anlatımlar vardı. Ve bu kesinlikle yanlıştı. Tamam, kendilerini geliştirici olarak gören bizler, terminal komutları ve programlamayı çok seviyoruz. Ama bunlarla uğraşmaması gereken ve sevmeyen o kadar çok insan var ki. Bunları yapmaları mümkün değil. Yapamayacaklarından değil bu söylediklerim. İşlerinin o olmadığından. Çünkü son kullanıcı dediğimiz kitlenin amacı, en kısa ve kolay şekilde işini yapmaktır. Bu şekilde onun için lüzumsuz işlerle, o kişiyi uğraştırırsak. Elbette ona göre en kolay ve hızlı işletim sistemi hangisiyse onu seçecektir. Onun için önemli olan işletim sisteminin vizyonu değildir çünkü.  Önemli olan işini en kısa zamanda en güzel şekliyle yapmaktır.</p>
+<p>Maceramıza geri dönecek olursak. <a href="http://kablosuz.ankara.edu.tr/klinux.php">Denilenler</a>i harfiyen yaptığımız halde bağlantı bana mısın demiyordu. O zaman çok sinirlenmiştim. Bu nasıl iş deyip ilk başta bağlanabilmek için aramadığım, okumadığım makale kalmamıştı. Ama nedense, bahsedilen sürümlerde bile çalışmayacak o yönerge bütün Eduroam kullanan üniversitelerin bilgi işlem merkezlerinin sayfalarında geziyordu. O zamanlar ya sabır çekmekten başka çarem olmamıştı...:) Sonra 2009 Kasım'ında bizim okulun <a href="http://www.bid.ankara.edu.tr/">Bilgi İşlem Daire Başkanlığı</a>'nda yarı zamanlı olarak çalışmaya başladığımda, bu sorunu çözmek için kolları sıvadım. Bu hikayeyi neden size anlatıyorum diye soracak olursanız. Eric. S. Raymond'un GPL lisanlı <a href="http://tr.wikipedia.org/wiki/Katedral_ve_Pazar">KATEDRAL ve PAZAR </a> kitabında şu söz geçer.</p>
+<p><strong><em>"Her iyi yazılım, programcısının kendi yarasını kaşıması ile başlar." </em></strong></p>
+<p>Aslında bütün mesele bu. İyi yazılımcı olduğumu söyleyemem ama, evet kendi yaramı kaşıdığım kesin. Sunacağım program  da tamamen bundan kaynaklanmaktadır.</p>
+<p>Bu konu üzerinde ilk yazdığım Eduroam bağlantı aracı <a href="http://kablosuz.ankara.edu.tr/ubuntu.php">AU-WiFi NET Ubuntu Linux(9.04-9.10) </a>buradan erişilebilir.</p>
+<p>Ama burada ayrıntılarıyla paylaşmak istediğim, <strong><em>Pardus Eduroam Network Manager</em></strong>(<em><strong>PEduroam</strong></em>).</p>
+<p>Pardus 2008.2 den sonra Pardus Ağ Yöneticisi'nin Edurom yeteneği çıkarılmak zorunda kalınmış. Bu durum kesinlikle Eduroam kullanan Üniversitelerde Pardus 2009.1 kullanıcılarını büyük sıkıntıya düşürmektedir. Evet Pardus'ta Eduroam bağlantısı için birtakım yukarıda bahsettiğim, karmaşık gibi duran ve göz korkutan <a href="http://en.wikipedia.org/wiki/Wpa_supplicant">wpa_supplicant </a>konfigurasyon yönergesi var ama... Ama...:)) Size birkaç örnek;</p>
+<p><a href="http://kablosuz.ankara.edu.tr/kpardus.php">http://kablosuz.ankara.edu.tr/kpardus.php</a></p>
+<p>(Şahsen ben yeni Pardus  kullanıcısı olsam ve bu işlere merakım olmasa, desem  "Ooohh okulda şimdi sıkıntısız internetin keyfine varırım." Bu sayfayı görünce direk, eğer makinamda başka işletim sistemi varsa hemen ona geçerdim. Arkadaşlar gerçekçi bakalım. Durum bu.)</p>
+<p><a href="http://eduroam.metu.edu.tr/eduroam_baglanti.php">http://eduroam.metu.edu.tr/eduroam_baglanti.php</a></p>
+<p>(Hele ODTÜ'de sanki bütün dağıtımlarda süreç aynı imiş gibi anlatılmış. Pardus kullananlar için özel bir anlatım yok...)</p>
+<p>Hemen hemen tüm Eduroam kullanan kurumlar bu şekilde... Hatta bazıları Linux için anlatmamış bile:) Ama yanlış anlaşılmasın. Kesinlikle bahsi geçen kurumlar kötülenmemektedir. Kullanıcı azlığından dolayı kurumlar da, az olan bu kullanıcıların zaten bir şeylerden anladıklarını varsayarak; bu şekilde tutum sergilemek durumda kalıyorlar. Bir yönden haklılarda. Binlerce kapalı kod işletim sistemi kullanıcıları yanında 5-10 kişi (belki daha da az) bu şekilde bağlanamasa kimin umurunda? Ki haklılarda %0.1 hata payı;)  Ama bu varsayım olduğu sürece Linux işletim sitemi, her şeyi tek tıkla yapmaya alışmış kullanıcılara hitap etmeyecektir. Amacımız bu durumu ortadan kaldırmak olmalı. Öyle de. Bu yüzden biz geliştiricilere büyük işler düşüyor. Bu durumu biz halledeceğiz. her şey devletten beklenemez...:)</p>
+<p>Yukarıda ki yazıyı <em>21 Nisan</em> günü yazmıştım. O gün yayınlamayı düşünüyordum ama yazılımda ufak bir değişiklik yapmak zorunda kaldım. O yüzden bugüne kısmet oldu. PEduroam-0.0.15 sürümüyle ilk Beta sürümünü yayınlıyorum. Bu sürümün adını <em>Gambas</em> verdi ben de beğendim kullanıyorum:) Yalnız tek bir sorun var yazılımın çalışması için <em>"gambas runtime"</em> a ihtiyac var. Bunun için şunu öneriyorum.  <a href="/gambas-gambas-almost-means-basic/">Buradan</a> yönergeleri izleyerek <em>Gambas 2.99</em> u kurun. Biliyorum abes bir yöntem ama pisi paketi için kolları sıvamam gerektiğini anladım:) Gelelim PEduroam-0.0.15 'ın kurulumuna ;</p>
+<p>0- Öncelikle program deneme aşamasındadır. Bu sorumluluğu aldığınıza emin olun.</p>
+<p>1-  <a href="/yamcinin_gucu/PEduroam/PEduroam-0.0.15.tar.gz">Buradan</a> PEduroam-0.0.15 'i indirin;</p>
+<p>2- Terminalde root olun;</p>
+<p>3- Aşağıdaki komutları sırayla verin;</p>
+<p><strong><em>$ tar -xvf  PEduroam-0.0.15.tar.gz</em></strong></p>
+<p><strong><em>$ cd  PEduroam-0.0.15</em></strong></p>
+<p><strong><em>$ chmod +x PEduroam_kurulum.sh</em></strong></p>
+<p><strong><em>$ ./PEduroam_kurulum.sh</em></strong></p>
+<p>4- Internet Menüsünün altında PEduroam kediciğini göreceksiniz:) Eğer göremez iseniz. Arşiv dosyasının içerisindeki PEduroam.desktop dosyasını masaüstünüze kopyalayınız:)</p>
+<p>Kurulumu tamamladıktan sonra <em>PEduroam</em>'u keşfe çıkalım;</p>
+<p>Ben <em>PEduroam</em>'u sadece Eduroam bağlantıları için düşünmüştüm ama gelinen nokta bana gösterdi ki PEduroam normal kablosuz <em>WiFi</em> ağlarını da yönetebilecek yetenekte. Bunuda şu yüzden yapmak zorunda kalmıştım.<em> PEduroam</em>'ın çalışması için Pardus Ağ Yöneticisi'nin kapalı olması gerekiyor. Yoksa ikisi birden wpa_supplicant'ı kullanarak kafayı yiyorlar. Bu yüzden profillerin kapalı olması gerekiyor. Ben de ikide bir açıp kapatmayayım diye Normal kablosuz ağlarında(<strong><em>"Normal Bağlantı"</em></strong> sekmesi) kullanılacağı bir pencere oluşturdum. Ama öncelikli amacımız Eduroam tabii ki:) Sizlere normal ev bağlantılarında <em><strong>Pardus Ağ Yöneticisi</strong></em>'ni kullanmayı öneriyorum.  Orayı programı yazım aşamasında kendim rahat edeyim diye yazmıştım:D</p>
+<p><strong>PEduroam'ın Kullanımı;</strong></p>
+<p><a href="/wp-content/uploads/2010/04/Masaüstü_simgesi_PEduroam.png"><img title="Masaüstü_simgesi_PEduroam" src="/wp-content/uploads/2010/04/Masaüstü_simgesi_PEduroam.png" width="223" height="176"></a></p>
+<p><strong>Ana Pencere;</strong></p>
+<p><a href="/wp-content/uploads/2010/04/peduroam_fmain.png"><img title="peduroam_fmain" src="/wp-content/uploads/2010/04/peduroam_fmain.png" width="279" height="261"></a>
+<strong>Ana Pencere</strong></p>
+<p>Bu pencere ile bağlanmak istediğiniz ağı seçiniz;</p>
+<p><strong>Bağlantı Penceresi;</strong></p>
+<p><a href="/wp-content/uploads/2010/04/peduroam_baglanti.png"><img title="peduroam_baglanti" src="/wp-content/uploads/2010/04/peduroam_baglanti.png" width="300" height="322"></a></p>
+
+<p><strong><em>(Alfa sürümü görüntüsü)</em></strong></p>
+<p>Burası Ankara Üniversitesi kablosuz ağına bağlanmak için geçerli ayarlar. Sizler aşağıdaki pencereyi sizin yönergenize uygun olarak doldurmanız gerekecek. <strong><em>İstenmeyen alanları boş bırakınız;</em></strong></p>
+<p>Eduroam yönergenizi öğrenmek için <a href="http://www.eduroam.org.tr/participants.php">tıklayınız;</a></p>
+<p><a href="/wp-content/uploads/2010/04/PEduroam_baglanti.png"><img title="PEduroam_Baglanti" src="/wp-content/uploads/2010/04/Masaüstü_simgesi_PEduroam1.png" width="332" height="425"></a></p>
+
+<p><strong><em>(Beta sürümü görüntüsü)</em></strong></p>
+<p><strong>Bağlantı Penceresi Örneği</strong>(Sizin bağlanmak istediğiniz SSID'ye göre değişecektir. Ev kullanıcıları bu penceredeki ilk Combobox'tan <strong>"Normal bağlantıyı"</strong> seçmelidir.) Gerekli alanları doldurduktan sonra bağlan butonuna basınız. Bir ilerleme diyaloğu gelecek karşınıza talimatlara uyunuz. Karşınıza gelen terminalden korkmayınız. Birazdan gidecektir:)</p>
+<p><em><strong><a href="/wp-content/uploads/2010/04/peduroam_ilerleme_diyalog_baglandi.png"><img title="peduroam_ilerleme_diyalog_baglandi" src="/wp-content/uploads/2010/04/peduroam_ilerleme_diyalog_baglandi.png" width="165" height="103"></a></strong></em></p>
+<p><em><strong><a href="/wp-content/uploads/2010/04/peduroam_mesaj_diyalog_baglandi.png"><img title="peduroam_mesaj_diyalog_baglandi" src="/wp-content/uploads/2010/04/peduroam_mesaj_diyalog_baglandi.png" width="170" height="134"></a>
+</strong></em></p>
+<p><em><strong>Not: Yukarıdaki yönergeler Ankara Üniversitesi'nde çalışmıştır. Diğer üniversitelerde denenmemiştir.</strong></em> Bilginize. Ama <em>PEduroam </em>diğer üniversitelerin yönergeleri baz alınarak yazılmıştır.</p>
+<p><em>İnternet var ama erişim olmazsa?;</em></p>
+<p><em><strong>İsim Sunucuları Yönetimi;</strong></em></p>
+<p><a href="/wp-content/uploads/2010/04/peduroam_dns_yönetimi_kullan.png"><img title="peduroam_dns_yönetimi_kullan" src="/wp-content/uploads/2010/04/peduroam_dns_yönetimi_kullan.png" width="284" height="262"></a></p>
+<p>Burada önemli olan nokta şu. Pardus'ta "/etc/resolv.conf "dosyası içerisinde kayıtlı DNS ler. Eduroam kullanmak istediğinizde size sorun çıkaracaktır. Bu yüzden kurumunuzda kullanmak istediğinizde kurumunuzun izin verdiği DNS'yi kullanmanız gerekecektir. Bu pencere bu yüzden var:) Bunun için kurum DNS'si üzerine gelip kullan butonuna basınız. Eve geldiğinizde tekrar Pardus varsayılan DNS 'lerini kullanmak isterseniz. Varsayılan butonuna basınız ki rahat edin;) <strong><em>Daha açık yazmak isterdim ama internete sansür değil sürat gerek:))</em></strong></p>
+<p><strong><em><a href="/wp-content/uploads/2010/04/peduroam_baglandı_ok.png"><img title="peduroam_baglandı_ok" src="/wp-content/uploads/2010/04/peduroam_baglandı_ok.png" width="284" height="265"></a></em></strong></p>
+<p><strong><em>DNS yi kullan butonuna bastıktan sonra. DNS ayarlandı diyaloğunu alacaksınız. </em></strong>Sonra DNS yönetimi penceresini kapatın ve <em><strong>"Kablosuz Ağ Tara"</strong></em> butonuna basınız. Yukarıdaki gibi ağınıza bir "tamam" işareti atıldığını göreceksiniz. Ve herşey tamam. İyi eğlenceler...:)</p>
+<p><strong><em>PEduroam-0.0.15 Beta</em></strong>'yı  incelemek isteyenler kaynak kodlarına <a href="/yamcinin_gucu/PEduroam/PEduroam-0.0.15(kaynak_kod).tar.gz">buradan</a> erişebilirler.</p>
+<p>Lütfen her türlü sorunuzda<em><strong> yk@yamci.com</strong></em> adresi ile iletişime geçiniz. Hata rapor ederek bu yazılımı sorunsuzca kullanmak isteyen herkese büyük bir yararınız dokunacaktır.</p>
+
+<p>Umarım herkese yararlı bir çalışma olmuştur.</p>
+
+<p>Saygılarımla.</p>
+<p>Yücel KILIÇ</p>

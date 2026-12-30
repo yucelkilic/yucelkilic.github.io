@@ -1,0 +1,144 @@
+---
+title: "OpenSSH İLE ÖZGÜR OLUN!.."
+date: "2010-08-06"
+slug: "ssh-ile-ozgur-olun"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım", "Özgürlük İçin"]
+tags: ["ssh", "ev bilgisayarına ssh ile uzaktan erişim", "secure shell"]
+---
+<figure><a href="http://www.openssh.org/"><img title="OpenSSH_logo" src="/wp-content/uploads/2010/08/OpenSSH_logo.png" alt="OpenSSH_logo" width="194" height="191"></a>
+<figcaption>"Don't tell anyone that I'm free"</figcaption>
+</figure>
+<p>“<em><strong>SSH</strong></em><em>, <a href="http://tr.wikipedia.org/wiki/Telnet">Telnet</a> ve <a href="http://tr.wikipedia.org/wiki/Rlogin">rlogin</a> gibi ağ üzerindeki başka bir sunucuya uzakta bulunan bir başka makineden bağlantı sağlayan bir <a href="http://tr.wikipedia.org/wiki/A%C4%9F_protokol%C3%BC">protokoldür</a>. SSH açık haliyle Secure Shell yani güvenli kabuk anlamına gelir. Telnet ve rlogin kullanıcı şifreleri dahil tüm iletişim açık yani şifrelenmeden gerçekleştirilirken, SSH güvensiz makineler arasındaki iletişimi güçlü bir <a href="http://tr.wikipedia.org/wiki/Kriptografi">kriptografik</a> yöntemiyle şifreler.</em><em>”<a href="#sdendnote1sym" id="sdendnote1anc"><sup>i</sup></a></em></p>
+<p>SSH(Secure Shell) Wikipedia'da yukarıdaki şekilde tanımlanmış. Benim tanımım ise şöyle SSH yani Türkçe'ye çevirecek olursak “güvenli kabuk” iki uzak sunucu arasındaki iletişimi veya istemci-sunucu arasındaki bağlantıyı güvenli bir şekilde sağlayan protokoldür.</p>
+<p>Peki ama neden kullanalım?</p>
+<p>Başıma gelen bir olaydan örnek vereyim. “Astronomi'de Modelleme” dersinde bir <a href="http://tr.wikipedia.org/wiki/%C3%87ift_y%C4%B1ld%C4%B1z">çift yıldız</a> sisteminin fiziksel parametrelerini hepimiz belirtilen süreye kadar çözüp sunum şeklinde sunacaktık. Günler süren çabalar sonucu çözümümüz tamam ve sunumumuz hazırdı. Ben sunmak için çıktığımda sunumum vardı yanımda ama, çözümü yaptığım  hesap tabloları ve materyaller yoktu! Maalesef hepsini evde unutmuştum... Neyse ki sunumumda tabloların ekran görüntüsü olduğundan paçayı yırtmıştım... Ama daha kötüsü de olabilirdi. Ya daha kötüsü olsaydı diye düşünelim. Hoca ille de bana hesap tablolarını vereceksin ben anlamam deseydi ne yapacaktık? Okuldan eve mi gidecektik o dakikada?  Ya da uçacak mıydık? Elbette hayır. İşte burada yapacağımız şey  hocadan ve dinleyicilerden “1 dk izin alıp” eğer evimize daha önceden <a href="http://en.wikipedia.org/wiki/OpenSSH">Open-SSH</a>-Server kurmuşsak, kısa sürede ihtiyacımız olan dosyaları, sunum yapacağımız bilgisayarımıza aktarabileceğiz hemde maksimum güvenlikle!</p>
+<p>Evet! SSH'ın nasıl bir şey olduğu anlaşıldı gibi... Şimdi gelin sistemlerimize kuralım;)</p>
+<p><strong>Pardus 2009.2 için ;</strong></p>
+<p>Paket Yöneticisi'nden <em><strong>“openssh”</strong></em> aratarak kurabilirsiniz. Ya da Terminalde ;</p>
+<pre><code class="language-bash"># pisi it openssh</code></pre>
+<p><strong>Ubuntu 10.04 ve BackTrack 4 için Terminal'de ;</strong></p>
+<pre><code class="language-bash"># sudo apt-get install ssh</code></pre>
+<p>komutunu verin o sizin için herşeyi halledecektir...</p>
+<p>Evet kurulum tamamlandı. Open SHH Sunucumuzu yeniden başlatalım.</p>
+<p>Pardus için <strong>Pardus&gt; Sistem&gt; Servis Yöneticisi</strong>'ni kullanabilirsiniz. Ya da Terminalde;</p>
+<pre><code class="language-bash">professor-pardus ~ # service openssh  restart
+
+openssh durduruluyor
+
+openssh başlatılıyor</code></pre>
+<p>Ubuntu 10.04 ve BackTrack 4 için Terminal'de ;</p>
+<pre><code class="language-bash"># sudo /etc/init.d/sshd restart</code></pre>
+<p>Şimdi kurulum tamamlandı ama güvenliğimizi had safhada sağlamak için birtakım konfigurasyonlar yapacağız.</p>
+<p><strong>Root</strong> olunuz;</p>
+<pre><code class="language-bash"># nano /etc/ssh/sshd_config</code></pre>
+<p>Bu config dosyasının içerisinde SSH'a hangi porttan erişileceğine ve kimlerin nasıl haklarla erişeceğine dair pek çok ayar bulunmakta, düzenleyelim.</p>
+<ul>
+<li>İlk 	düzenlememiz gereken SSH'a erişim yapılacak port numarası. Bunu 	düzenlememiz önemli çünkü SSH'a öntanımlı olarak<strong> port 22</strong> üzerinden erişim yapılır. Port numarasını değiştirirsek , 	bağlantı yapacağımız portu sadece biz bileceğimizden daha 	güvenli bir erişim sağlamış oluruz.</li>
+</ul>
+<p>Bunun için;</p>
+<p><strong>#Port 22</strong> satırını bulunuz. Başında “#” olmamasına dikkat ederek istediğiniz bir port numarası yazınız.<strong> Örn: Port 1453</strong></p>
+<ul>
+<li><strong>Root 	login</strong>'e izin vermeyelim veya kullanım amacımıza göre izin vermek 	size kalmış... Ben “no” olarak ayarladım. Ama dikkatli olmak 	gerek, root olarak erişen birisi başımaza hertürlü çorabı 	örebilir;</li>
+</ul>
+<pre><code class="language-bash"># Authentication:
+
+#LoginGraceTime 2m
+
+PermitRootLogin no
+
+#StrictModes yes
+
+#MaxAuthTries 6
+
+#MaxSessions 10</code></pre>
+<ul>
+<li>Ve 	ben son olarak SSH ile kimlerin bağlanabileceğini belirttim. Bunun 	için en son satıra gelip</li>
+</ul>
+<pre><code class="language-bash">AllowUsers kullanici</code></pre>
+<p>dedim. Bağlantı için SHH hazır. Şimdi Ctrl+X ve E, Enter tuşlarına basarak <strong>nano</strong> ile dosyayı kaydedelim.</p>
+<p>Eveet her şey hazır ama bu konfigürasyonlarla sadece yerel ağ üzerinden erişim sağlayabiliriz. Gerçekten uzaktan nasıl bağlantı kuracağız?</p>
+<p>Bildiğimiz üzere çoğumuzun evindeki internet dinamik IP üzerine kurulu... Yani bizim her zaman modemimize servis sağlayıcımız tarafından atanan IP'i yi bilmemiz gerekir ki bağlantıyı sağlayalım. Bunu şu şekilde sağlayabiliriz. Modemimize atanan IP'i takip eden, ücretsiz servis sağlayıcılarla bu sorunu çözebiliriz. DynDNS.com bunlardan biri.. <a href="http://www.dyndns.com/">http://www.dyndns.com/</a> sitesinden bir hesap alıp, ilk etapta “Offline Hostname” olarak bir Hostname(<em>Örn: ornek_baglanti.dyndns.org</em>) alın. Modemimizin web arayüzünden erişim yapıp, orada DDNS veya DynDNS (Dinamik DNS) sekmesinden kullanıcı adınızı, parolanızı ve Hostname'i ekleyiniz... Modemin uzaktan erişim sekmesinden, uzaktan erişimi ve herhangi bir ip'i işaretleyin. Kaydedin... <a href="http://tr.wikipedia.org/wiki/NAT">NAT</a> ayarlarının altından, Port yönlendirme seçeneği ile SSH port numarasınızı yazarak bağlanmak istediğiniz bilgisayarınızın <strong>YEREL IP</strong> adresini giriniz... Kaydediniz... Sürekli bu işlemleri yapmamak için modeminizin sabit IP atama sekmesinden makinanızın <a href="http://en.wikipedia.org/wiki/MAC_address">MAC adresini</a> yazarak makinanıza istediğiniz yerel sabir IP atamasını mümkün kılabilirsiniz. (<strong>Not:</strong> Bu işlemlerin görsel olarak nasıl yapıldığını anlatan web üzerinde pek çok döküman bulabilirsiniz.)</p>
+<p>Artık her yerden erişim için altyapımızı sağlamış olduk! Ama dikkat.</p>
+<ul>
+<li>Modeminizi 	dışarıdan erişime açtığımız için güçlü bir parola 	koyunuz ve kimse ile paylaşmayınız!</li>
+<li>Kesinlikle 	Hostname'inizi kimse ile paylaşmayınız.</li>
+<li>Port 	numaranızı değiştiriniz kimseyle paylaşmayınız.</li>
+<li>SSH'ı 	uzaktan erişim için, gerekmedikçe root moduna kapatınız.</li>
+</ul>
+<p>Yukarıda saydıklarım güvenliğimizi sağlamak için genel şartlar. Daha fazla güvenlik için google size pek çok kaynak sunacaktır.</p>
+<p>Peki bütün bu ayarlarımızı yaptık ama nasıl erişeceğiz?</p>
+<p>En basit erişim şekli şöyle ;</p>
+<pre><code class="language-bash"># ssh kullanici_adi@IP-ADRESI -pPORT-NUMARASI</code></pre>
+<p>Yani bizim yukarıda oluşturduğumuz Hostname için şöyle;</p>
+<pre><code class="language-bash">#ssh kullanici@ornek_baglanti.dyndns.org -p1453 </code></pre>
+<p>Eğer ayarlamalarınız düzgün ise Dünya'nın her yerinden evinizdeki bilgisayara bağlanmanız mümküm;)</p>
+<p>Bağlandıktan sonra, bağlandığınız sunucunun Terminal'ine düşeceksiniz. Gerisi size kalmış. Yönetimi nasıl sağlayacağınızı düşünmeyiniz. Linux komutları işinizi yine görecek;) Ama yine de merak ederseniz wiki her zaman ki gibi yardımımıza yetişiyor...</p>
+<ul>
+<li><code>wget 	bulunduğunuz dizine download etmenizi sağlar</code></li>
+<li><code>ls 	Dizinde bulunan herşeyi listeler.</code> </li>
+<li><code>ls 	-a Gizli dosyalar ve dizinlerle beraber listeler.</code> </li>
+<li><code>ls 	-l Bütün dosyaları boyut ve tarihini göstererek listeler.</code> </li>
+<li><code>tar 	-zxpf Uzantısı tar.gz olan sıkıştırılmış dosyaları açar.</code> </li>
+<li><code>tar 	-xpf Uzantısı .tar olan dosyaları açar.</code> </li>
+<li><code>gunzip 	Uzantısı .gz olan dosları açar.</code> </li>
+<li><code>cp 	Dosyayı kopyalar.</code> </li>
+<li><code>mv 	Bir dosyayı başka bir dizine taşımanızı sağlar ya da dosya 	adını değiştirir.</code> </li>
+<li><code>mkdir 	Yeni bir dizin oluşturmanızı sağlar.</code> </li>
+<li><code>rmdir 	Belirtilen dizini silmenizi sağlar.</code> </li>
+<li><code>rm 	Dosya silmenizi sağlar.</code> </li>
+<li><code>rm 	-rf Dizin silmenizi sağlar.</code> </li>
+<li><code>cd 	Belirtilen dizine geçmenizi sağlar.</code> </li>
+<li><code>cd 	.. Bir üst dizine geçmenizi sağlar.</code> </li>
+<li><code>cd 	~ En üst dizine çıkmanızı sağlar.</code> </li>
+<li><code>pwd 	O anda bulunduğunuz dizini görüntüler.</code> </li>
+<li><code>pico 	Belirtilen dosyayı text editör ile düzenlemenizi sağlar.</code> </li>
+<li><code>ftp 	Belirtilen siteye FTP bağlantısı sağlar.</code> </li>
+<li><code>lynx 	Belirtilen siteyi görüntüler.</code> </li>
+<li><code>df 	Harddisk istatistiklerini gösterir.</code> </li>
+<li><code>quota 	Disk kullanımınızı gösterir.</code> </li>
+<li><code>uname 	İşletim sisteiminin durumunu gösterir.</code> </li>
+<li><code>whoami 	Kendi bilgilerinizi gösterir.</code> </li>
+<li><code>who 	Sunucuya bağlı olanları gösterir.</code> </li>
+<li><code>last 	Hesabınıza yapılan en son bağlantıyı gösterir.</code> </li>
+<li><code>whereis 	Belirtilen dosyanın nerede olduğunu gösterir.</code> </li>
+<li><code>BitchX 	IRC programını çalıştırır.</code> </li>
+<li><code>mail 	Postalarınızı kontrol eder.</code> </li>
+<li><code>ps 	-x Sizin çalıştırdığınız işlemleri gösterir.</code> </li>
+<li><code>ps 	-a Sunucuda çalıştırılan tüm işlemleri gösterir.</code> </li>
+<li><code>ps 	-ux Çalıştırılan işlemlerin CPU/RAM kullanımıyla gösterir.</code> </li>
+<li><code>kill 	Pid numarası verilen işlemi durdurur.</code> </li>
+<li><code>kill 	-9 Pid numarası verilen eggdrop işlemini durdurur.</code> </li>
+<li><code>killall 	Belirtilen program türündeki tüm işlemleri durdurur.</code> </li>
+<li><code>whatis 	Belirtilen komutun açıklamasını verir.</code> </li>
+<li><code>man 	Komut hakkında yardım görüntüler</code> </li>
+<li><code>passwd 	Shell hesabınıza girerken kullandığınız şifreyi 	değiştirmenizi sağlar.</code> </li>
+<li><code>vhosts 	ya da vhost Sistemde bulunan vhostları (virtual host) listeler.(BNC 	için kullanabilirsiniz)</code> </li>
+<li><code>ROOTMAKİNADAN 	İP ÖĞRENME: ip addr</code> </li>
+<li><code>ROOTTA 	HESAP AÇMAK : adduser login &amp; chown mavigok /home/login &amp; 	passwd pass1 , passwd pass2</code> </li>
+<li><code>reboot: 	Sunucuya restart atar</code> </li>
+<li><code>service 	mysql restart: mysql restart atar</code> </li>
+<li><code>service 	httpd restart: apache ye restart atar</code> </li>
+<li><code>service 	httpd stop : Sitelere ulaşımı kapatır</code> </li>
+<li><code>apf 	-d ipadresi : verilen ipe ban atar</code> </li>
+<li><code>service 	apf restart : apf ye restart atar</code> </li>
+<li><code>netstat 	-n : sunucuya baglanan ipleri gösterir</code> </li>
+<li><code>netstat 	-a sunucuya baglanan reseller ipleri gösterir(Proxy kullanmanız 	fark etmez her zaman gercek cıkış ipi görünür)</code> </li>
+<li><code>pico : 	ssh üzerinden text editor ile dosya içeriğini görme ve 	düzenlemeye yarar.</code> </li>
+<li><code>top : 	Sistem cpu kulalnımını gösterir.</code> </li>
+<li><code>uptime : 	Uptime Durumu</code> <a href="#sdendnote2sym" id="sdendnote2anc"><sup>ii</sup></a></li>
+</ul>
+<p>Evet, size evimizdeki bir bilgisayara nasıl bağlanacağımız husunda temel düzeyde bilgi vermeye çalıştım. SSH hakkında daha detaylı bilgiyi üstat Çağatay ÇEBİ'nin dökümanından yararlanarak bulabilirsiniz. “<a href="http://www.cagataycebi.com/linux/remote_access/remote_access.html">http://www.cagataycebi.com/linux/remote_access/remote_access.html</a>” Bu adresten ayrıca Windows nev'i işletim sistemlerinden sunucunuza nasıl bağlanmanız gerektiği de anlatılmış. İncelemenizi öneririm.</p>
+<p>Hepinize iyi çalışmalar diliyoum.</p>
+<p>Yücel K.</p>
+<p><strong><strong>REFERANSLAR:</strong></strong></p>
+<ol>
+<li><a href="http://en.wikipedia.org/wiki/Secure_Shell">http://en.wikipedia.org/wiki/Secure_Shell</a></li>
+<li><a href="http://tr.wikipedia.org/wiki/SSH">http://tr.wikipedia.org/wiki/SSH</a></li>
+<li><a href="http://www.cagataycebi.com/linux/remote_access/remote_access.html">http://www.cagataycebi.com/linux/remote_access/remote_access.html</a></li>
+<li><a href="https://www.dyndns.com/">https://www.dyndns.com</a></li>
+<li><a href="https://help.ubuntu.com/6.06/ubuntu/serverguide/C/openssh-server.html">https://help.ubuntu.com/6.06/ubuntu/serverguide/C/openssh-server.html</a></li>
+<li><a href="http://yamci.com/">http://yamci.com</a></li>
+</ol>
+<p><a href="#sdendnote1anc" id="sdendnote1sym">i</a>http://tr.wikipedia.org/wiki/SSH</p>
+<p><a href="#sdendnote2anc" id="sdendnote2sym">ii</a>http://tr.wikipedia.org/wiki/SSH</p>

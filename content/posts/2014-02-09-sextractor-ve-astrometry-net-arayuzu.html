@@ -1,0 +1,30 @@
+---
+title: "SExtractor ve Astrometry.net Arayüzü"
+date: "2014-02-09"
+slug: "sextractor-ve-astrometry-net-arayuzu"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım"]
+tags: []
+---
+<figure><a href="/wp-content/uploads/2014/02/SEm_default_par.png"><img alt="SEm Defaul Parameter Menu" src="/wp-content/uploads/2014/02/SEm_default_par-246x300.png" width="246" height="300"></a>
+<figcaption>SEm Default Parameter Menu</figcaption>
+</figure>
+<p>E. Bertin'in <a title="SExtractor" href="https://www.astromatic.net/software/sextractor">SExtractor</a>'u ve <a href="http://adsabs.harvard.edu/abs/2010AJ....139.1782L">Lang et al. (2010)</a>'ın <a title="astrometry.net" href="http://astrometry.net/">astrometry.net</a>'ini kullanarak, <a title="WCS" href="http://fits.gsfc.nasa.gov/fits_wcs.html">WCS</a> (Wold Coordinate System) çözümü yapan basit bir arayüz geliştirmeye karar verdik. Özellikle fotometrik CCD görüntülerini klasik yöntemle işlemenin yanında, bu ihtiyacı da karşılamayı <a title="MYRaf Project" href="http://myrafproject.org">MYRaf Projesi</a> kapsamında <a title="MSH" href="http://shemuni.com/">MSH</a> ile birlikte önceden beri düşünüyorduk.</p>
+<figure><a href="/wp-content/uploads/2014/02/SEm_phot_par.png"><img alt="SEm Phot Parameter Menu" src="/wp-content/uploads/2014/02/SEm_phot_par-246x300.png" width="246" height="300"></a>
+<figcaption>SEm Phot Parameter Menu</figcaption>
+</figure>
+<p>MYRaf 2.0 ve üzeri sürümlerinde WCS ve astrometri çözümlerinin yazılıma eklenmesi aşikar... Bunun için bu arayüzle diğer taraftan genel eksikler giderilmeye başlanacaktır. Bir diğer yandan, bu arayüzü de elimizden geldiği kadarıyla basit bir SExtractor arayüzü haline getirmeyi amaçlıyoruz.</p>
+<figure><a href="/wp-content/uploads/2014/02/SEm_run_snapshot.png"><img alt="SEm&#x27;den bir ekran görüntüsü" src="/wp-content/uploads/2014/02/SEm_run_snapshot-300x166.png" width="300" height="166"></a>
+<figcaption>SEm'den bir ekran görüntüsü</figcaption>
+</figure>
+<p>Projenin kaynak kodlarına özgürce GitHub'dan erişebilirsiniz.</p>
+<p>GitHub: <a href="https://github.com/yucelkilic/sem">Source Extractor and Astrometry GUI</a></p>
+<p>Gereksinimler:</p>
+<ul>
+<li>Sextractor &gt;= v2.8.6 (<a href="http://www.astromatic.net/software/sextractor">http://www.astromatic.net/software/sextractor</a>)</li>
+<li>Astrometry.net &gt;= v0.46 <a href="http://astrometry.net/use.html">http://astrometry.net/use.html</a></li>
+<li>PyQt4</li>
+<li>Alipy (<a href="http://obswww.unige.ch/~tewes/alipy/">http://obswww.unige.ch/~tewes/alipy/</a>)</li>
+<li>pyds9 (<a href="http://hea-www.harvard.edu/RD/pyds9/">http://hea-www.harvard.edu/RD/pyds9/</a>)</li>
+<li>PyFITS (<a href="http://www.stsci.edu/institute/software_hardware/pyfits">http://www.stsci.edu/institute/software_hardware/pyfits</a>)</li>
+</ul>

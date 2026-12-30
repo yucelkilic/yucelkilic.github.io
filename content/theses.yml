@@ -1,0 +1,64 @@
+# To host a PDF: put it in static/theses/ and add  - [PDF, /theses/name.pdf]  to links.
+- id: phd
+  degree: Ph.D.
+  year: 2023
+  title: Investigation of solar system bodies by stellar occultation technique
+  title_tr: Güneş sistemi nesnelerinin yıldız örtülme tekniği ile incelenmesi
+  university: Akdeniz University
+  department: Space Sciences and Technologies
+  supervisors: [Murat Kaplan, Felipe Braga-Ribas]
+  note: Carried out within the ERC Advanced Grant Lucky Star (PI Bruno Sicardy).
+  number: 770231
+  links:
+    - [Thesis record, "https://tezara.org/theses/770231"]
+    - [National Thesis Center (YÖK), "https://tez.yok.gov.tr/UlusalTezMerkezi/"]
+  abstract_lang: en
+  abstract: >-
+    The importance of minor planets in the Solar System is increasing day by day in order to understand the
+    evolution of the Solar System. Especially with the developing high technology, the enormous advances in the
+    ground and space-based telescopes and detectors are rapidly increasing the number of discovered asteroids.
+    These developments significantly increase the interest in Near-Earth Asteroids are also the subject of various
+    space missions, such as protecting the Earth from potentially hazardous asteroids or asteroids mining, as well
+    as the current interest in asteroids in the main belt. However, studies on objects beyond Neptune also attract
+    the attention of researchers as these objects contain essential information about the early stages of the
+    Solar System. For this purpose, in this thesis, the stellar occultation observation technique, which can
+    reveal extremely detailed information about the size, shape, atmospheric structure, and existence of rings and
+    satellites of minor planets in the Solar System, is described in detail. A web-based platform called
+    Occultation Portal (OP) has been developed for the analysis, archiving and visualization of the data obtained
+    by this observation technique, and the operation and architecture of this platform are explained in detail.
+    Finally, the observations of (28978) Ixion (2001 KX76), a Trans-Neptune Object on which campaign observations
+    were made on this platform, dated October 13, 2020, and April 28, 2021, were examined in detail for the first
+    time with this study, and its physical parameters were determined and discussed in the thesis. In addition,
+    the stellar diameter of the occulted star was obtained by analyzing the observation data dated October 13,
+    2020, and our findings were compared with previous studies.
+
+- id: msc
+  degree: M.Sc.
+  year: 2013
+  title: Light and period analysis of some Beta Lyrae type eclipsing binary stars
+  title_tr: Bazı Beta Lyrae türü örten değişen çift yıldızların fotometrisi, ışık eğrisi ve dönem analizi
+  university: Ankara University
+  department: Astronomy and Space Sciences
+  supervisors: [Birol Gürol]
+  number: 338082
+  links:
+    - [Ankara University archive, "https://dspace.ankara.edu.tr/items/0b1374fd-1025-4f93-a593-a9c2ec2d76ed"]
+    - [Thesis record, "https://tezara.org/theses/338082"]
+    - [National Thesis Center (YÖK), "https://tez.yok.gov.tr/UlusalTezMerkezi/"]
+  abstract_lang: tr
+  abstract: >-
+    Bu çalışmada Beta Lyrae türü örten değişen olarak sınıflandırılan CP Cam (GSC 04057-02457, HIP 15321, TYC
+    4057-2457-1), DZ Lyn (GSC 02979-02218, HD 67894, TYC 2979-2218-1) ve EG Cep (HD 194089, SAO 9710, GSC
+    04585-00063, TYC 4585-63-1) sistemlerinin geometrik ve fiziksel parametreleri elde edilmiştir. Fotometrik
+    gözlemleri Ankara Üniversitesi Gözlemevi (AÜG)'nde bulunan 0.4m çaplı Kreiken Teleskobu (T40) ve ona bağlı
+    Apogee ALTA U47+ CCD kamerası kullanılarak, Johnson BVRI filtrelerinde gerçekleştirilmiştir. Literatürde EB-
+    türü olarak sınıflandırılan bu sistemlerin literatürde mevcut minimum zamanları ve kendi gözlemlerimizden
+    hesaplanan minimum zamanları ile birlikte (O-C) analizi gerçekleştirilmiş ve olası açıklamalarda
+    bulunulmuştur. Sistemlerin yeni ışık elemanları belirlenerek ışık ve mümkün olması durumunda ise dikine hız
+    eğrileri birlikte analiz edilmiştir. Dikkate alınan sistemlerin standart sistemdeki parlaklık ve renk eğrileri
+    yine bu çalışmada elde edilmiştir. Gerçekleştirilen çalışma sonucunda ele alınan sistemlere ilişkin geometrik
+    ve fiziksel parametreler hesaplanmış ve sistemlerin evrimsel durumları tartışılmıştır. Gözlemsel verilerin
+    indirgenmesi IRAF (Image Reduction and Analysis Facility) programı kullanılarak gerçekleştirilmiştir. Işık ve
+    dikine hız eğrisi analizlerinde ise Wilson-Devinney 2007 sürümünü kullanan PHOEBE (PHysics Of Eclipsing
+    Binaries) 0.31a programı ve sistemlerden birinde ise Nisan 2013'de yayınlanmış bulunan Wilson-Devinney
+    programının 2013 sürümü kullanılmıştır.

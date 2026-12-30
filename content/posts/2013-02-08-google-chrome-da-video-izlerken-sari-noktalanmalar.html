@@ -1,0 +1,15 @@
+---
+title: "Google Chrome 'da Video İzlerken Sarı Noktalanmalar!"
+date: "2013-02-08"
+slug: "google-chrome-da-video-izlerken-sari-noktalanmalar"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım", "Özgürlük İçin"]
+tags: ["Google Chrome sarı noktalar"]
+---
+<p>Son bir aydır youtube üzerinde video izlerken sarı noktalanmalarla başım dertteydi. Bu sorunu denediğim tüm dağıtımlarda yaşadım... Muhtemelen benim donanım ile alakalı: Lenovo 3000 N200, intel grafik kart...</p>
+<p>Çözümü <a href="http://code.google.com/p/chromium/issues/detail?id=164555">burada</a> buldum:</p>
+<pre><code class="language-bash">sudo nano /usr/local/share/applications/google-chrome.desktop</code></pre>
+<p>"Exec=/opt/google/chrome/google-chrome %U" satırının başına "#" karakteri ekleyerek, altına;</p>
+<pre><code class="language-bash">Exec=/opt/google/chrome/google-chrome --no-first-run --disable-accelerated-compositing %U</code></pre>
+<p>satırını ekledim her şey düzeldi...</p>
+<p>Oh be!</p>

@@ -1,0 +1,18 @@
+---
+title: "dd command in OS X"
+date: "2016-10-08"
+slug: "dd-command-in-os-x"
+lang: "en"
+categories: ["Serbest Yazılar"]
+tags: []
+---
+<p>I have trouble remembering dd command's usage everytime! So i have decided to note this here!</p>
+<p>Step 1. Lists all currently mounted devices.</p>
+<pre><code class="language-bash">$ diskutil list</code></pre>
+<p><a href="/wp-content/uploads/2016/10/diskutil-list.png"><img src="/wp-content/uploads/2016/10/diskutil-list-300x97.png" alt="diskutil-list" width="300" height="97"></a></p>
+<p>Step 2. Unmount the disk which you want to use for writing like this;</p>
+<pre><code class="language-bash">$ diskutil unmountDisk /dev/diskN</code></pre>
+<p>Note: N is number of partition or disk! Do not use diskname like "diskNs1"!</p>
+<p>Step 3. Write your image into disk you unmounted.</p>
+<pre><code class="language-bash">$ sudo dd bs=1m if=input_image_file.img of=/dev/disk2</code></pre>
+<p>That's it! :)</p>

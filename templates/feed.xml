@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>{{ site.name }}</title>
+<id>{{ site.url }}/</id>
+<link href="{{ site.url }}/"/>
+<link rel="self" href="{{ site.url }}/feed.xml"/>
+<author><name>{{ site.name }}</name></author>
+<updated>{{ posts[0].date }}T00:00:00Z</updated>
+{% for p in posts %}
+<entry xml:lang="{{ p.lang }}">
+<title>{{ p.title }}</title>
+<id>{{ site.url }}/{{ p.slug }}/</id>
+<link href="{{ site.url }}/{{ p.slug }}/"/>
+<updated>{{ p.date }}T00:00:00Z</updated>
+<summary>{{ p.summary }}</summary>
+</entry>
+{% endfor %}
+</feed>

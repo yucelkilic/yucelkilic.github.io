@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Blog</h1>
+<p class="lead">Notes on GNU/Linux, free software, astronomy and life, mostly in Turkish.</p>
+<ul class="chips">
+  <li><a href="/blog/"{% if not current %} aria-current="true"{% endif %}>All</a></li>
+{% for c, n in cats.most_common() %}
+  <li><a href="/blog/{{ c|slug }}/"{% if c == current %} aria-current="true"{% endif %}>{{ c }} <span>{{ n }}</span></a></li>
+{% endfor %}
+</ul>
+{% for y, posts in years.items() %}
+<section class="year">
+  <h2>{{ y }}</h2>
+  <ul>
+  {% for p in posts %}
+    <li><time datetime="{{ p.date }}">{{ p.date.strftime('%d.%m') }}</time> <a href="/{{ p.slug }}/" lang="{{ p.lang }}">{{ p.title }}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

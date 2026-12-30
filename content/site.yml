@@ -1,0 +1,48 @@
+name: Yücel Kılıç
+title: Dr. Yücel Kılıç
+tagline: Just another astronomer
+description: Planetary scientist working on stellar occultations by trans-Neptunian objects, Centaurs and asteroids.
+url: https://yucelkilic.github.io   # change to https://yucelkilic.com when the domain moves here
+
+menu:
+  - [Curriculum, /cv/]
+  - [Research, /research/]
+  - [Publications, /publications/]
+  - [Teaching, /teaching/]
+  - [Outreach, /outreach/]
+  - [Service, /service/]
+  - [Blog, /blog/]
+
+contact:
+  email: ykilic [at] iaa.csic.es
+  ads: https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-8641-0796&sort=date%20desc
+  scholar: https://scholar.google.com/citations?user=QkqfqgUAAAAJ&hl=en
+  profiles:
+    - [ORCID, "0000-0001-8641-0796", "https://orcid.org/0000-0001-8641-0796", orcid.svg]
+    - [NASA/ADS, publications, "https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-8641-0796&sort=date%20desc"]
+    - [Google Scholar, profile, "https://scholar.google.com/citations?user=QkqfqgUAAAAJ"]
+    - [GitHub, yucelkilic, "https://github.com/yucelkilic"]
+    - [LinkedIn, yucelkilic, "https://www.linkedin.com/in/yucelkilic"]
+  address:
+    - Instituto de Astrofísica de Andalucía (CSIC)
+    - Glorieta de la Astronomía s/n
+    - 18008 Granada
+    - Spain
+
+# Publications are read from NASA/ADS with this query (see README)
+ads_query: orcid:0000-0001-8641-0796
+
+blog:
+  # Old WordPress category -> name shown on the site
+  categories:
+    "GNU/LINUX-Özgür Yazılım": GNU/Linux
+    "Özgürlük İçin": Özgürlük İçin
+    "Gökbilim/Astronomy": Gökbilim
+    "Serbest Yazılar": Serbest Yazılar
+  # Old category names listed here are left out of the site, e.g. ["Serbest Yazılar"]
+  hide_categories: []
+
+redirects:
+  /theses/: /publications/#theses
+  /about-me/: /cv/
+  /curriculum/: /cv/

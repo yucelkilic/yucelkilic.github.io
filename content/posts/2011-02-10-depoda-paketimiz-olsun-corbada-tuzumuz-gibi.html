@@ -1,0 +1,43 @@
+---
+title: "Depoda paketimiz olsun… Çorbada tuzumuz gibi…;)"
+date: "2011-02-10"
+slug: "depoda-paketimiz-olsun-corbada-tuzumuz-gibi"
+lang: "tr"
+categories: ["Özgürlük İçin"]
+tags: ["Gambas3 pisi paketi", "Geany pisi paketi", "Pardus 2011"]
+---
+<p>Pardus 2011 heyecanı ile birlikte camiaya daha fazla katkıda bulunma isteğiyle dolup taştım... Bunu tetikleyen ilk sebep ise Pardus 2011 depolarında <strong><em>Geany IDE</em></strong>'nin olmaması idi. O zaman daha iyi anladım, her zaman armut piş, ağzıma düş mantığının bize hayır getirmeyeceğini... İş başa düştü diyerek, <a href="http://tr.pardus-wiki.org/NASIL:Yeni_ba%C5%9Flayanlar_i%C3%A7in_paket_yap%C4%B1m_rehberi">Pardus-wik</a>i, <a href="http://oguz.name.tr/acemice-pisi-paketleme-rehberi/">Kaya Oğuz </a>ve <a href="http://paketler.pardus.org.tr/">Pardus depolarını</a> inceleyerek ilk pisi paketimi oluşturdum... Tabii <a href="http://tr.pardus-wiki.org/PisiYap">PisiYap</a> ile ayrıntılı <strong><em>pspec.xml</em></strong> ve <em><strong>actions.py</strong></em> hazırlama husunda  yardım aldığımdan bahsetmesem olmaz. Kesinlikle heyecan vericiydi. Özellikle şu görüntüyü Paket Yöneticisi'nde görmenin hazzı ise inanılmaz...</p>
+<figure><a href="/wp-content/uploads/2011/02/geany.png"><img title="geany" src="/wp-content/uploads/2011/02/geany-300x166.png" width="300" height="166"></a>
+<figcaption>Paket Yöneticisi'nde bir Geany...:)</figcaption>
+</figure>
+<p>Geany 0.20 inşaa dosyalarını <a href="http://dl.dropbox.com/u/3985402/geany-insa-dosyalar.tar.gz">buradan</a> indirebilirsiniz.</p>
+<p>Geany 0.20 pisi paketini <a href="http://dl.dropbox.com/u/3985402/geany-0.20-1-p11-i686.pisi">buradan</a> indirebilirsiniz.</p>
+<p>Geany benim için ilk basamaktı.. Asıl bahsetmem gereken kesinlikle <strong><em>Gambas</em></strong>. Bu paketi oluşturmam, bu hususta çok fazla şey öğrenmemi sağladı. Karşılaştığım hata-çözüm dağından sonra zafer tabii ki benim oldu:) Hata kaçtı, ben kovaladım tıpkı bir dedektif gibi hissettim kendimi...:) Gambas 3'ün kaynak koddan Pardus 2009'a nasıl kurulması gerektiğini daha önce <a href="/gambas-gambas-almost-means-basic/">bu</a> yazımda bahsetmiştim. Öncelikle orayı okumanızı tavsiye ederim. <strong><em>Gambas 2</em></strong> Pardus 2008'de kullanıcılar tarafından sevilerek kullanılmasına rağmen, Pardus 2009'da, bazı teknik sorunlardan dolayı, paketi oluşturulamamış bir yazılımdı. Gambas'ın şuan <strong><em>"2.22.0"</em></strong> kararlı sürümü var fakat, <strong><em>qt3</em></strong> gereksinimleri (Gambas 2 <strong><em>qt4</em></strong> desteklemiyor) yüzünden paketini yapmak gereksiz gibi... Bunun yerine esasında daha donanımlı olan geliştirici sürümünün -<strong><em>2.99.0(Gambas3)</em></strong>- paketlerini nice hata engellerini aşarak oluşturdum. Bunun yanı sıra depoda olmayan bazı bağımlılıkları da pisilemek durumunda kaldım. Bunlar <strong><em>sqlite2-2.8.17</em></strong> ve <strong><em>libiconv-1.13.1</em></strong> dır. Şunu da belirtmeliyim ki, pisi yapılandırması sırasında <strong><em>pisitools</em></strong> dışındaki tüm yöntemlerde <strong><em>Sandbox İhlali</em></strong> aldım. Farklı kurulum yöntemlerinde neden bu hatanın alındığı hususunda ise detaylı bir araştırma yapmam gerektiğini anladım. Koruma kalkanı farklı yöntemlerde farklılıklar gösteriyor demek ki :) <em><strong>Gambas3</strong></em> arşivlenmiş şekilde websitesinden indirilmiyor. <strong><em>SVN</em></strong> kullanarak indirip, <strong><em>"./reconf-all"</em></strong> komutundan sonra işlenebilir hale geliyor. Daha sonra <strong><em>"./configure"</em></strong> ve <strong><em>"make"</em></strong> komutlarını verip görebildiğim hataları giderdikten sonra <strong><em>tar.gz </em></strong>arşivi haline getirip, kendi <a href="/gambas-gambas-almost-means-basic/">dropbox</a> alanıma upload ettim. (Keza sqlite2*'de öyle...) Bu yüzden gambas3 için <strong><em>actions.py</em></strong> da sadece <strong><em>install()</em></strong> yordamı aktif.</p>
+<p><strong><em>Not 0 :</em></strong> <strong><em>Gambas 3</em></strong>, <strong><em>sqlite2</em></strong> sürümüne de ihtiyaç duyuyor. Bu yüzden eski sürümü bulup kendi alanıma yükledim, <strong><em>pspec.xml</em></strong> dosyasında bu adresler var.</p>
+<p><strong><em>Not 1 :</em></strong> Bir de <strong><em>files/ </em></strong>dizini içerisinde <strong><em><a href="http://www.xfree86.org/">XFree86</a></em></strong> yazılımından gerekli dosyalar<br>
+mevcut. Bu yazılımı pisi paketi haline getiremedim. Fakat bu yazılımdan gerekli<br>
+dosyaları, istenen yere kopyaladığımda sorun düzeldi. Esasında gerekli 2 dosya<br>
+vardı. Bunlar "<strong><em>Xcursor.h</em></strong>" ve"<strong><em>xftint.h</em></strong>" dosyaları idi. Bunlar da bir diğer dosyalara gerek duyar diye, o dosyaların kaynak dosyasında bulunduğu klasörü tamamen ekledim. Böylelikle <strong><em>Pardus 2011</em></strong> depolarında olmayan Gambas 3'ün gerek duyduğu bu bağımlılık hatasını da çözmüş oldum.</p>
+<p><strong><em>Not 2</em></strong> : Gambas 3 <strong><em>libbz2</em></strong> adlı kitaplığa gereksinim duyuyor. Ama Pardus 2011'de bu kitaplığın adı <strong><em>bzip2</em></strong> ve bu kitaplık kurulduktan sonra /lib/ in altına <strong><em>libbz2.so </em></strong>adlı dosyayı atıyor.  Gambas ise bu dosyayı /usr/lib altında arıyor. Bulamaz ise hata veriyor. Bunun için files/ dizini içinde /usr/lib altına kopyalamak<br>
+üzere bu dosyalar da mevcut.</p>
+<p><strong><em>Not 3:</em></strong> Bağımlılık ağacını çözebilmek için <a href="http://gambas.sourceforge.net/en/main.html">bağımlılık yönergesi</a> ve <strong><em>Debian</em></strong>, <strong><em>Ubuntu</em></strong> paket veritabanından yararlandım. Bu hususta gerçekten yararlı kaynaklar.</p>
+<p><strong><em>Not 4:</em></strong> Paket yapımında yeni olduğum için görüşlere ve düzeltmelere ihtiyacım<br>
+var. Hatalarım için af diliyorum. Ayrıca ne yaptığınızın bilincinde değilseniz. Ekte sunacağım paketleri sadece incelemek için indirmenizi tavsiye ederim. Aksi halde tüm sorumluluk size aittir.</p>
+<p><strong><em>Ekler:</em></strong> sqlite2 pisi inşaa dosyaları(Gambas için gerekli)<br>
+libicov pisi inşaa dosyaları(Gambas için gerekli)<br>
+gambas3 pisi inşaa dosyaları<br>
+gambas3 pisi paket yöneticisi görüntüsü<br>
+gambas3 ekran görüntüsü</p>
+<figure><a href="/wp-content/uploads/2011/02/gambas-pisi-paket-yoneticisi.png"><img title="gambas-pisi-paket-yoneticisi" src="/wp-content/uploads/2011/02/gambas-pisi-paket-yoneticisi-300x166.png" alt="Paket Yöneticisi&#x27;nden Gambas3" width="300" height="166"></a>
+<figcaption>Paket Yöneticisi'nden Gambas3</figcaption>
+</figure>
+<figure><a href="/wp-content/uploads/2011/02/gambas-ekran-goruntusu.png"><img title="gambas-ekran-goruntusu" src="/wp-content/uploads/2011/02/gambas-ekran-goruntusu-300x166.png" alt="Gambas 3&#x27;den bir görünüm" width="300" height="166"></a>
+<figcaption>Gambas 3'den bir görünüm</figcaption>
+</figure>
+<p>Gambas3 ve bağımlılıklarının inşaa dosyalarını <a href="http://dl.dropbox.com/u/3985402/gambas_ve_ekler.tar.gz">buradan</a> indirebilirsiniz...</p>
+<p>Gambas 3 için gerekli <strong><em>sqlite2</em></strong> pisi paketini <a href="http://dl.dropbox.com/u/3985402/sqlite2-2.8.17-1-p11-i686.pisi">buradan</a> indirebilirsiniz.</p>
+<p>Gambas 3 için gerekli <strong><em>libiconv</em></strong> pisi paketini <a href="http://dl.dropbox.com/u/3985402/libiconv-1.13.1-1-p11-i686.pisi">buradan</a> indirebilirsiniz.</p>
+<p>Gambas 3'ün pisi dosyasını <a href="http://dl.dropbox.com/u/3985402/gambas3-2.99.0-1-p11-i686.pisi">buradan</a> indirebilirsiniz...</p>
+<p><strong><em>UYARI:</em></strong> <strong><em>Bu paketler test edilmemiştir ve geliştiriciler içindir.</em></strong> Lütfen bunun bilincinde olunuz. Aksi halde sisteminize ciddi zararlar verebilirsiniz...</p>
+<p><strong>İstek : </strong>Uyarıları dikkate alarak, kurulum sonrası geri bildirimde bulunur ve hataları bildirirseniz çok memnun olurum.</p>
+<p>Saygılarımla...</p>

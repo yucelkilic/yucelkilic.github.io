@@ -1,0 +1,33 @@
+---
+title: "Stereoscopic 3B (Side-by-side) videolar için altyazı dönüştürücü"
+date: "2014-12-14"
+slug: "stereoscopic-3b-side-by-side-videolar-icin-altyazi-donusturucu"
+lang: "tr"
+categories: ["GNU/LINUX-Özgür Yazılım", "Özgürlük İçin"]
+tags: []
+---
+<p>Son zamanlarda bir stereoscopic 3B (Side-by-side) filmi/videoyu eğitsel çalışmalarda  kullanmak için nasıl oynatırım diye düşünürken bana göre mükemmel bir özgür yazılım olan <a title="bino" href="http://bino3d.org/">bino</a>'yu keşfettim. Bu tarz filmleri dilediğiniz şekilde, dilediğiniz işletim sistemi üzerinde bino ile oynatabilirsiniz. Bino bu iş için gerçekten mükemmel fakat, her nedense, işin içerisine altyazı girdiği vakit sorunlar yaşadım (Fedora 20). Sonra bilgisayarımı HDMI kablosu ile akıllı TV'ye bağlayıp bu işi çözmeye karar verdim. Fakat bu seferde 3B özelliği devreye girdiğinde sıradan bir SubRip text file (.srt) dosyasını Side-by-side bir görüntü üzerine nasıl oynatacağımı düşünürken, Google Code üzerinden GPL v3 ile paylaşılan <a title="sub3dtool" href="https://code.google.com/p/sub3dtool/">sub3dtool</a>'u buldum. Kurulumu ve kullanımı çok kolay;</p>
+<p><strong>Kurulumu:</strong></p>
+<pre><code class="language-bash">wget http://sub3dtool.googlecode.com/files/sub3dtool-0.4.2.tar.gz
+
+tar -xvf sub3dtool-0.4.2.tar.gz
+
+cd sub3dtool-0.4.2
+
+make</code></pre>
+<p>adımlarını izleyerek başarı ile kurdum.</p>
+<p><strong>Kullanımı:</strong></p>
+<p>Elimdeki altyazıyı Side-by-Side altyazıya dönüştürmek için öncelikle sub3dtool dizinine girdim ve sonra şu konutu verdim;</p>
+<pre><code class="language-bash">./sub3dtool input.srt --3dsbs -o output.ass</code></pre>
+<p><strong>sub3dtool</strong>'un resmi sayfasında yazılanlara göre şimdilik özellikleri bunlar;</p>
+<ul>
+<li>İşletim sistemleri: Linux (Mac OS X Lion'la da çalışıyormuş...).
+Girdi dosyası uzantıları: SRT ve SSA/ASS.
+Çıktı dosyası uzantıları: ASS, SRT (3B olmadan).
+Side-By-Side.
+Top-Bottom.
+Renk ve font seçenekleri.
+Kenar boşlukları.
+Unicode: UTF-8, UTF-16 ve UTF-32 (sadece girdi dosyası olarak)</li>
+</ul>
+<p>Oluşan .ass (<a title=".ass" href="http://en.wikipedia.org/wiki/SubStation_Alpha">Advanced SubStation Alpha</a>) dosyasını ben <a title="SMPlayer" href="http://smplayer.sourceforge.net/">SMPlayer</a> ile hiçbir sorun çıkmadan istediğim gibi çalıştırdım. Tabii oluşan bu dosya diğer gelişmiş medya oynatıcılarla da sorunsuzca kullanılabilir.</p>
