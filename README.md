@@ -1,50 +1,54 @@
 # yucelkilic.github.io
 
-Kişisel site. Tema yok; `build.py` içerik dosyalarından düz HTML üretir.
+Personal academic site of Yücel Kılıç: https://yucelkilic.github.io
 
-## Önizleme
+There is no theme. `build.py` turns the content files into plain HTML.
 
-    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # bir kez
+## Preview
+
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
     .venv/bin/python build.py --serve                                    # http://localhost:8000
 
-`master` dalına yapılan her push siteyi GitHub Actions ile yayınlar.
+Every push to `master` publishes the site with GitHub Actions.
 
-## Neyi nerede değiştiririm?
+## What to edit
 
-| Ne | Dosya |
+| What | File |
 |---|---|
-| Ana sayfa metni | `content/home.md` |
-| Menü, iletişim, adres | `content/site.yml` |
-| CV, araştırma, ders, tanıtım (outreach), hizmet | `content/pages/*.yml` |
-| Tezler (Publications sayfasında) | `content/theses.yml` |
-| ADS'de olmayan yayın ve konuşmalar | `content/papers.bib` |
-| Profil fotoğrafı | `static/img/profile.jpg` |
+| Home page text | `content/home.md` |
+| Menu, contact details, address | `content/site.yml` |
+| Curriculum, research, teaching, outreach, service | `content/pages/*.yml` |
+| Theses (shown on the Publications page) | `content/theses.yml` |
+| Papers and talks that NASA/ADS does not have | `content/papers.bib` |
+| Profile photo | `static/img/profile.jpg` |
 
-## Yeni blog yazısı
+## New blog post
 
-`content/posts/2027-01-15-baslik.md`:
+`content/posts/2027-01-15-title.md`:
 
     ---
-    title: "Başlık"
+    title: "Title"
     date: 2027-01-15
-    lang: tr
+    lang: en
     categories: ["Gökbilim/Astronomy"]
     ---
-    Markdown metin...
+    Text in Markdown...
 
-## Yayınlar
+Use `lang: tr` for a post in Turkish.
 
-Her pazartesi NASA/ADS'den otomatik alınır (`update_papers.py` -> `content/ads.bib`, `content/ads.json`).
-Bunun için bir kez:
+## Publications
 
-1. https://ui.adsabs.harvard.edu/user/settings/token adresinden ücretsiz token al.
-2. GitHub'da *Settings > Secrets and variables > Actions* altında `ADS_TOKEN` adıyla kaydet.
-3. *Actions > Build and deploy > Run workflow* ile ilk güncellemeyi başlat.
+GitHub Actions refreshes the list from NASA/ADS every Monday (`update_papers.py` writes `content/ads.bib` and
+`content/ads.json`). To turn this on:
 
-ADS, `content/site.yml` içindeki `ads_query` ile sorgulanır (ORCID). Eksik yayın varsa ADS'de ORCID ile sahiplenmek yeterli.
+1. Get a free token at https://ui.adsabs.harvard.edu/user/settings/token
+2. Save it on GitHub as `ADS_TOKEN` under *Settings > Secrets and variables > Actions*.
+3. Start the first update with *Actions > Build and deploy > Run workflow*.
 
-## Eski blog dosyaları
+The search is the ORCID query `ads_query` in `content/site.yml`. If a paper is missing, claim it with ORCID in ADS.
 
-Eski görseller aynı yollarıyla `static/` altına konur (`static/wp-content/uploads/...`, `static/yamcinin_gucu/...`)
-ve yazılarda kendiliğinden görünür. Eksikler: `python build.py --missing`.
-Veritabanı dökümü ve WordPress yedeği bu depoya **konmaz**.
+## Files of the old blog
+
+Old images go under `static/` with their original paths (`static/wp-content/uploads/...`, `static/yamcinin_gucu/...`)
+and then appear in the posts. `python build.py --missing` lists the ones still missing.
+Database dumps and WordPress backups must **not** be added to this repository.
