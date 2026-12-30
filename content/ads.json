@@ -1,6 +1,11 @@
 {
  "updated": "2026-12-30",
  "records": {
+  "2026sf2a.conf..383L": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 0
+  },
   "2026NatAs..10.1644R": {
    "doctype": "article",
    "refereed": true,
@@ -76,6 +81,11 @@
    "refereed": true,
    "citations": 0
   },
+  "2025TJAA....6S...9E": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 0
+  },
   "2025PARep...3...29A": {
    "doctype": "article",
    "refereed": true,
@@ -101,6 +111,11 @@
    "refereed": true,
    "citations": 14
   },
+  "2024A&A...691A..31K": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 5
+  },
   "2024A&A...689A..82R": {
    "doctype": "article",
    "refereed": true,
@@ -121,15 +136,50 @@
    "refereed": true,
    "citations": 11
   },
+  "2024MNRAS.528L.139O": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 3
+  },
   "2023A&A...678A.167R": {
    "doctype": "article",
    "refereed": true,
    "citations": 29
   },
+  "2023A&A...676L..12O": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 43
+  },
+  "2023P&SS..23205698E": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 1
+  },
   "2023A&A...673L...4P": {
    "doctype": "article",
    "refereed": true,
    "citations": 67
+  },
+  "2022EPSC...16..172K": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2022EPSC...16.1048V": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 1
+  },
+  "2022EPSC...16..520O": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 0
+  },
+  "2022MNRAS.515.1346K": {
+   "doctype": "article",
+   "refereed": true,
+   "citations": 25
   },
   "2022A&A...664A.130S": {
    "doctype": "article",
@@ -140,6 +190,11 @@
    "doctype": "article",
    "refereed": true,
    "citations": 58
+  },
+  "2022aems.conf...56K": {
+   "doctype": "inproceedings",
+   "refereed": false,
+   "citations": 0
   },
   "2021DPS....5330711V": {
    "doctype": "abstract",
@@ -170,6 +225,11 @@
    "doctype": "dataset",
    "refereed": false,
    "citations": 0
+  },
+  "2019EPSC...13..666S": {
+   "doctype": "abstract",
+   "refereed": false,
+   "citations": 1
   },
   "2019EGUGA..2111305H": {
    "doctype": "abstract",
