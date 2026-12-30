@@ -8,6 +8,7 @@ https://ui.adsabs.harvard.edu/user/settings/token
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -41,12 +42,21 @@ def call(path, token, payload=None):
         time.sleep(5 * (attempt + 1))
 
 
+def known_papers():
+    """DOIs and bibcodes in papers.bib: ADS finds these papers even if they are not claimed with ORCID."""
+    source = (CONTENT / "papers.bib").read_text(encoding="utf-8")
+    found = re.findall(r"adsabs\.harvard\.edu/abs/([^\s},\"]+)", source)
+    found += re.findall(r"\bdoi\s*=\s*[{\"]+(?:https?://(?:dx\.)?doi\.org/)?(10\.[^\s}\"]+)", source, re.I)
+    return sorted({urllib.parse.unquote(x).replace("\\", "") for x in found})
+
+
 def main():
     token = os.environ.get("ADS_TOKEN", "").strip()
     if not token:
         print("ADS_TOKEN is not set; keeping the current publication list")
         return
     query = yaml.safe_load((CONTENT / "site.yml").read_text(encoding="utf-8"))["ads_query"]
+    query += "".join(f' OR identifier:"{x}"' for x in known_papers())
     params = urllib.parse.urlencode({"q": query, "rows": 2000, "sort": "date desc",
                                      "fl": "bibcode,doctype,property,citation_count"})
     docs = call(f"/search/query?{params}", token)["response"]["docs"]
